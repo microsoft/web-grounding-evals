@@ -28,6 +28,7 @@ const credentials = {
   'perplexity.mjs': ['PERPLEXITY_API_KEY'],
   'exa-auto.mjs': ['EXA_API_KEY'],
   'parallel.mjs': ['PARALLEL_API_KEY'],
+  'brave.mjs': ['BRAVE_API_KEY'],
 };
 // Optional overrides of each adapter's built-in public endpoint.
 const endpointOverrides = { 'webiq.mjs': 'WEBIQ_ENDPOINT', 'webiq-auto.mjs': 'WEBIQ_AUTO_ENDPOINT' };

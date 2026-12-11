@@ -242,6 +242,7 @@ The included adapters are offline contract-tested, not live-validated.
 | Exa Auto   | `providers/exa-auto.mjs`   | `EXA_API_KEY`        | Provider default                         |
 | Parallel   | `providers/parallel.mjs`   | `PARALLEL_API_KEY`   | Provider default                         |
 | Perplexity | `providers/perplexity.mjs` | `PERPLEXITY_API_KEY` | Provider default                         |
+| Brave      | `providers/brave.mjs`      | `BRAVE_API_KEY`      | Provider default                         |
 
 Microsoft develops WebIQ. Results depend on provider configuration, run time
 and judge; they are not an official ranking.
