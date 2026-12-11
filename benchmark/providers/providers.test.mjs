@@ -11,8 +11,9 @@ import * as auto from './webiq-auto.mjs';
 import * as perplexity from './perplexity.mjs';
 import * as exa from './exa-auto.mjs';
 import * as parallel from './parallel.mjs';
+import * as brave from './brave.mjs';
 import * as custom from '../examples/provider.mjs';
-import { retainResults } from '../trace.mjs';
+import { retainDiagnostics, retainResults } from '../trace.mjs';
 import { ProviderRequestError, request } from './shared.mjs';
 import normalization from './normalization.cjs';
 
@@ -63,12 +64,23 @@ const providers = [
     page: (url, content) => ({ url, excerpts: content == null ? content : [content] }),
     body: (maxResults, maxLength) => ({ objective: query, search_queries: [query], mode: 'advanced',
       max_chars_total: maxResults * maxLength, advanced_settings: { max_results: maxResults } }) },
+  // Brave is GET-only: `body` is the expected query string, and results nest under a typed `web` group.
+  { adapter: brave, key: 'BRAVE_API_KEY', endpoint: 'https://api.search.brave.com/res/v1/web/search',
+    method: 'GET', field: 'results',
+    headers: { Accept: 'application/json', 'Cache-Control': 'no-cache', 'X-Subscription-Token': 'offline-test-key' },
+    wrap: (results, extra = {}) => ({ type: 'search', web: { type: 'search', results }, ...extra }),
+    rawBody: payload => `{"web":${JSON.stringify(payload)},"rich":null}`,
+    page: (url, description) => ({ url, title: 'Title', description }),
+    body: maxResults => ({ q: query, count: String(maxResults), extra_snippets: 'true' }) },
 ];
+// The response envelope around a results array, plus provider-level fields such as error markers.
+const wrap = (provider, results, extra = {}) =>
+  provider.wrap ? provider.wrap(results, extra) : { [provider.field]: results, ...extra };
 
 test('FCD adapters reject oversized streamed bodies before truncation, without retries', async t => {
   for (const provider of providers) {
     await t.test(provider.adapter.providerId, async child => {
-      const payload = { [provider.field]: [provider.page(url, 'x'.repeat(1048576))] };
+      const payload = wrap(provider, [provider.page(url, 'x'.repeat(1048576))]);
       const calls = setup(child, provider, () => new Response(JSON.stringify(payload),
         { headers: { 'content-length': '1' } }));
       await assert.rejects(provider.adapter.search({ query }), error =>
@@ -81,10 +93,10 @@ test('FCD adapters reject oversized streamed bodies before truncation, without r
 test('full-response adapters retain every received group and long evidence without changing legacy search', async t => {
   for (const provider of providers) {
     await t.test(provider.adapter.providerId, async child => {
-      const { adapter, field, page } = provider;
+      const { adapter, page } = provider;
       const content = `${'Observation '.repeat(700)}TAIL`;
-      const payload = { [field]: Array.from({ length: 11 }, (_, index) =>
-        page(`https://example.org/${index}`, content)) };
+      const payload = wrap(provider, Array.from({ length: 11 }, (_, index) =>
+        page(`https://example.org/${index}`, content)));
       const calls = setup(child, provider, payload);
       let responses;
       const result = await portable.captureSearchResponses(
@@ -114,7 +126,7 @@ test('full-response adapters reject structural overflows in ignored fields befor
   for (const provider of providers) {
     for (const [label, ignored, message] of invalid) {
       await t.test(`${provider.adapter.providerId}: ${label}`, async child => {
-        const payload = { [provider.field]: [], ignored };
+        const payload = wrap(provider, [], { ignored });
         const calls = setup(child, provider, payload);
         let responses;
         await assert.rejects(portable.captureSearchResponses(
@@ -124,7 +136,7 @@ test('full-response adapters reject structural overflows in ignored fields befor
           !(error instanceof ProviderRequestError));
         assert.equal(calls.length, 1);
         assert.equal(responses.length, 1);
-        assert.equal(responses[0].rawBody, JSON.stringify(payload));
+        assert.equal(responses[0].rawBody, provider.rawBody?.(payload) ?? JSON.stringify(payload));
         assert.equal(responses[0].responseHash, '');
       });
     }
@@ -184,15 +196,18 @@ function setup(t, provider, response) {
   }
   const calls = [];
   t.mock.method(globalThis, 'fetch', async (endpoint, options) => {
-    calls.push({ endpoint: endpoint.href, ...options, body: JSON.parse(options.body) });
+    // POST adapters send a JSON body; GET adapters send the same request as query parameters.
+    const target = new URL(endpoint);
+    calls.push({ ...options, endpoint: `${target.origin}${target.pathname}`, href: target.href,
+      body: options.body === undefined ? Object.fromEntries(target.searchParams) : JSON.parse(options.body) });
     return typeof response === 'function' ? response(options) : Response.json(response);
   });
   return calls;
 }
 
 for (const provider of providers) {
-  const { adapter, field, page } = provider;
-  const payload = rows => ({ [field]: rows });
+  const { adapter, page } = provider;
+  const payload = (rows, extra) => wrap(provider, rows, extra);
 
   test(`${adapter.providerId}: exact request/auth/defaults and one dispatch`, async t => {
     const calls = setup(t, provider, payload([page(url, 'article')]));
@@ -201,10 +216,10 @@ for (const provider of providers) {
     assert.deepEqual(await adapter.search({ query }), [{ url, content: 'article' }]);
     assert.equal(calls.length, 1);
     assert.equal(calls[0].endpoint, provider.endpoint);
-    assert.equal(calls[0].method, 'POST');
+    assert.equal(calls[0].method, provider.method ?? 'POST');
     assert.equal(calls[0].redirect, 'error');
     assert.equal(calls[0].cache, 'no-store');
-    assert.deepEqual(calls[0].headers, {
+    assert.deepEqual(calls[0].headers, provider.headers ?? {
       'Content-Type': 'application/json',
       'Cache-Control': 'no-store',
       [provider.header]: provider.header === 'Authorization' ? 'Bearer offline-test-key' : 'offline-test-key',
@@ -249,13 +264,13 @@ for (const provider of providers) {
   test(`${adapter.providerId}: malformed payloads/results fail, including beyond the cutoff`, async t => {
     let response;
     const calls = setup(t, provider, () => Response.json(response));
-    const invalid = [null, [], {}, { [field]: null }, { [field]: {} },
+    const invalid = [null, [], {}, payload(null), payload({}),
       payload([null]), payload([[]]), payload([{}]), payload([page(url, 42)]),
       payload([page('', 'text')]), payload([page('/relative', 'text')]),
       payload([page('javascript:alert(1)', 'text')]),
       payload([page('https://name:password@example.org/', 'text')]),
-      { ...payload([]), error: 'rejected' }, { ...payload([]), errors: ['rejected'] },
-      { ...payload([]), type: 'error' },
+      payload([], { error: 'rejected' }), payload([], { errors: ['rejected'] }),
+      payload([], { type: 'error' }),
       payload([page(url, 'text'), null])];
     for (response of invalid) {
       await assert.rejects(adapter.search({ query, maxResults: 1 }));
@@ -300,7 +315,9 @@ for (const provider of providers) {
   });
 
   test(`${adapter.providerId}: pre-abort and in-flight cancellation`, async t => {
+    // Like real fetch, reject at once on an already-aborted signal (adapters may dispatch after a microtask).
     const calls = setup(t, provider, ({ signal }) => new Promise((resolve, reject) => {
+      if (signal.aborted) reject(signal.reason);
       signal.addEventListener('abort', () => reject(signal.reason), { once: true });
     }));
     const before = new AbortController();
@@ -325,7 +342,8 @@ for (const provider of providers) {
     const pending = adapter.search({ query });
     const rejected = assert.rejects(pending, error => error instanceof ProviderRequestError &&
       error.reason === 'provider-transport-failed' && error.cause?.name === 'TimeoutError');
-    await Promise.resolve();
+    // Let adapters that await setup before dispatch (e.g. Brave) arm their timer before the clock moves.
+    await new Promise(resolve => setImmediate(resolve));
     t.mock.timers.tick(adapter === perplexity ? 60000 : 30000);
     await rejected;
     assert.equal(calls.length, 1);
@@ -509,4 +527,167 @@ test('Parallel: malformed excerpt array fails rather than dropping a source', as
   for (excerpts of ['invalid', {}, ['text', null]]) {
     await assert.rejects(parallel.search({ query }), /excerpts/);
   }
+});
+
+const braveProvider = providers.find(row => row.adapter === brave);
+const braveRich = 'https://api.search.brave.com/res/v1/web/rich';
+const braveWeb = (results, extra) => braveProvider.wrap(results, extra);
+const weather = {
+  type: 'rich', subtype: 'weather', provider: { name: 'OpenWeatherMap' },
+  weather: {
+    location: { name: 'Miami', state: 'Florida', country: 'US', tzoffset: -18000 },
+    current_time_iso: '2026-12-11T10:00:00',
+    current_weather: { ts: 1796997600, temp: 20.6, humidity: 70, weather: { main: 'Clouds' } },
+    daily: [{ ts: 1797120000, temp: { max: 24 } }],
+  },
+};
+const stock = {
+  type: 'rich', subtype: 'stocks', provider: { name: 'FMP' },
+  stock: {
+    asset_info: { name: 'Example Corp', type: 'stock' },
+    quote: { symbol: 'EXM', company_name: 'Example Corp', price: 12.5, latest_update: 1796997600000 },
+    exchange_info: { name: 'NASDAQ' },
+    timeseries: [{ ts: 1797080000000, price: 12.1 }],
+  },
+};
+
+test('Brave: highlight markup is removed, extra snippets join, metadata keeps title and page_age', async t => {
+  setup(t, braveProvider, braveWeb([{ url, title: 'An <strong>exact</strong> title',
+    description: 'The <strong>article</strong> lead', extra_snippets: ['second <STRONG>part</STRONG>', ''],
+    page_age: '2026-12-01T08:00:00' }]));
+  const [row] = await brave.search({ query, includeMetadata: true });
+  assert.equal(row.content, 'The article lead\n\nsecond part');
+  assert.equal(row.metadata.title, 'An exact title');
+  assert.deepEqual(row.metadata.timestamps, [{ attribution: 'provider-reported', field: 'page_age',
+    kind: 'estimated_publication', value: '2026-12-01T08:00:00' }]);
+});
+
+test('Brave: an omitted web group is a miss; non-search payloads and malformed snippets fail', async t => {
+  let response;
+  const calls = setup(t, braveProvider, () => Response.json(response));
+  response = { type: 'search', query: { original: query } };
+  assert.deepEqual(await brave.search({ query }), []);
+  for (response of [
+    { type: 'ErrorResponse', error: { code: 'RATE_LIMITED' } },
+    braveWeb([], { error: { code: 'SUBSCRIPTION_TOKEN_INVALID' } }),
+    { type: 'search', web: null, error: 'rejected' },
+    braveWeb([{ url, description: 'a', extra_snippets: 'b' }]),
+    braveWeb([{ url, description: 'a', extra_snippets: ['b', 7] }]),
+    braveWeb([{ url, title: 42 }]),
+    braveWeb([{ url, page_age: 42 }]),
+  ]) {
+    await assert.rejects(brave.search({ query }));
+  }
+  assert.equal(calls.length, 8);
+});
+
+test('Brave: diagnostics report the GET request and survive trace retention for FCD and EF settings', async t => {
+  setup(t, braveProvider, braveWeb([]));
+  const seen = [];
+  await brave.search({ query, maxResults: 3, onDiagnostics: value => { seen.push(value); } });
+  await portable.captureSearchResponses(() => brave.searchFullResponse({ query,
+    onDiagnostics: value => { seen.push(value); } }), () => {});
+  assert.deepEqual(seen.map(value => retainDiagnostics(value, 'brave')), [
+    { version: 'freshsearch-provider-diagnostics-v1', providerId: 'brave', endpoint: braveProvider.endpoint,
+      method: 'GET', physicalRetries: 0, redirect: 'error', timeoutMs: 30000,
+      settings: { count: 3, extra_snippets: 'true' } },
+    { version: 'freshsearch-provider-diagnostics-v1', providerId: 'brave', endpoint: braveProvider.endpoint,
+      method: 'GET', physicalRetries: 0, redirect: 'error', timeoutMs: 30000,
+      settings: { count: 10, extra_snippets: 'true', enable_rich_callback: '1',
+        rich_callback_endpoint: '/res/v1/web/rich' } },
+  ]);
+  for (const method of ['PUT', 'get', undefined]) {
+    assert.throws(() => retainDiagnostics({ ...seen[0], method }, 'brave'), /Invalid provider diagnostics/);
+  }
+  assert.throws(() => retainDiagnostics({ ...seen[0], settings: { extra_snippets: 'false' } }, 'brave'));
+});
+
+test('Brave EF: a rich hint makes one follow-up GET; cards lead, clocks print as UTC, raw bodies are retained', async t => {
+  const web = braveWeb([{ url, title: 'Forecast', description: '<strong>Miami</strong> weather',
+    page_age: '2026-12-10T00:00:00' }], { rich: { type: 'rich', hint: { vertical: 'weather', callback_key: 'cb-1' } } });
+  const rich = { type: 'rich', results: [weather, stock, { type: 'rich', subtype: 'calculator', value: 4 }] };
+  const calls = setup(t, braveProvider, options => Response.json(calls.length === 1 ? web : rich));
+  let responses;
+  const rows = await portable.captureSearchResponses(
+    () => brave.searchFullResponse({ query, maxResults: 4 }), captured => { responses = captured; });
+  assert.equal(calls.length, 2);
+  assert.deepEqual(calls[0].body, { q: query, count: '4', extra_snippets: 'true', enable_rich_callback: '1' });
+  assert.equal(calls[1].endpoint, braveRich);
+  assert.deepEqual(calls[1].body, { callback_key: 'cb-1' });
+  for (const call of calls) {
+    assert.equal(call.method, 'GET');
+    assert.equal(call.redirect, 'error');
+    assert.deepEqual(call.headers, braveProvider.headers);
+  }
+  assert.equal(responses.length, 1);
+  assert.equal(responses[0].rawBody, `{"web":${JSON.stringify(web)},"rich":${JSON.stringify(rich)}}`);
+  assert.deepEqual(rows.map(row => row.url), ['', '', '', url]);
+  const [weatherRow, stockRow, otherRow, webRow] = rows;
+  assert.equal(weatherRow.title, 'Weather for Miami, Florida, US');
+  assert.equal(weatherRow.contentKind, 'structured-records');
+  assert.deepEqual(weatherRow.sourceMetadata, { providerReportedCrawledAt: '2026-12-11T15:00:00.000Z' });
+  for (const line of ['source.provider: "OpenWeatherMap"', 'weather.units.temperature: "celsius"',
+    'weather.currentWeather.observedAt: "2026-12-11T14:00:00.000Z"',
+    'weather.currentWeather.observedAtUnix: 1796997600', 'weather.currentWeather.temperature: 20.6',
+    'weather.currentWeather.weather.main: "Clouds"']) {
+    assert.ok(weatherRow.content.split('\n').includes(line), line);
+  }
+  assert.doesNotMatch(weatherRow.content, /daily/u);
+  assert.equal(stockRow.title, 'Example Corp (EXM)');
+  for (const line of ['source.vertical: "stocks"', 'stock.quote.price: 12.5',
+    'stock.quote.latest_update: 1796997600000', 'stock.quote.latest_update_utc: "2026-12-11T14:00:00.000Z"',
+    'stock.exchange_info.name: "NASDAQ"']) {
+    assert.ok(stockRow.content.split('\n').includes(line), line);
+  }
+  assert.doesNotMatch(stockRow.content, /timeseries/u);
+  assert.equal(stockRow.sourceMetadata, undefined);
+  assert.match(otherRow.content, /^BRAVE RICH STRUCTURED DATA — calculator\n/u);
+  assert.match(otherRow.content, /rich\[2\]\.value: 4/u);
+  assert.equal(webRow.content, 'Miami weather');
+  assert.deepEqual(webRow.sourceMetadata, { providerEstimatedPublishedAt: '2026-12-10T00:00:00' });
+});
+
+test('Brave EF: no hint means one dispatch; invalid keys, rich errors and bad clocks fail without retry', async t => {
+  let web, rich, status;
+  const calls = setup(t, braveProvider, () => calls.length === 1 ? Response.json(web)
+    : status ? new Response('confidential', { status }) : Response.json(rich));
+  const run = () => portable.captureSearchResponses(() => brave.searchFullResponse({ query }), () => {});
+  web = braveWeb([{ url, description: 'only web' }]);
+  assert.deepEqual((await run()).map(row => row.content), ['only web']);
+  assert.equal(calls.length, 1);
+  for (const callback_key of ['', '  ', 42]) {
+    calls.length = 0;
+    web = braveWeb([], { rich: { hint: { callback_key } } });
+    await assert.rejects(run(), /callback_key is invalid/u);
+    assert.equal(calls.length, 1);
+  }
+  web = braveWeb([], { rich: { hint: { callback_key: 'cb' } } });
+  for (status of [401, 429, 500]) {
+    calls.length = 0;
+    await assert.rejects(run(), new RegExp(`^Error: brave returned HTTP ${status}$`, 'u'));
+    assert.equal(calls.length, 2);
+  }
+  status = undefined;
+  for (rich of [
+    { results: [{ ...weather, weather: { ...weather.weather, current_weather: { ts: -1 } } }] },
+    { results: [{ ...weather, weather: { ...weather.weather, current_weather: { ts: '1796997600' } } }] },
+    { results: [{ ...stock, stock: { ...stock.stock, quote: { latest_update: 0 } } }] },
+    { results: [{ ...weather, weather: { ...weather.weather, location: null } }] },
+    { results: 'invalid' }, { type: 'error', results: [] },
+  ]) {
+    await assert.rejects(run());
+  }
+});
+
+test('Brave EF: one timeout covers the search and the rich follow-up together', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const calls = setup(t, braveProvider, ({ signal }) => calls.length === 1
+    ? Response.json(braveWeb([], { rich: { hint: { callback_key: 'cb' } } }))
+    : new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason), { once: true })));
+  const pending = portable.captureSearchResponses(() => brave.searchFullResponse({ query }), () => {});
+  const rejected = assert.rejects(pending, error => transportFailure(error) && error.cause?.name === 'TimeoutError');
+  while (calls.length < 2) await new Promise(resolve => setImmediate(resolve));
+  t.mock.timers.tick(30000);
+  await rejected;
+  assert.equal(calls.length, 2);
 });

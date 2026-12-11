@@ -18,9 +18,10 @@ export function httpsEndpoint(value) {
 }
 
 const numericSettings = new Set(['maxResults', 'maxResultsWeb', 'maxAnswerTypes', 'maxLength',
-  'max_results', 'numResults', 'maxCharacters', 'max_chars_total']);
+  'max_results', 'numResults', 'maxCharacters', 'max_chars_total', 'count']);
 const stringSettings = { type: 'auto', mode: 'advanced', contentFormat: 'HTML', search_type: 'web',
-  search_context_size: 'high' };
+  search_context_size: 'high', extra_snippets: 'true', enable_rich_callback: '1',
+  rich_callback_endpoint: '/res/v1/web/rich' };
 const nestedSettings = new Set(['contents', 'text', 'advanced_settings']);
 function settings(value) {
   ensure(object(value), 'Diagnostics settings must be an object');
@@ -36,11 +37,11 @@ function settings(value) {
 
 export function retainDiagnostics(value, providerId) {
   ensure(object(value) && value.version === 'freshsearch-provider-diagnostics-v1' &&
-    value.providerId === providerId && value.method === 'POST' && value.physicalRetries === 0 &&
+    value.providerId === providerId && ['POST', 'GET'].includes(value.method) && value.physicalRetries === 0 &&
     value.redirect === 'error' && Number.isInteger(value.timeoutMs) && value.timeoutMs > 0 &&
     value.timeoutMs <= 120000, 'Invalid provider diagnostics');
   return { version: value.version, providerId, endpoint: httpsEndpoint(value.endpoint),
-    method: 'POST', physicalRetries: 0, redirect: 'error', timeoutMs: value.timeoutMs,
+    method: value.method, physicalRetries: 0, redirect: 'error', timeoutMs: value.timeoutMs,
     settings: settings(value.settings) };
 }
 
