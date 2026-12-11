@@ -16,9 +16,10 @@ import { createTotals, addReport, evaluationSummary, renderEvaluation } from './
 import { continuableFailure, contextualFailure, failureRecord, newReceiptKey, receiptFingerprint,
   requireAuthorizedUse, requireSafeIdentifier, safeLiveFailure, sharedFCDReference } from './retention.mjs';
 import { runCli } from './cli.mjs';
+import { readJsonFile } from './input-limits.cjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const read = async filename => JSON.parse(await fs.readFile(filename, 'utf8'));
+const read = readJsonFile;
 const required = (environment, name) => ensure(typeof environment[name] === 'string' &&
   environment[name].trim(), `Set ${name}`);
 const credentials = {
@@ -190,6 +191,8 @@ export async function runEvaluation(values, {
     startedAt: new Date().toISOString(), finishedAt: null,
     sourceHash: hash(plan.sourceHashes), scorerHash: plan.source.outputSha256,
     confirmedClockScorerHash: plan.confirmedClockSource.outputSha256,
+    scorerSource: plan.source,
+    confirmedClockScorerSource: plan.confirmedClockSource,
     cohortHash: receiptFingerprint(receiptKey, { feeds: plan.feeds.map(feed => feed.sourceId),
       tasks: plan.tasks.map(task => hash(task)) }),
     combinedPolicy: { version: 'freshsearch-combined-v1',
@@ -327,6 +330,7 @@ export async function runEvaluation(values, {
       }
       addReport(totals, assignment, report, { sourceHash: manifest.sourceHash,
         scorerHash: assignment.panel === 'ef' ? manifest.confirmedClockScorerHash : manifest.scorerHash,
+        scorerSource: assignment.panel === 'ef' ? manifest.confirmedClockScorerSource : manifest.scorerSource,
         adapterHash: hash(provider.identity),
         judgeHash: manifest.judgeHash }, fingerprints);
       assignment.status = 'complete';

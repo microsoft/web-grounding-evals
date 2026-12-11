@@ -3,15 +3,23 @@
   "bundles": [
     {
       "file": "benchmark/freshsearch.cjs",
-      "outputSha256": "fba6fbc18c13e32e63245f07b958943e2e463ee37c5ecdcc19b7e7f0a810c570"
+      "outputSha256": "230e204a83e441f159894ef911735c00b69d91a3adbf698d0e0ddc8f69fe40f7"
     },
     {
       "file": "benchmark/freshsearch-confirmed-clock.cjs",
-      "outputSha256": "a0f7359b2d55d2367ced4f57f861f6a3f782906d248e67a775e702fb8373f169"
+      "outputSha256": "59dc89043598eeb9f5824b3e64bda738c54ff021acf62809f4f4025186df97cf"
+    },
+    {
+      "file": "benchmark/zod.cjs",
+      "outputSha256": "34b5fb1b6052d637fefdb3526712228381627f6a376cec854dd6188cd6e4542c"
+    },
+    {
+      "file": "tools/fixtures/legacy-scorer.cjs",
+      "outputSha256": "fba6fbc18c13e32e63245f07b958943e2e463ee37c5ecdcc19b7e7f0a810c570"
     },
     {
       "file": "benchmark/providers/normalization.cjs",
-      "outputSha256": "04d7aa44a2740af644c4c0cfe7ad5c939f04883da3fcca5badbc8d9a111fdff5"
+      "outputSha256": "28850c38370df7378a2f90033535c5cfbaba058318e56c0f57f98c9a7a7e1280"
     }
   ],
   "packages": [
@@ -83,6 +91,13 @@
       "version": "3.0.1",
       "license": "MIT",
       "licenseSourceBlob": "19b216d64754be1b64f777df94f2af62ca1cd6b0",
+      "detectedLicense": "MIT"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.6",
+      "license": "MIT",
+      "licenseSourceBlob": "c06579627b432d09779094cd0166b7f37fe51db8",
       "detectedLicense": "MIT"
     },
     {

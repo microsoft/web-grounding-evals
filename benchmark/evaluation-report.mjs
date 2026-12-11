@@ -41,6 +41,8 @@ export function addReport(totals, assignment, raw, expected, fingerprints) {
     report.summary[0].providerId === assignment.providerId, 'Evaluation report assignment mismatch');
   ensure(raw.execution?.sourceHashes && raw.execution.adapter &&
     raw.source?.outputSha256 === expected.scorerHash &&
+    expected.scorerSource?.identitySha256 &&
+    report.provenance.identitySha256 === expected.scorerSource.identitySha256 &&
     raw.execution.sourceHashes[assignment.panel === 'ef' ? 'freshsearch-confirmed-clock.cjs' :
       'freshsearch.cjs'] === expected.scorerHash &&
     hash(raw.execution.sourceHashes) === expected.sourceHash &&
@@ -161,6 +163,8 @@ export function evaluationSummary(manifest, totals) {
   const failures = manifest.assignments.flatMap(row => row.failure ? [{ status: row.status, ...row.failure }] : []);
   return {
     version: 'freshsearch-evaluation-summary-v1', evaluationId: manifest.id, status: manifest.status,
+    sources: { evidenceFreshness: manifest.confirmedClockScorerSource ?? null,
+      freshContentDiscovery: manifest.scorerSource ?? null },
     assigned: manifest.assignments.length,
     completed: count(manifest.assignments, ['complete']),
     failed: count(manifest.assignments, ['failed', 'interrupted']),
@@ -185,7 +189,9 @@ export function renderEvaluation(manifest, totals) {
     runs: summary.panels.map((panel, index) => ({
       id: `panel-${index + 1}`, status: 'complete', groupId: 'evaluation',
       report: { panel: panel.panel, kind: 'live-capture',
-        provenance: { outputSha256: manifest.scorerHash }, summary: [panel] },
+        provenance: (panel.panel === 'ef' ? manifest.confirmedClockScorerSource : manifest.scorerSource) ??
+          { outputSha256: panel.panel === 'ef' ? manifest.confirmedClockScorerHash : manifest.scorerHash },
+        summary: [panel] },
     })),
   });
 }

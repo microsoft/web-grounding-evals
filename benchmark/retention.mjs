@@ -4,6 +4,7 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { ensure } from './trace.mjs';
 import { isNetworkError, ProviderRequestError } from './providers/shared.mjs';
+import { BENCHMARK_SOURCE_FILES } from './scorer-identity.cjs';
 
 export const sharedFCDReference = Symbol('in-memory FCD reference');
 const safeError = Symbol('sanitized live failure');
@@ -123,6 +124,9 @@ export function safeLiveFailure(error, interrupted) {
     'Evaluation report has invalid judge reservation accounting',
     'Evaluation report assignment mismatch',
     'Evaluation scorer or adapter changed',
+    'Scorer identity fingerprint mismatch',
+    'Invalid scorer identity',
+    'Scorer identity requires application, validator and input-limit SHA-256 hashes',
     'Evaluation provider configuration changed',
     'Duplicate or missing evaluation receipt',
     'Evaluation scoring policy or provenance changed',
@@ -207,10 +211,7 @@ function reservationReceipt(reservation) {
 function executionReceipt(execution, key) {
   if (!execution) return undefined;
   const sourceHashes = {};
-  for (const name of ['run.mjs', 'trace.mjs', 'retention.mjs', 'runtime.mjs', 'ef.mjs', 'ef-clock.mjs',
-    'providers/normalization.cjs',
-    'evaluate.mjs', 'evaluation-report.mjs', 'report.mjs', 'freshsearch.cjs',
-    'freshsearch-confirmed-clock.cjs']) {
+  for (const name of BENCHMARK_SOURCE_FILES) {
     if (digest(execution.sourceHashes?.[name])) sourceHashes[name] = execution.sourceHashes[name];
   }
   const adapter = execution.adapter && {

@@ -34,6 +34,27 @@ not combine unrelated runs. See `node run.mjs --help`,
 temporary dependency-free copy, checks the synthetic fixture reports and
 byte-identical replay, and generates the offline viewer. It makes no live calls.
 
+### Input resource limits
+
+Built-in response readers cap JSON at 1 MiB regardless of `Content-Length`;
+runner/launcher JSON files are capped at 16 MiB. JSON and scorer validation
+reject more than 10,000 entries per collection/object, 100,000 visited values
+(including keys), depth greater than 64, cycles, or 16 MiB of UTF-8 text.
+Retained full-response payloads undergo the same structural checks before
+fingerprinting, including fields ignored by provider normalization.
+Limits reject inputs rather than truncate or retry; custom adapters must enforce
+their own response limits/deadlines. See the
+[dependency review](../docs/DEPENDENCY_LICENSE_REVIEW.md) for the shared Zod v4
+build, validation behavior and provenance limits.
+
+New reports record `freshsearch-scorer-identity-v1`: a SHA-256 identity over the
+application bundle, shared validator and input-limit helper hashes, with those
+component hashes retained separately. The offline viewer groups on this composite
+identity as well as policy, panel and capture kind. Changing only validation or
+limits therefore separates comparison groups. Older application-only identities
+remain inspectable but are isolated rather than assigned missing component hashes.
+Retained replay still requires the complete original runner-source binding.
+
 ## Rights and retention
 
 Before live execution, verify account-specific rights for provider queries,
@@ -59,7 +80,7 @@ independently. Review their contracts and configuration.
 
 ## Provider and judge setup
 
-Adapters and required environment variables are listed in the [root guide](../README.md#46-configure-your-search-providers).
+Adapters and required environment variables are listed in the [root guide](../README.md#56-configure-your-search-providers).
 Built-in adapters use a single search request without retry or fallback; live
 provider compatibility has not been established by offline tests.
 

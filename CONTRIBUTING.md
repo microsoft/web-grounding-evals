@@ -27,10 +27,16 @@ updates. Weather contracts record the runtime and timezone-data identity.
 From the repository root:
 
 ```bash
-cd benchmark
 npm ci --ignore-scripts
 npm test
 ```
+
+Root installation provides pinned development-only dependencies for
+`npm run check:zod`, which rebuilds the shared validation bundle and verifies
+the hash-bound legacy migration. After changing validation build inputs, run
+`npm run build:zod` and `node tools/dependency-licenses.cjs --write`; see the
+[dependency review](docs/DEPENDENCY_LICENSE_REVIEW.md). The standalone
+`benchmark/` runner remains dependency-free at runtime.
 
 These tests use synthetic or mocked inputs. Do not make live provider, publisher,
 or judge calls without explicit authorization, configured credentials, and
@@ -43,6 +49,59 @@ semantics, third-party notices, and frozen datasets.
 
 Describe the change, relevant issue, and local checks in your pull request.
 Use sanitized reproductions; do not attach keys or restricted evidence.
+
+## Public commit identity privacy
+
+Before creating public commits, configure an explicit public name or GitHub handle
+and your GitHub no-reply email from **Settings > Emails**. Both the author and
+committer identities must be safe; `--author` alone does not fix a committer.
+Do not use a device hostname, an employee email, or an automatically inferred identity.
+In GitHub's **Settings > Emails**, enable **Keep my email addresses private** and
+**Block command line pushes that expose my email**. For web-created commits and
+squash merges, confirm GitHub uses the no-reply address; local hooks cannot guard
+a commit GitHub creates in the browser.
+Run these commands in the standalone checkout, not the private source mirror:
+
+```bash
+git config --local user.name "YOUR-GITHUB-HANDLE"
+git config --local user.email "YOUR-GITHUB-NOREPLY-EMAIL"
+git config --local user.useConfigOnly true
+npm run privacy:check
+npm run privacy:install-hooks
+```
+
+Replace both placeholders before running the commands. The installer changes only
+this repository's local Git configuration and refuses to replace existing hooks.
+Hooks block unsafe effective identities before committing, non-no-reply emails in
+commit messages and attribution trailers, and unsafe author/committer metadata in
+all pushed branches' commits since their fork from `origin/main`, including
+already-uploaded PR commits, before pushing. Fetch `origin/main` before pushing.
+Do not bypass these hooks.
+
+The private exporter also checks the target's effective author and committer before
+copying files. After an export, install the hooks before committing the exported
+files. Inspect the final release range with:
+
+```bash
+node tools/check-commit-metadata.cjs --range BASE-COMMIT-SHA HEAD-COMMIT-SHA
+```
+
+Use full commit IDs. The **Commit metadata privacy** workflow checks introduced
+commits on pushes and pull requests, including metadata-only changes. Maintainers
+should require its `commit-metadata` check in branch protection. CI runs after
+upload and is not a substitute for the local pre-push check.
+
+For non-`main` pushes, CI explicitly fetches `origin/main` and checks every commit
+after its common ancestor with the pushed head, including replacement ancestors
+after a force-push. It does not need the removed pre-push commit. Missing trusted
+base refs or unrelated histories fail closed. Pushes to `main` instead require
+the distinct existing event `before` commit: using the newly fetched `main` as
+its own base would inspect an empty range. PR checks retain their exact event
+base/head range.
+
+These safeguards do not rewrite existing commits or remove previously published
+metadata. If unsafe metadata was already uploaded, stop publication and arrange
+a separately approved history repair with the repository maintainer.
 
 Keep handwritten changes separate from regenerated artifacts when practical.
 The scorer and provider-normalization bundles include logical `Module:`

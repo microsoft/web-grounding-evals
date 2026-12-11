@@ -8,10 +8,14 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const read = (root, file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 
 function generate(root) {
+  const legacy = read(root, 'benchmark/legacy-zod-migration-manifest.json');
   const bundles = [
     { file: 'benchmark/freshsearch.cjs', build: read(root, 'benchmark/build-manifest.json') },
     { file: 'benchmark/freshsearch-confirmed-clock.cjs',
       build: read(root, 'benchmark/confirmed-clock-build-manifest.json') },
+    { file: 'benchmark/zod.cjs', build: read(root, 'benchmark/zod-build-manifest.json') },
+    { file: legacy.input, build: { outputSha256: legacy.inputSha256,
+      bundledPackages: legacy.inputBundledPackages } },
     { file: 'benchmark/providers/normalization.cjs',
       build: { ...read(root, 'benchmark/confirmed-clock-build-manifest.json'),
         outputSha256: read(root, 'benchmark/confirmed-clock-build-manifest.json').providerOutputSha256 } },

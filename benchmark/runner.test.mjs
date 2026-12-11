@@ -13,6 +13,7 @@ import https from 'node:https';
 import dns from 'node:dns/promises';
 import { EventEmitter } from 'node:events';
 import freshsearch from './freshsearch.cjs';
+import { INPUT_LIMITS } from './input-limits.cjs';
 import {
   main, liveCapture, replaceCaptureFileAtomically, scoreCapture, scoreCaptureForReplay,
   benchmarkSourceHashes, scorerIdentity, summarize, waitForSearchPacing,
@@ -21,6 +22,15 @@ import { describeCliError } from './cli.mjs';
 import { hash as traceHash } from './trace.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = async name => JSON.parse(await fs.readFile(path.join(root, name), 'utf8'));
+
+test('offline CLI rejects oversized captures before JSON parsing or scoring', async t => {
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'freshsearch-oversized-capture-'));
+  t.after(() => fs.rm(directory, { recursive: true, force: true }));
+  const filename = path.join(directory, 'capture.json');
+  await fs.writeFile(filename, 'x'.repeat(INPUT_LIMITS.fileBytes + 1));
+  await assert.rejects(main(['--panel', 'ef', '--input', filename, '--out', path.join(directory, 'out')]),
+    /JSON file exceeds 16777216 bytes/u);
+});
 
 test('clean smoke refuses invalid runtime metadata before running tests', () => {
   const result = spawnSync(process.execPath, ['-e',
@@ -371,9 +381,14 @@ test('retained FCD replay requires matching scorer sources and a bound reference
   };
   const scored = await scoreCaptureForReplay(input, 'fcd');
   assert.equal(scored.rows[0].status, 'held');
-  const changedSource = structuredClone(input);
-  changedSource.execution.sourceHashes['run.mjs'] = '0'.repeat(64);
-  await assert.rejects(scoreCaptureForReplay(changedSource, 'fcd'), /Capture source differs/);
+  for (const name of ['run.mjs', 'input-limits.cjs', 'zod.cjs']) {
+    const changedSource = structuredClone(input);
+    changedSource.execution.sourceHashes[name] = '0'.repeat(64);
+    await assert.rejects(scoreCaptureForReplay(changedSource, 'fcd'), /Capture source differs/);
+  }
+  const changedIdentity = structuredClone(input);
+  changedIdentity.execution.source.identitySha256 = '0'.repeat(64);
+  await assert.rejects(scoreCaptureForReplay(changedIdentity, 'fcd'), /Capture source differs/);
   const changedReference = structuredClone(input);
   changedReference.execution.fcdReference.reference.eligible = true;
   await assert.rejects(scoreCaptureForReplay(changedReference, 'fcd'), /shared-reference binding mismatch/);

@@ -7,9 +7,12 @@
   "financePrompt": "freshsearch-finance-clock-prompt-v1",
   "runtimePolicy": "record-and-bind-runtime-v1",
   "supportedNodeRange": "^22.0.0 || ^24.0.0 || ^26.0.0",
-  "inputSha256": "8610b0ffdfce4a300051984fbd32ee5407d1410e75562ee4653f89b31d828438",
-  "outputSha256": "a0f7359b2d55d2367ced4f57f861f6a3f782906d248e67a775e702fb8373f169",
-  "providerOutputSha256": "04d7aa44a2740af644c4c0cfe7ad5c939f04883da3fcca5badbc8d9a111fdff5",
+  "inputSha256": "790fbfc142587e6932e88bcef8a236e3c7f4d5c729ba18579ec69a66c3c6b661",
+  "outputSha256": "59dc89043598eeb9f5824b3e64bda738c54ff021acf62809f4f4025186df97cf",
+  "providerOutputSha256": "28850c38370df7378a2f90033535c5cfbaba058318e56c0f57f98c9a7a7e1280",
+  "inputLimitsSha256": "13748a673e500a3c2f1512a9c82eb938ebeb0f5912cc9338da83a88f0ed83bc1",
+  "zodOutputSha256": "34b5fb1b6052d637fefdb3526712228381627f6a376cec854dd6188cd6e4542c",
+  "dependencyBuild": "zod-build-manifest.json",
   "bundledPackages": [
     {
       "name": "dom-serializer",
@@ -48,7 +51,7 @@
     },
     {
       "name": "zod",
-      "version": "3.25.76",
+      "version": "4.6.6",
       "license": "MIT"
     }
   ]

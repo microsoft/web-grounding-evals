@@ -12,7 +12,7 @@ import dns from 'node:dns/promises';
 import { EventEmitter } from 'node:events';
 import { spawnSync } from 'node:child_process';
 import { cli, main, runEvaluation, replaceEvaluationFileAtomically, persistEvaluationCheckpoint } from './evaluate.mjs';
-import { scoreCapture, summarize, benchmarkSourceHashes } from './run.mjs';
+import { scoreCapture, summarize, benchmarkSourceHashes, scorerIdentity } from './run.mjs';
 import { adapterIdentity, hash } from './trace.mjs';
 import { metadataReport, safeLiveFailure, sharedFCDReference } from './retention.mjs';
 import { ProviderRequestError } from './providers/shared.mjs';
@@ -227,7 +227,8 @@ function fakeEvaluator(context, { mutate, failAt = 0, signal } = {}) {
     }
     const scored = scoreCapture(input, panel);
     if (!sourceMetadata) {
-      sourceMetadata = { sourceHashes: await benchmarkSourceHashes() };
+      sourceMetadata = { sourceHashes: await benchmarkSourceHashes(),
+        ef: await scorerIdentity(undefined, true), fcd: await scorerIdentity() };
     }
     const sourceHashes = { ...sourceMetadata.sourceHashes };
     const judge = panel === 'ef' ? judgeConfig : null;
@@ -238,7 +239,7 @@ function fakeEvaluator(context, { mutate, failAt = 0, signal } = {}) {
       feedId: arg('--feed-id'), fixture: true,
     } : null;
     const full = { version: 'freshsearch-launch-report-v1', panel, kind: 'live-capture',
-      source: { outputSha256: sourceHashes[panel === 'ef' ? 'freshsearch-confirmed-clock.cjs' : 'freshsearch.cjs'] },
+      source: structuredClone(sourceMetadata[panel]),
       policy: scored.policy,
       cases: scored.rows.map(row => ({
         ...row, searchMs: calls.length * 100, effectiveConfigHash: hash({ panel, provider: adapter.providerId }),
@@ -728,7 +729,7 @@ test('quiet suppresses progress lines and the CLI exits 2 with a summary pointer
 
 for (const [name, mutate, message] of [
   ['policy', raw => { raw.policy.extraVersion = 'different'; }, /policy or provenance changed/],
-  ['source', raw => { raw.source.outputSha256 = 'b'.repeat(64); }, /scorer or adapter changed/],
+  ['source', raw => { raw.source.outputSha256 = 'b'.repeat(64); }, /Scorer identity fingerprint mismatch/],
   ['adapter', raw => { raw.execution.adapter.entrySha256 = 'f'.repeat(64); }, /scorer or adapter changed/],
   ['settings', raw => { raw.cases.forEach(row => { row.effectiveConfigHash = 'f'.repeat(64); }); }, /provider configuration changed/],
   ['duplicate receipt', raw => { raw.receiptId = '00000000-0000-4000-8000-000000000001'; }, /Duplicate or missing/],

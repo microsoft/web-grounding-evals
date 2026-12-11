@@ -6,7 +6,7 @@
   "description": "Standalone runner and scorer for the FreshSearch benchmark",
   "scripts": {
     "pretest": "node --input-type=module -e \"import { assertRuntimeSupport } from './runtime.mjs'; assertRuntimeSupport()\"",
-    "test": "node --test runner.test.mjs providers/providers.test.mjs report.test.mjs trace.test.mjs ef.test.mjs ef-clock.test.mjs evaluate.test.mjs fcd-parity.test.mjs",
+    "test": "node --test input-limits.test.cjs runner.test.mjs providers/providers.test.mjs report.test.mjs trace.test.mjs ef.test.mjs ef-clock.test.mjs evaluate.test.mjs fcd-parity.test.mjs",
     "report": "node report.mjs",
     "smoke:clean": "node clean-smoke.cjs",
     "smoke:ef": "node run.mjs --panel ef --input examples/ef.json --out local-runs/ef",
