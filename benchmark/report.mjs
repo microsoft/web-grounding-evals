@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 import freshsearch from './freshsearch.cjs';
 import { renderViewer } from './report-ui.mjs';
 import { runCli } from './cli.mjs';
+import { parseScorerIdentity } from './scorer-identity.cjs';
 
 const MAX_FILE = 8 * 1024 * 1024;
 const MAX_TOTAL = 32 * 1024 * 1024;
@@ -222,7 +223,7 @@ export function parseReport(report) {
   const outputSha256 = source && !('sourceCommit' in source) && !('sourceRepository' in source) &&
     !('sourceCommit' in report) && /^[a-f0-9]{64}$/.test(source.outputSha256 ?? '') ?
     source.outputSha256 : null;
-  const provenance = { outputSha256 };
+  const provenance = outputSha256 ? parseScorerIdentity(source) : { outputSha256: null };
   if (report.inputHash !== undefined) ensure(typeof report.inputHash === 'string' &&
     /^[a-f0-9]{64}$/.test(report.inputHash), 'Invalid inputHash');
   if (report.receiptId !== undefined) ensure(typeof report.receiptId === 'string' &&
@@ -355,9 +356,10 @@ export async function collectRuns(directories) {
       }
       run.status = 'complete';
       if (!report.inputHash && !report.receiptId) run.diagnostics.push('Legacy report lacks inputHash: only exact report copies can be deduplicated.');
-      if (!report.provenance.outputSha256) run.diagnostics.push('Missing scorer provenance: isolated from other runs.');
+      if (!report.provenance.identitySha256) run.diagnostics.push(
+        'Missing scorer provenance (composite identity): isolated from other runs; legacy application hashes do not identify external validators.');
       const signature = hash({ panel: report.panel, kind: report.kind, policy: report.policy,
-        source: report.provenance.outputSha256,
+        source: report.provenance.identitySha256 ?? null,
         ...(raw.version === 'freshsearch-traced-report-v1' ? { execution: {
           sourceHashes: raw.execution?.sourceHashes ?? null,
           adapter: raw.execution?.adapter ?? null,
@@ -365,7 +367,7 @@ export async function collectRuns(directories) {
           judgeConfigHashes: [...new Set(raw.cases.map(item => item.judge?.configHash ?? null))].sort(),
           promptVersions: [...new Set(raw.cases.map(item => item.judge?.promptVersion ?? null))].sort(),
         } } : {}),
-        missingSource: report.provenance.outputSha256 ? null : hash(raw) });
+        missingSource: report.provenance.identitySha256 ? null : hash(raw) });
       const identity = hash([signature, report.inputHash ?? report.receiptId ?? hash(raw)]);
       const reportHash = hash(report);
       const previous = identities.get(identity);

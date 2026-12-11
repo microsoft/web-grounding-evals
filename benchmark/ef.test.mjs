@@ -831,16 +831,29 @@ test('five-result original chunks reserve separately; second-chunk failure retai
 for (const judge of [configuration, responsesConfiguration]) {
   test(`${judge.transport ?? 'openai'} judge timeout covers response body and retains reservation with no retry`, async () => {
     const h = harness({ config: { ...judgeConfiguration(judge, environment), timeoutMs: 10 } });
-    h.fetchImpl = async (_, options) => ({ ok: true, json: () => new Promise((_, reject) => {
-      const keepAlive = setTimeout(() => reject(new Error('deadline was not enforced')), 500);
+    h.fetchImpl = async (_, options) => new Response(new ReadableStream({ start(controller) {
+      const keepAlive = setTimeout(() => controller.error(new Error('deadline was not enforced')), 500);
       options.signal.addEventListener('abort', () => {
-        clearTimeout(keepAlive); reject(options.signal.reason);
+        clearTimeout(keepAlive); controller.error(options.signal.reason);
       }, { once: true });
-    }) });
+    } }));
     await assert.rejects(evaluateEF(h), /timeout/i);
     assert.equal(h.input.traces[0].judge.attempts.length, 1);
   });
 }
+
+test('judge rejects oversized streamed JSON without retrying its reserved call', async () => {
+  const h = harness();
+  let calls = 0;
+  h.fetchImpl = async () => {
+    calls++;
+    return new Response(JSON.stringify({ value: 'x'.repeat(1048576) }),
+      { headers: { 'content-length': '1' } });
+  };
+  await assert.rejects(evaluateEF(h), error => error.name === 'InputLimitError');
+  assert.equal(calls, 1);
+  assert.equal(h.input.traces[0].judge.attempts.length, 1);
+});
 
 for (const judge of [configuration, azureConfiguration, responsesConfiguration]) {
   test(`CLI ${judge.transport ?? 'openai'} writes metadata-only receipts without retaining source or judge content`,

@@ -1,0 +1,21 @@
+name: Commit metadata privacy
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  commit-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Fetch trusted main base for branch and tag pushes
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+        run: git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: node tools/check-commit-metadata.cjs --ci

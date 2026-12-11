@@ -17,6 +17,8 @@ import { currentEFTask, evaluateConfirmedClockEF, scoreConfirmedClockEFCapture,
 import { failureHint, metadataCheckpoint, metadataReport, newReceiptKey, requireAuthorizedUse, requireSafeIdentifier,
   safeLiveFailure, sharedFCDReference } from './retention.mjs';
 import { runCli } from './cli.mjs';
+import { readJsonFile } from './input-limits.cjs';
+import { createScorerIdentity, BENCHMARK_SOURCE_FILES } from './scorer-identity.cjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const usage = [
@@ -36,7 +38,7 @@ const usage = [
   '--out must be a new folder; existing results are never overwritten.',
 ].join('\n');
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-const json = async name => JSON.parse(await fs.readFile(name, 'utf8'));
+const json = readJsonFile;
 const ensure = (condition, message) => { if (!condition) throw new Error(message); };
 const timestamp = value => typeof value === 'string' && /(Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value));
 const fcdCaptureVersion = 'freshsearch-fcd-capture-v1';
@@ -296,7 +298,7 @@ export async function scoreCaptureForReplay(input, panel) {
     const bundleName = confirmedClock ? 'freshsearch-confirmed-clock.cjs' : 'freshsearch.cjs';
     const sourceHashes = await benchmarkSourceHashes();
     const source = await scorerIdentity(sourceHashes[bundleName], confirmedClock);
-    ensure(input.execution?.source?.outputSha256 === source.outputSha256 &&
+    ensure(input.execution?.source?.identitySha256 === source.identitySha256 &&
       input.execution?.sourceHashes && hash(input.execution.sourceHashes) === hash(sourceHashes),
     'Capture source differs from this runner; use its original scorer');
   }
@@ -336,10 +338,7 @@ export function summarize(scored, panel) {
 
 export async function benchmarkSourceHashes() {
   const hashes = {};
-  for (const name of ['run.mjs', 'trace.mjs', 'retention.mjs', 'runtime.mjs', 'ef.mjs', 'ef-clock.mjs',
-    'providers/normalization.cjs',
-    'evaluate.mjs', 'evaluation-report.mjs', 'report.mjs', 'freshsearch.cjs',
-    'freshsearch-confirmed-clock.cjs']) {
+  for (const name of BENCHMARK_SOURCE_FILES) {
     hashes[name] = createHash('sha256').update(await fs.readFile(path.join(root, name))).digest('hex');
   }
   return hashes;
@@ -352,7 +351,13 @@ export async function scorerIdentity(actualHash, confirmedClock = false) {
   actualHash ??= createHash('sha256').update(await fs.readFile(path.join(root, bundleName))).digest('hex');
   ensure(/^[a-f0-9]{64}$/.test(manifest.outputSha256) && manifest.outputSha256 === actualHash,
     'Scorer bundle hash does not match build manifest');
-  return { outputSha256: actualHash };
+  ensure(manifest.inputLimitsSha256 === createHash('sha256')
+    .update(await fs.readFile(path.join(root, 'input-limits.cjs'))).digest('hex'),
+  'Input limits hash does not match build manifest');
+  ensure(manifest.zodOutputSha256 === createHash('sha256')
+    .update(await fs.readFile(path.join(root, 'zod.cjs'))).digest('hex'),
+  'Zod dependency hash does not match build manifest');
+  return createScorerIdentity(actualHash, manifest.zodOutputSha256, manifest.inputLimitsSha256);
 }
 
 function validateEFTasks(tasks, maximum) {

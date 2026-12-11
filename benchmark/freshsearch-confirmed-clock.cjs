@@ -2,9 +2,11 @@
 // Microsoft-authored portions are licensed under the MIT license.
 // Third-party components retain their licenses; see NOTICE at the repository root.
 
+var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
+var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __export = (target, all) => {
   for (var name in all)
@@ -18,6 +20,14 @@ var __copyProps = (to, from, except, desc) => {
   }
   return to;
 };
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
 // Module: index.mjs
@@ -55,4050 +65,10 @@ __export(index_exports, {
   validateFreshSearchLabelerInput: () => validateFreshSearchLabelerInput,
   validateFreshSearchRecordForTask: () => validateFreshSearchRecordForTask,
   workflowFingerprint: () => workflowFingerprint,
-  z: () => external_exports
+  z: () => import_zod15.z
 });
 module.exports = __toCommonJS(index_exports);
-
-// node_modules/zod/v3/external.js
-var external_exports = {};
-__export(external_exports, {
-  BRAND: () => BRAND,
-  DIRTY: () => DIRTY,
-  EMPTY_PATH: () => EMPTY_PATH,
-  INVALID: () => INVALID,
-  NEVER: () => NEVER,
-  OK: () => OK,
-  ParseStatus: () => ParseStatus,
-  Schema: () => ZodType,
-  ZodAny: () => ZodAny,
-  ZodArray: () => ZodArray,
-  ZodBigInt: () => ZodBigInt,
-  ZodBoolean: () => ZodBoolean,
-  ZodBranded: () => ZodBranded,
-  ZodCatch: () => ZodCatch,
-  ZodDate: () => ZodDate,
-  ZodDefault: () => ZodDefault,
-  ZodDiscriminatedUnion: () => ZodDiscriminatedUnion,
-  ZodEffects: () => ZodEffects,
-  ZodEnum: () => ZodEnum,
-  ZodError: () => ZodError,
-  ZodFirstPartyTypeKind: () => ZodFirstPartyTypeKind,
-  ZodFunction: () => ZodFunction,
-  ZodIntersection: () => ZodIntersection,
-  ZodIssueCode: () => ZodIssueCode,
-  ZodLazy: () => ZodLazy,
-  ZodLiteral: () => ZodLiteral,
-  ZodMap: () => ZodMap,
-  ZodNaN: () => ZodNaN,
-  ZodNativeEnum: () => ZodNativeEnum,
-  ZodNever: () => ZodNever,
-  ZodNull: () => ZodNull,
-  ZodNullable: () => ZodNullable,
-  ZodNumber: () => ZodNumber,
-  ZodObject: () => ZodObject,
-  ZodOptional: () => ZodOptional,
-  ZodParsedType: () => ZodParsedType,
-  ZodPipeline: () => ZodPipeline,
-  ZodPromise: () => ZodPromise,
-  ZodReadonly: () => ZodReadonly,
-  ZodRecord: () => ZodRecord,
-  ZodSchema: () => ZodType,
-  ZodSet: () => ZodSet,
-  ZodString: () => ZodString,
-  ZodSymbol: () => ZodSymbol,
-  ZodTransformer: () => ZodEffects,
-  ZodTuple: () => ZodTuple,
-  ZodType: () => ZodType,
-  ZodUndefined: () => ZodUndefined,
-  ZodUnion: () => ZodUnion,
-  ZodUnknown: () => ZodUnknown,
-  ZodVoid: () => ZodVoid,
-  addIssueToContext: () => addIssueToContext,
-  any: () => anyType,
-  array: () => arrayType,
-  bigint: () => bigIntType,
-  boolean: () => booleanType,
-  coerce: () => coerce,
-  custom: () => custom,
-  date: () => dateType,
-  datetimeRegex: () => datetimeRegex,
-  defaultErrorMap: () => en_default,
-  discriminatedUnion: () => discriminatedUnionType,
-  effect: () => effectsType,
-  enum: () => enumType,
-  function: () => functionType,
-  getErrorMap: () => getErrorMap,
-  getParsedType: () => getParsedType,
-  instanceof: () => instanceOfType,
-  intersection: () => intersectionType,
-  isAborted: () => isAborted,
-  isAsync: () => isAsync,
-  isDirty: () => isDirty,
-  isValid: () => isValid,
-  late: () => late,
-  lazy: () => lazyType,
-  literal: () => literalType,
-  makeIssue: () => makeIssue,
-  map: () => mapType,
-  nan: () => nanType,
-  nativeEnum: () => nativeEnumType,
-  never: () => neverType,
-  null: () => nullType,
-  nullable: () => nullableType,
-  number: () => numberType,
-  object: () => objectType,
-  objectUtil: () => objectUtil,
-  oboolean: () => oboolean,
-  onumber: () => onumber,
-  optional: () => optionalType,
-  ostring: () => ostring,
-  pipeline: () => pipelineType,
-  preprocess: () => preprocessType,
-  promise: () => promiseType,
-  quotelessJson: () => quotelessJson,
-  record: () => recordType,
-  set: () => setType,
-  setErrorMap: () => setErrorMap,
-  strictObject: () => strictObjectType,
-  string: () => stringType,
-  symbol: () => symbolType,
-  transformer: () => effectsType,
-  tuple: () => tupleType,
-  undefined: () => undefinedType,
-  union: () => unionType,
-  unknown: () => unknownType,
-  util: () => util,
-  void: () => voidType
-});
-
-// node_modules/zod/v3/helpers/util.js
-var util;
-(function(util2) {
-  util2.assertEqual = (_) => {
-  };
-  function assertIs(_arg) {
-  }
-  util2.assertIs = assertIs;
-  function assertNever(_x) {
-    throw new Error();
-  }
-  util2.assertNever = assertNever;
-  util2.arrayToEnum = (items) => {
-    const obj = {};
-    for (const item of items) {
-      obj[item] = item;
-    }
-    return obj;
-  };
-  util2.getValidEnumValues = (obj) => {
-    const validKeys = util2.objectKeys(obj).filter((k) => typeof obj[obj[k]] !== "number");
-    const filtered = {};
-    for (const k of validKeys) {
-      filtered[k] = obj[k];
-    }
-    return util2.objectValues(filtered);
-  };
-  util2.objectValues = (obj) => {
-    return util2.objectKeys(obj).map(function(e) {
-      return obj[e];
-    });
-  };
-  util2.objectKeys = typeof Object.keys === "function" ? (obj) => Object.keys(obj) : (object) => {
-    const keys = [];
-    for (const key in object) {
-      if (Object.prototype.hasOwnProperty.call(object, key)) {
-        keys.push(key);
-      }
-    }
-    return keys;
-  };
-  util2.find = (arr, checker) => {
-    for (const item of arr) {
-      if (checker(item))
-        return item;
-    }
-    return void 0;
-  };
-  util2.isInteger = typeof Number.isInteger === "function" ? (val) => Number.isInteger(val) : (val) => typeof val === "number" && Number.isFinite(val) && Math.floor(val) === val;
-  function joinValues(array, separator = " | ") {
-    return array.map((val) => typeof val === "string" ? `'${val}'` : val).join(separator);
-  }
-  util2.joinValues = joinValues;
-  util2.jsonStringifyReplacer = (_, value) => {
-    if (typeof value === "bigint") {
-      return value.toString();
-    }
-    return value;
-  };
-})(util || (util = {}));
-var objectUtil;
-(function(objectUtil2) {
-  objectUtil2.mergeShapes = (first, second) => {
-    return {
-      ...first,
-      ...second
-      // second overwrites first
-    };
-  };
-})(objectUtil || (objectUtil = {}));
-var ZodParsedType = util.arrayToEnum([
-  "string",
-  "nan",
-  "number",
-  "integer",
-  "float",
-  "boolean",
-  "date",
-  "bigint",
-  "symbol",
-  "function",
-  "undefined",
-  "null",
-  "array",
-  "object",
-  "unknown",
-  "promise",
-  "void",
-  "never",
-  "map",
-  "set"
-]);
-var getParsedType = (data) => {
-  const t = typeof data;
-  switch (t) {
-    case "undefined":
-      return ZodParsedType.undefined;
-    case "string":
-      return ZodParsedType.string;
-    case "number":
-      return Number.isNaN(data) ? ZodParsedType.nan : ZodParsedType.number;
-    case "boolean":
-      return ZodParsedType.boolean;
-    case "function":
-      return ZodParsedType.function;
-    case "bigint":
-      return ZodParsedType.bigint;
-    case "symbol":
-      return ZodParsedType.symbol;
-    case "object":
-      if (Array.isArray(data)) {
-        return ZodParsedType.array;
-      }
-      if (data === null) {
-        return ZodParsedType.null;
-      }
-      if (data.then && typeof data.then === "function" && data.catch && typeof data.catch === "function") {
-        return ZodParsedType.promise;
-      }
-      if (typeof Map !== "undefined" && data instanceof Map) {
-        return ZodParsedType.map;
-      }
-      if (typeof Set !== "undefined" && data instanceof Set) {
-        return ZodParsedType.set;
-      }
-      if (typeof Date !== "undefined" && data instanceof Date) {
-        return ZodParsedType.date;
-      }
-      return ZodParsedType.object;
-    default:
-      return ZodParsedType.unknown;
-  }
-};
-
-// node_modules/zod/v3/ZodError.js
-var ZodIssueCode = util.arrayToEnum([
-  "invalid_type",
-  "invalid_literal",
-  "custom",
-  "invalid_union",
-  "invalid_union_discriminator",
-  "invalid_enum_value",
-  "unrecognized_keys",
-  "invalid_arguments",
-  "invalid_return_type",
-  "invalid_date",
-  "invalid_string",
-  "too_small",
-  "too_big",
-  "invalid_intersection_types",
-  "not_multiple_of",
-  "not_finite"
-]);
-var quotelessJson = (obj) => {
-  const json = JSON.stringify(obj, null, 2);
-  return json.replace(/"([^"]+)":/g, "$1:");
-};
-var ZodError = class _ZodError extends Error {
-  get errors() {
-    return this.issues;
-  }
-  constructor(issues) {
-    super();
-    this.issues = [];
-    this.addIssue = (sub) => {
-      this.issues = [...this.issues, sub];
-    };
-    this.addIssues = (subs = []) => {
-      this.issues = [...this.issues, ...subs];
-    };
-    const actualProto = new.target.prototype;
-    if (Object.setPrototypeOf) {
-      Object.setPrototypeOf(this, actualProto);
-    } else {
-      this.__proto__ = actualProto;
-    }
-    this.name = "ZodError";
-    this.issues = issues;
-  }
-  format(_mapper) {
-    const mapper = _mapper || function(issue) {
-      return issue.message;
-    };
-    const fieldErrors = { _errors: [] };
-    const processError = (error) => {
-      for (const issue of error.issues) {
-        if (issue.code === "invalid_union") {
-          issue.unionErrors.map(processError);
-        } else if (issue.code === "invalid_return_type") {
-          processError(issue.returnTypeError);
-        } else if (issue.code === "invalid_arguments") {
-          processError(issue.argumentsError);
-        } else if (issue.path.length === 0) {
-          fieldErrors._errors.push(mapper(issue));
-        } else {
-          let curr = fieldErrors;
-          let i = 0;
-          while (i < issue.path.length) {
-            const el = issue.path[i];
-            const terminal = i === issue.path.length - 1;
-            if (!terminal) {
-              curr[el] = curr[el] || { _errors: [] };
-            } else {
-              curr[el] = curr[el] || { _errors: [] };
-              curr[el]._errors.push(mapper(issue));
-            }
-            curr = curr[el];
-            i++;
-          }
-        }
-      }
-    };
-    processError(this);
-    return fieldErrors;
-  }
-  static assert(value) {
-    if (!(value instanceof _ZodError)) {
-      throw new Error(`Not a ZodError: ${value}`);
-    }
-  }
-  toString() {
-    return this.message;
-  }
-  get message() {
-    return JSON.stringify(this.issues, util.jsonStringifyReplacer, 2);
-  }
-  get isEmpty() {
-    return this.issues.length === 0;
-  }
-  flatten(mapper = (issue) => issue.message) {
-    const fieldErrors = {};
-    const formErrors = [];
-    for (const sub of this.issues) {
-      if (sub.path.length > 0) {
-        const firstEl = sub.path[0];
-        fieldErrors[firstEl] = fieldErrors[firstEl] || [];
-        fieldErrors[firstEl].push(mapper(sub));
-      } else {
-        formErrors.push(mapper(sub));
-      }
-    }
-    return { formErrors, fieldErrors };
-  }
-  get formErrors() {
-    return this.flatten();
-  }
-};
-ZodError.create = (issues) => {
-  const error = new ZodError(issues);
-  return error;
-};
-
-// node_modules/zod/v3/locales/en.js
-var errorMap = (issue, _ctx) => {
-  let message;
-  switch (issue.code) {
-    case ZodIssueCode.invalid_type:
-      if (issue.received === ZodParsedType.undefined) {
-        message = "Required";
-      } else {
-        message = `Expected ${issue.expected}, received ${issue.received}`;
-      }
-      break;
-    case ZodIssueCode.invalid_literal:
-      message = `Invalid literal value, expected ${JSON.stringify(issue.expected, util.jsonStringifyReplacer)}`;
-      break;
-    case ZodIssueCode.unrecognized_keys:
-      message = `Unrecognized key(s) in object: ${util.joinValues(issue.keys, ", ")}`;
-      break;
-    case ZodIssueCode.invalid_union:
-      message = `Invalid input`;
-      break;
-    case ZodIssueCode.invalid_union_discriminator:
-      message = `Invalid discriminator value. Expected ${util.joinValues(issue.options)}`;
-      break;
-    case ZodIssueCode.invalid_enum_value:
-      message = `Invalid enum value. Expected ${util.joinValues(issue.options)}, received '${issue.received}'`;
-      break;
-    case ZodIssueCode.invalid_arguments:
-      message = `Invalid function arguments`;
-      break;
-    case ZodIssueCode.invalid_return_type:
-      message = `Invalid function return type`;
-      break;
-    case ZodIssueCode.invalid_date:
-      message = `Invalid date`;
-      break;
-    case ZodIssueCode.invalid_string:
-      if (typeof issue.validation === "object") {
-        if ("includes" in issue.validation) {
-          message = `Invalid input: must include "${issue.validation.includes}"`;
-          if (typeof issue.validation.position === "number") {
-            message = `${message} at one or more positions greater than or equal to ${issue.validation.position}`;
-          }
-        } else if ("startsWith" in issue.validation) {
-          message = `Invalid input: must start with "${issue.validation.startsWith}"`;
-        } else if ("endsWith" in issue.validation) {
-          message = `Invalid input: must end with "${issue.validation.endsWith}"`;
-        } else {
-          util.assertNever(issue.validation);
-        }
-      } else if (issue.validation !== "regex") {
-        message = `Invalid ${issue.validation}`;
-      } else {
-        message = "Invalid";
-      }
-      break;
-    case ZodIssueCode.too_small:
-      if (issue.type === "array")
-        message = `Array must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `more than`} ${issue.minimum} element(s)`;
-      else if (issue.type === "string")
-        message = `String must contain ${issue.exact ? "exactly" : issue.inclusive ? `at least` : `over`} ${issue.minimum} character(s)`;
-      else if (issue.type === "number")
-        message = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
-      else if (issue.type === "bigint")
-        message = `Number must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${issue.minimum}`;
-      else if (issue.type === "date")
-        message = `Date must be ${issue.exact ? `exactly equal to ` : issue.inclusive ? `greater than or equal to ` : `greater than `}${new Date(Number(issue.minimum))}`;
-      else
-        message = "Invalid input";
-      break;
-    case ZodIssueCode.too_big:
-      if (issue.type === "array")
-        message = `Array must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `less than`} ${issue.maximum} element(s)`;
-      else if (issue.type === "string")
-        message = `String must contain ${issue.exact ? `exactly` : issue.inclusive ? `at most` : `under`} ${issue.maximum} character(s)`;
-      else if (issue.type === "number")
-        message = `Number must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
-      else if (issue.type === "bigint")
-        message = `BigInt must be ${issue.exact ? `exactly` : issue.inclusive ? `less than or equal to` : `less than`} ${issue.maximum}`;
-      else if (issue.type === "date")
-        message = `Date must be ${issue.exact ? `exactly` : issue.inclusive ? `smaller than or equal to` : `smaller than`} ${new Date(Number(issue.maximum))}`;
-      else
-        message = "Invalid input";
-      break;
-    case ZodIssueCode.custom:
-      message = `Invalid input`;
-      break;
-    case ZodIssueCode.invalid_intersection_types:
-      message = `Intersection results could not be merged`;
-      break;
-    case ZodIssueCode.not_multiple_of:
-      message = `Number must be a multiple of ${issue.multipleOf}`;
-      break;
-    case ZodIssueCode.not_finite:
-      message = "Number must be finite";
-      break;
-    default:
-      message = _ctx.defaultError;
-      util.assertNever(issue);
-  }
-  return { message };
-};
-var en_default = errorMap;
-
-// node_modules/zod/v3/errors.js
-var overrideErrorMap = en_default;
-function setErrorMap(map) {
-  overrideErrorMap = map;
-}
-function getErrorMap() {
-  return overrideErrorMap;
-}
-
-// node_modules/zod/v3/helpers/parseUtil.js
-var makeIssue = (params) => {
-  const { data, path, errorMaps, issueData } = params;
-  const fullPath = [...path, ...issueData.path || []];
-  const fullIssue = {
-    ...issueData,
-    path: fullPath
-  };
-  if (issueData.message !== void 0) {
-    return {
-      ...issueData,
-      path: fullPath,
-      message: issueData.message
-    };
-  }
-  let errorMessage = "";
-  const maps = errorMaps.filter((m) => !!m).slice().reverse();
-  for (const map of maps) {
-    errorMessage = map(fullIssue, { data, defaultError: errorMessage }).message;
-  }
-  return {
-    ...issueData,
-    path: fullPath,
-    message: errorMessage
-  };
-};
-var EMPTY_PATH = [];
-function addIssueToContext(ctx, issueData) {
-  const overrideMap = getErrorMap();
-  const issue = makeIssue({
-    issueData,
-    data: ctx.data,
-    path: ctx.path,
-    errorMaps: [
-      ctx.common.contextualErrorMap,
-      // contextual error map is first priority
-      ctx.schemaErrorMap,
-      // then schema-bound map if available
-      overrideMap,
-      // then global override map
-      overrideMap === en_default ? void 0 : en_default
-      // then global default map
-    ].filter((x) => !!x)
-  });
-  ctx.common.issues.push(issue);
-}
-var ParseStatus = class _ParseStatus {
-  constructor() {
-    this.value = "valid";
-  }
-  dirty() {
-    if (this.value === "valid")
-      this.value = "dirty";
-  }
-  abort() {
-    if (this.value !== "aborted")
-      this.value = "aborted";
-  }
-  static mergeArray(status, results) {
-    const arrayValue = [];
-    for (const s of results) {
-      if (s.status === "aborted")
-        return INVALID;
-      if (s.status === "dirty")
-        status.dirty();
-      arrayValue.push(s.value);
-    }
-    return { status: status.value, value: arrayValue };
-  }
-  static async mergeObjectAsync(status, pairs) {
-    const syncPairs = [];
-    for (const pair of pairs) {
-      const key = await pair.key;
-      const value = await pair.value;
-      syncPairs.push({
-        key,
-        value
-      });
-    }
-    return _ParseStatus.mergeObjectSync(status, syncPairs);
-  }
-  static mergeObjectSync(status, pairs) {
-    const finalObject = {};
-    for (const pair of pairs) {
-      const { key, value } = pair;
-      if (key.status === "aborted")
-        return INVALID;
-      if (value.status === "aborted")
-        return INVALID;
-      if (key.status === "dirty")
-        status.dirty();
-      if (value.status === "dirty")
-        status.dirty();
-      if (key.value !== "__proto__" && (typeof value.value !== "undefined" || pair.alwaysSet)) {
-        finalObject[key.value] = value.value;
-      }
-    }
-    return { status: status.value, value: finalObject };
-  }
-};
-var INVALID = Object.freeze({
-  status: "aborted"
-});
-var DIRTY = (value) => ({ status: "dirty", value });
-var OK = (value) => ({ status: "valid", value });
-var isAborted = (x) => x.status === "aborted";
-var isDirty = (x) => x.status === "dirty";
-var isValid = (x) => x.status === "valid";
-var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
-
-// node_modules/zod/v3/helpers/errorUtil.js
-var errorUtil;
-(function(errorUtil2) {
-  errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
-  errorUtil2.toString = (message) => typeof message === "string" ? message : message?.message;
-})(errorUtil || (errorUtil = {}));
-
-// node_modules/zod/v3/types.js
-var ParseInputLazyPath = class {
-  constructor(parent, value, path, key) {
-    this._cachedPath = [];
-    this.parent = parent;
-    this.data = value;
-    this._path = path;
-    this._key = key;
-  }
-  get path() {
-    if (!this._cachedPath.length) {
-      if (Array.isArray(this._key)) {
-        this._cachedPath.push(...this._path, ...this._key);
-      } else {
-        this._cachedPath.push(...this._path, this._key);
-      }
-    }
-    return this._cachedPath;
-  }
-};
-var handleResult = (ctx, result) => {
-  if (isValid(result)) {
-    return { success: true, data: result.value };
-  } else {
-    if (!ctx.common.issues.length) {
-      throw new Error("Validation failed but no issues detected.");
-    }
-    return {
-      success: false,
-      get error() {
-        if (this._error)
-          return this._error;
-        const error = new ZodError(ctx.common.issues);
-        this._error = error;
-        return this._error;
-      }
-    };
-  }
-};
-function processCreateParams(params) {
-  if (!params)
-    return {};
-  const { errorMap: errorMap2, invalid_type_error, required_error, description } = params;
-  if (errorMap2 && (invalid_type_error || required_error)) {
-    throw new Error(`Can't use "invalid_type_error" or "required_error" in conjunction with custom error map.`);
-  }
-  if (errorMap2)
-    return { errorMap: errorMap2, description };
-  const customMap = (iss, ctx) => {
-    const { message } = params;
-    if (iss.code === "invalid_enum_value") {
-      return { message: message ?? ctx.defaultError };
-    }
-    if (typeof ctx.data === "undefined") {
-      return { message: message ?? required_error ?? ctx.defaultError };
-    }
-    if (iss.code !== "invalid_type")
-      return { message: ctx.defaultError };
-    return { message: message ?? invalid_type_error ?? ctx.defaultError };
-  };
-  return { errorMap: customMap, description };
-}
-var ZodType = class {
-  get description() {
-    return this._def.description;
-  }
-  _getType(input) {
-    return getParsedType(input.data);
-  }
-  _getOrReturnCtx(input, ctx) {
-    return ctx || {
-      common: input.parent.common,
-      data: input.data,
-      parsedType: getParsedType(input.data),
-      schemaErrorMap: this._def.errorMap,
-      path: input.path,
-      parent: input.parent
-    };
-  }
-  _processInputParams(input) {
-    return {
-      status: new ParseStatus(),
-      ctx: {
-        common: input.parent.common,
-        data: input.data,
-        parsedType: getParsedType(input.data),
-        schemaErrorMap: this._def.errorMap,
-        path: input.path,
-        parent: input.parent
-      }
-    };
-  }
-  _parseSync(input) {
-    const result = this._parse(input);
-    if (isAsync(result)) {
-      throw new Error("Synchronous parse encountered promise.");
-    }
-    return result;
-  }
-  _parseAsync(input) {
-    const result = this._parse(input);
-    return Promise.resolve(result);
-  }
-  parse(data, params) {
-    const result = this.safeParse(data, params);
-    if (result.success)
-      return result.data;
-    throw result.error;
-  }
-  safeParse(data, params) {
-    const ctx = {
-      common: {
-        issues: [],
-        async: params?.async ?? false,
-        contextualErrorMap: params?.errorMap
-      },
-      path: params?.path || [],
-      schemaErrorMap: this._def.errorMap,
-      parent: null,
-      data,
-      parsedType: getParsedType(data)
-    };
-    const result = this._parseSync({ data, path: ctx.path, parent: ctx });
-    return handleResult(ctx, result);
-  }
-  "~validate"(data) {
-    const ctx = {
-      common: {
-        issues: [],
-        async: !!this["~standard"].async
-      },
-      path: [],
-      schemaErrorMap: this._def.errorMap,
-      parent: null,
-      data,
-      parsedType: getParsedType(data)
-    };
-    if (!this["~standard"].async) {
-      try {
-        const result = this._parseSync({ data, path: [], parent: ctx });
-        return isValid(result) ? {
-          value: result.value
-        } : {
-          issues: ctx.common.issues
-        };
-      } catch (err) {
-        if (err?.message?.toLowerCase()?.includes("encountered")) {
-          this["~standard"].async = true;
-        }
-        ctx.common = {
-          issues: [],
-          async: true
-        };
-      }
-    }
-    return this._parseAsync({ data, path: [], parent: ctx }).then((result) => isValid(result) ? {
-      value: result.value
-    } : {
-      issues: ctx.common.issues
-    });
-  }
-  async parseAsync(data, params) {
-    const result = await this.safeParseAsync(data, params);
-    if (result.success)
-      return result.data;
-    throw result.error;
-  }
-  async safeParseAsync(data, params) {
-    const ctx = {
-      common: {
-        issues: [],
-        contextualErrorMap: params?.errorMap,
-        async: true
-      },
-      path: params?.path || [],
-      schemaErrorMap: this._def.errorMap,
-      parent: null,
-      data,
-      parsedType: getParsedType(data)
-    };
-    const maybeAsyncResult = this._parse({ data, path: ctx.path, parent: ctx });
-    const result = await (isAsync(maybeAsyncResult) ? maybeAsyncResult : Promise.resolve(maybeAsyncResult));
-    return handleResult(ctx, result);
-  }
-  refine(check, message) {
-    const getIssueProperties = (val) => {
-      if (typeof message === "string" || typeof message === "undefined") {
-        return { message };
-      } else if (typeof message === "function") {
-        return message(val);
-      } else {
-        return message;
-      }
-    };
-    return this._refinement((val, ctx) => {
-      const result = check(val);
-      const setError = () => ctx.addIssue({
-        code: ZodIssueCode.custom,
-        ...getIssueProperties(val)
-      });
-      if (typeof Promise !== "undefined" && result instanceof Promise) {
-        return result.then((data) => {
-          if (!data) {
-            setError();
-            return false;
-          } else {
-            return true;
-          }
-        });
-      }
-      if (!result) {
-        setError();
-        return false;
-      } else {
-        return true;
-      }
-    });
-  }
-  refinement(check, refinementData) {
-    return this._refinement((val, ctx) => {
-      if (!check(val)) {
-        ctx.addIssue(typeof refinementData === "function" ? refinementData(val, ctx) : refinementData);
-        return false;
-      } else {
-        return true;
-      }
-    });
-  }
-  _refinement(refinement) {
-    return new ZodEffects({
-      schema: this,
-      typeName: ZodFirstPartyTypeKind.ZodEffects,
-      effect: { type: "refinement", refinement }
-    });
-  }
-  superRefine(refinement) {
-    return this._refinement(refinement);
-  }
-  constructor(def) {
-    this.spa = this.safeParseAsync;
-    this._def = def;
-    this.parse = this.parse.bind(this);
-    this.safeParse = this.safeParse.bind(this);
-    this.parseAsync = this.parseAsync.bind(this);
-    this.safeParseAsync = this.safeParseAsync.bind(this);
-    this.spa = this.spa.bind(this);
-    this.refine = this.refine.bind(this);
-    this.refinement = this.refinement.bind(this);
-    this.superRefine = this.superRefine.bind(this);
-    this.optional = this.optional.bind(this);
-    this.nullable = this.nullable.bind(this);
-    this.nullish = this.nullish.bind(this);
-    this.array = this.array.bind(this);
-    this.promise = this.promise.bind(this);
-    this.or = this.or.bind(this);
-    this.and = this.and.bind(this);
-    this.transform = this.transform.bind(this);
-    this.brand = this.brand.bind(this);
-    this.default = this.default.bind(this);
-    this.catch = this.catch.bind(this);
-    this.describe = this.describe.bind(this);
-    this.pipe = this.pipe.bind(this);
-    this.readonly = this.readonly.bind(this);
-    this.isNullable = this.isNullable.bind(this);
-    this.isOptional = this.isOptional.bind(this);
-    this["~standard"] = {
-      version: 1,
-      vendor: "zod",
-      validate: (data) => this["~validate"](data)
-    };
-  }
-  optional() {
-    return ZodOptional.create(this, this._def);
-  }
-  nullable() {
-    return ZodNullable.create(this, this._def);
-  }
-  nullish() {
-    return this.nullable().optional();
-  }
-  array() {
-    return ZodArray.create(this);
-  }
-  promise() {
-    return ZodPromise.create(this, this._def);
-  }
-  or(option) {
-    return ZodUnion.create([this, option], this._def);
-  }
-  and(incoming) {
-    return ZodIntersection.create(this, incoming, this._def);
-  }
-  transform(transform) {
-    return new ZodEffects({
-      ...processCreateParams(this._def),
-      schema: this,
-      typeName: ZodFirstPartyTypeKind.ZodEffects,
-      effect: { type: "transform", transform }
-    });
-  }
-  default(def) {
-    const defaultValueFunc = typeof def === "function" ? def : () => def;
-    return new ZodDefault({
-      ...processCreateParams(this._def),
-      innerType: this,
-      defaultValue: defaultValueFunc,
-      typeName: ZodFirstPartyTypeKind.ZodDefault
-    });
-  }
-  brand() {
-    return new ZodBranded({
-      typeName: ZodFirstPartyTypeKind.ZodBranded,
-      type: this,
-      ...processCreateParams(this._def)
-    });
-  }
-  catch(def) {
-    const catchValueFunc = typeof def === "function" ? def : () => def;
-    return new ZodCatch({
-      ...processCreateParams(this._def),
-      innerType: this,
-      catchValue: catchValueFunc,
-      typeName: ZodFirstPartyTypeKind.ZodCatch
-    });
-  }
-  describe(description) {
-    const This = this.constructor;
-    return new This({
-      ...this._def,
-      description
-    });
-  }
-  pipe(target) {
-    return ZodPipeline.create(this, target);
-  }
-  readonly() {
-    return ZodReadonly.create(this);
-  }
-  isOptional() {
-    return this.safeParse(void 0).success;
-  }
-  isNullable() {
-    return this.safeParse(null).success;
-  }
-};
-var cuidRegex = /^c[^\s-]{8,}$/i;
-var cuid2Regex = /^[0-9a-z]+$/;
-var ulidRegex = /^[0-9A-HJKMNP-TV-Z]{26}$/i;
-var uuidRegex = /^[0-9a-fA-F]{8}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{4}\b-[0-9a-fA-F]{12}$/i;
-var nanoidRegex = /^[a-z0-9_-]{21}$/i;
-var jwtRegex = /^[A-Za-z0-9-_]+\.[A-Za-z0-9-_]+\.[A-Za-z0-9-_]*$/;
-var durationRegex = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/;
-var emailRegex = /^(?!\.)(?!.*\.\.)([A-Z0-9_'+\-\.]*)[A-Z0-9_+-]@([A-Z0-9][A-Z0-9\-]*\.)+[A-Z]{2,}$/i;
-var _emojiRegex = `^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$`;
-var emojiRegex;
-var ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/;
-var ipv4CidrRegex = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\/(3[0-2]|[12]?[0-9])$/;
-var ipv6Regex = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$/;
-var ipv6CidrRegex = /^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))\/(12[0-8]|1[01][0-9]|[1-9]?[0-9])$/;
-var base64Regex = /^([0-9a-zA-Z+/]{4})*(([0-9a-zA-Z+/]{2}==)|([0-9a-zA-Z+/]{3}=))?$/;
-var base64urlRegex = /^([0-9a-zA-Z-_]{4})*(([0-9a-zA-Z-_]{2}(==)?)|([0-9a-zA-Z-_]{3}(=)?))?$/;
-var dateRegexSource = `((\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-((0[13578]|1[02])-(0[1-9]|[12]\\d|3[01])|(0[469]|11)-(0[1-9]|[12]\\d|30)|(02)-(0[1-9]|1\\d|2[0-8])))`;
-var dateRegex = new RegExp(`^${dateRegexSource}$`);
-function timeRegexSource(args) {
-  let secondsRegexSource = `[0-5]\\d`;
-  if (args.precision) {
-    secondsRegexSource = `${secondsRegexSource}\\.\\d{${args.precision}}`;
-  } else if (args.precision == null) {
-    secondsRegexSource = `${secondsRegexSource}(\\.\\d+)?`;
-  }
-  const secondsQuantifier = args.precision ? "+" : "?";
-  return `([01]\\d|2[0-3]):[0-5]\\d(:${secondsRegexSource})${secondsQuantifier}`;
-}
-function timeRegex(args) {
-  return new RegExp(`^${timeRegexSource(args)}$`);
-}
-function datetimeRegex(args) {
-  let regex = `${dateRegexSource}T${timeRegexSource(args)}`;
-  const opts = [];
-  opts.push(args.local ? `Z?` : `Z`);
-  if (args.offset)
-    opts.push(`([+-]\\d{2}:?\\d{2})`);
-  regex = `${regex}(${opts.join("|")})`;
-  return new RegExp(`^${regex}$`);
-}
-function isValidIP(ip, version) {
-  if ((version === "v4" || !version) && ipv4Regex.test(ip)) {
-    return true;
-  }
-  if ((version === "v6" || !version) && ipv6Regex.test(ip)) {
-    return true;
-  }
-  return false;
-}
-function isValidJWT(jwt, alg) {
-  if (!jwtRegex.test(jwt))
-    return false;
-  try {
-    const [header] = jwt.split(".");
-    if (!header)
-      return false;
-    const base64 = header.replace(/-/g, "+").replace(/_/g, "/").padEnd(header.length + (4 - header.length % 4) % 4, "=");
-    const decoded = JSON.parse(atob(base64));
-    if (typeof decoded !== "object" || decoded === null)
-      return false;
-    if ("typ" in decoded && decoded?.typ !== "JWT")
-      return false;
-    if (!decoded.alg)
-      return false;
-    if (alg && decoded.alg !== alg)
-      return false;
-    return true;
-  } catch {
-    return false;
-  }
-}
-function isValidCidr(ip, version) {
-  if ((version === "v4" || !version) && ipv4CidrRegex.test(ip)) {
-    return true;
-  }
-  if ((version === "v6" || !version) && ipv6CidrRegex.test(ip)) {
-    return true;
-  }
-  return false;
-}
-var ZodString = class _ZodString extends ZodType {
-  _parse(input) {
-    if (this._def.coerce) {
-      input.data = String(input.data);
-    }
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.string) {
-      const ctx2 = this._getOrReturnCtx(input);
-      addIssueToContext(ctx2, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.string,
-        received: ctx2.parsedType
-      });
-      return INVALID;
-    }
-    const status = new ParseStatus();
-    let ctx = void 0;
-    for (const check of this._def.checks) {
-      if (check.kind === "min") {
-        if (input.data.length < check.value) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.too_small,
-            minimum: check.value,
-            type: "string",
-            inclusive: true,
-            exact: false,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "max") {
-        if (input.data.length > check.value) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.too_big,
-            maximum: check.value,
-            type: "string",
-            inclusive: true,
-            exact: false,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "length") {
-        const tooBig = input.data.length > check.value;
-        const tooSmall = input.data.length < check.value;
-        if (tooBig || tooSmall) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          if (tooBig) {
-            addIssueToContext(ctx, {
-              code: ZodIssueCode.too_big,
-              maximum: check.value,
-              type: "string",
-              inclusive: true,
-              exact: true,
-              message: check.message
-            });
-          } else if (tooSmall) {
-            addIssueToContext(ctx, {
-              code: ZodIssueCode.too_small,
-              minimum: check.value,
-              type: "string",
-              inclusive: true,
-              exact: true,
-              message: check.message
-            });
-          }
-          status.dirty();
-        }
-      } else if (check.kind === "email") {
-        if (!emailRegex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "email",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "emoji") {
-        if (!emojiRegex) {
-          emojiRegex = new RegExp(_emojiRegex, "u");
-        }
-        if (!emojiRegex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "emoji",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "uuid") {
-        if (!uuidRegex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "uuid",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "nanoid") {
-        if (!nanoidRegex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "nanoid",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "cuid") {
-        if (!cuidRegex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "cuid",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "cuid2") {
-        if (!cuid2Regex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "cuid2",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "ulid") {
-        if (!ulidRegex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "ulid",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "url") {
-        try {
-          new URL(input.data);
-        } catch {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "url",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "regex") {
-        check.regex.lastIndex = 0;
-        const testResult = check.regex.test(input.data);
-        if (!testResult) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "regex",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "trim") {
-        input.data = input.data.trim();
-      } else if (check.kind === "includes") {
-        if (!input.data.includes(check.value, check.position)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.invalid_string,
-            validation: { includes: check.value, position: check.position },
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "toLowerCase") {
-        input.data = input.data.toLowerCase();
-      } else if (check.kind === "toUpperCase") {
-        input.data = input.data.toUpperCase();
-      } else if (check.kind === "startsWith") {
-        if (!input.data.startsWith(check.value)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.invalid_string,
-            validation: { startsWith: check.value },
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "endsWith") {
-        if (!input.data.endsWith(check.value)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.invalid_string,
-            validation: { endsWith: check.value },
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "datetime") {
-        const regex = datetimeRegex(check);
-        if (!regex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.invalid_string,
-            validation: "datetime",
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "date") {
-        const regex = dateRegex;
-        if (!regex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.invalid_string,
-            validation: "date",
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "time") {
-        const regex = timeRegex(check);
-        if (!regex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.invalid_string,
-            validation: "time",
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "duration") {
-        if (!durationRegex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "duration",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "ip") {
-        if (!isValidIP(input.data, check.version)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "ip",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "jwt") {
-        if (!isValidJWT(input.data, check.alg)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "jwt",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "cidr") {
-        if (!isValidCidr(input.data, check.version)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "cidr",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "base64") {
-        if (!base64Regex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "base64",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "base64url") {
-        if (!base64urlRegex.test(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            validation: "base64url",
-            code: ZodIssueCode.invalid_string,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else {
-        util.assertNever(check);
-      }
-    }
-    return { status: status.value, value: input.data };
-  }
-  _regex(regex, validation, message) {
-    return this.refinement((data) => regex.test(data), {
-      validation,
-      code: ZodIssueCode.invalid_string,
-      ...errorUtil.errToObj(message)
-    });
-  }
-  _addCheck(check) {
-    return new _ZodString({
-      ...this._def,
-      checks: [...this._def.checks, check]
-    });
-  }
-  email(message) {
-    return this._addCheck({ kind: "email", ...errorUtil.errToObj(message) });
-  }
-  url(message) {
-    return this._addCheck({ kind: "url", ...errorUtil.errToObj(message) });
-  }
-  emoji(message) {
-    return this._addCheck({ kind: "emoji", ...errorUtil.errToObj(message) });
-  }
-  uuid(message) {
-    return this._addCheck({ kind: "uuid", ...errorUtil.errToObj(message) });
-  }
-  nanoid(message) {
-    return this._addCheck({ kind: "nanoid", ...errorUtil.errToObj(message) });
-  }
-  cuid(message) {
-    return this._addCheck({ kind: "cuid", ...errorUtil.errToObj(message) });
-  }
-  cuid2(message) {
-    return this._addCheck({ kind: "cuid2", ...errorUtil.errToObj(message) });
-  }
-  ulid(message) {
-    return this._addCheck({ kind: "ulid", ...errorUtil.errToObj(message) });
-  }
-  base64(message) {
-    return this._addCheck({ kind: "base64", ...errorUtil.errToObj(message) });
-  }
-  base64url(message) {
-    return this._addCheck({
-      kind: "base64url",
-      ...errorUtil.errToObj(message)
-    });
-  }
-  jwt(options) {
-    return this._addCheck({ kind: "jwt", ...errorUtil.errToObj(options) });
-  }
-  ip(options) {
-    return this._addCheck({ kind: "ip", ...errorUtil.errToObj(options) });
-  }
-  cidr(options) {
-    return this._addCheck({ kind: "cidr", ...errorUtil.errToObj(options) });
-  }
-  datetime(options) {
-    if (typeof options === "string") {
-      return this._addCheck({
-        kind: "datetime",
-        precision: null,
-        offset: false,
-        local: false,
-        message: options
-      });
-    }
-    return this._addCheck({
-      kind: "datetime",
-      precision: typeof options?.precision === "undefined" ? null : options?.precision,
-      offset: options?.offset ?? false,
-      local: options?.local ?? false,
-      ...errorUtil.errToObj(options?.message)
-    });
-  }
-  date(message) {
-    return this._addCheck({ kind: "date", message });
-  }
-  time(options) {
-    if (typeof options === "string") {
-      return this._addCheck({
-        kind: "time",
-        precision: null,
-        message: options
-      });
-    }
-    return this._addCheck({
-      kind: "time",
-      precision: typeof options?.precision === "undefined" ? null : options?.precision,
-      ...errorUtil.errToObj(options?.message)
-    });
-  }
-  duration(message) {
-    return this._addCheck({ kind: "duration", ...errorUtil.errToObj(message) });
-  }
-  regex(regex, message) {
-    return this._addCheck({
-      kind: "regex",
-      regex,
-      ...errorUtil.errToObj(message)
-    });
-  }
-  includes(value, options) {
-    return this._addCheck({
-      kind: "includes",
-      value,
-      position: options?.position,
-      ...errorUtil.errToObj(options?.message)
-    });
-  }
-  startsWith(value, message) {
-    return this._addCheck({
-      kind: "startsWith",
-      value,
-      ...errorUtil.errToObj(message)
-    });
-  }
-  endsWith(value, message) {
-    return this._addCheck({
-      kind: "endsWith",
-      value,
-      ...errorUtil.errToObj(message)
-    });
-  }
-  min(minLength, message) {
-    return this._addCheck({
-      kind: "min",
-      value: minLength,
-      ...errorUtil.errToObj(message)
-    });
-  }
-  max(maxLength, message) {
-    return this._addCheck({
-      kind: "max",
-      value: maxLength,
-      ...errorUtil.errToObj(message)
-    });
-  }
-  length(len, message) {
-    return this._addCheck({
-      kind: "length",
-      value: len,
-      ...errorUtil.errToObj(message)
-    });
-  }
-  /**
-   * Equivalent to `.min(1)`
-   */
-  nonempty(message) {
-    return this.min(1, errorUtil.errToObj(message));
-  }
-  trim() {
-    return new _ZodString({
-      ...this._def,
-      checks: [...this._def.checks, { kind: "trim" }]
-    });
-  }
-  toLowerCase() {
-    return new _ZodString({
-      ...this._def,
-      checks: [...this._def.checks, { kind: "toLowerCase" }]
-    });
-  }
-  toUpperCase() {
-    return new _ZodString({
-      ...this._def,
-      checks: [...this._def.checks, { kind: "toUpperCase" }]
-    });
-  }
-  get isDatetime() {
-    return !!this._def.checks.find((ch) => ch.kind === "datetime");
-  }
-  get isDate() {
-    return !!this._def.checks.find((ch) => ch.kind === "date");
-  }
-  get isTime() {
-    return !!this._def.checks.find((ch) => ch.kind === "time");
-  }
-  get isDuration() {
-    return !!this._def.checks.find((ch) => ch.kind === "duration");
-  }
-  get isEmail() {
-    return !!this._def.checks.find((ch) => ch.kind === "email");
-  }
-  get isURL() {
-    return !!this._def.checks.find((ch) => ch.kind === "url");
-  }
-  get isEmoji() {
-    return !!this._def.checks.find((ch) => ch.kind === "emoji");
-  }
-  get isUUID() {
-    return !!this._def.checks.find((ch) => ch.kind === "uuid");
-  }
-  get isNANOID() {
-    return !!this._def.checks.find((ch) => ch.kind === "nanoid");
-  }
-  get isCUID() {
-    return !!this._def.checks.find((ch) => ch.kind === "cuid");
-  }
-  get isCUID2() {
-    return !!this._def.checks.find((ch) => ch.kind === "cuid2");
-  }
-  get isULID() {
-    return !!this._def.checks.find((ch) => ch.kind === "ulid");
-  }
-  get isIP() {
-    return !!this._def.checks.find((ch) => ch.kind === "ip");
-  }
-  get isCIDR() {
-    return !!this._def.checks.find((ch) => ch.kind === "cidr");
-  }
-  get isBase64() {
-    return !!this._def.checks.find((ch) => ch.kind === "base64");
-  }
-  get isBase64url() {
-    return !!this._def.checks.find((ch) => ch.kind === "base64url");
-  }
-  get minLength() {
-    let min = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "min") {
-        if (min === null || ch.value > min)
-          min = ch.value;
-      }
-    }
-    return min;
-  }
-  get maxLength() {
-    let max = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "max") {
-        if (max === null || ch.value < max)
-          max = ch.value;
-      }
-    }
-    return max;
-  }
-};
-ZodString.create = (params) => {
-  return new ZodString({
-    checks: [],
-    typeName: ZodFirstPartyTypeKind.ZodString,
-    coerce: params?.coerce ?? false,
-    ...processCreateParams(params)
-  });
-};
-function floatSafeRemainder(val, step) {
-  const valDecCount = (val.toString().split(".")[1] || "").length;
-  const stepDecCount = (step.toString().split(".")[1] || "").length;
-  const decCount = valDecCount > stepDecCount ? valDecCount : stepDecCount;
-  const valInt = Number.parseInt(val.toFixed(decCount).replace(".", ""));
-  const stepInt = Number.parseInt(step.toFixed(decCount).replace(".", ""));
-  return valInt % stepInt / 10 ** decCount;
-}
-var ZodNumber = class _ZodNumber extends ZodType {
-  constructor() {
-    super(...arguments);
-    this.min = this.gte;
-    this.max = this.lte;
-    this.step = this.multipleOf;
-  }
-  _parse(input) {
-    if (this._def.coerce) {
-      input.data = Number(input.data);
-    }
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.number) {
-      const ctx2 = this._getOrReturnCtx(input);
-      addIssueToContext(ctx2, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.number,
-        received: ctx2.parsedType
-      });
-      return INVALID;
-    }
-    let ctx = void 0;
-    const status = new ParseStatus();
-    for (const check of this._def.checks) {
-      if (check.kind === "int") {
-        if (!util.isInteger(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.invalid_type,
-            expected: "integer",
-            received: "float",
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "min") {
-        const tooSmall = check.inclusive ? input.data < check.value : input.data <= check.value;
-        if (tooSmall) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.too_small,
-            minimum: check.value,
-            type: "number",
-            inclusive: check.inclusive,
-            exact: false,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "max") {
-        const tooBig = check.inclusive ? input.data > check.value : input.data >= check.value;
-        if (tooBig) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.too_big,
-            maximum: check.value,
-            type: "number",
-            inclusive: check.inclusive,
-            exact: false,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "multipleOf") {
-        if (floatSafeRemainder(input.data, check.value) !== 0) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.not_multiple_of,
-            multipleOf: check.value,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "finite") {
-        if (!Number.isFinite(input.data)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.not_finite,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else {
-        util.assertNever(check);
-      }
-    }
-    return { status: status.value, value: input.data };
-  }
-  gte(value, message) {
-    return this.setLimit("min", value, true, errorUtil.toString(message));
-  }
-  gt(value, message) {
-    return this.setLimit("min", value, false, errorUtil.toString(message));
-  }
-  lte(value, message) {
-    return this.setLimit("max", value, true, errorUtil.toString(message));
-  }
-  lt(value, message) {
-    return this.setLimit("max", value, false, errorUtil.toString(message));
-  }
-  setLimit(kind, value, inclusive, message) {
-    return new _ZodNumber({
-      ...this._def,
-      checks: [
-        ...this._def.checks,
-        {
-          kind,
-          value,
-          inclusive,
-          message: errorUtil.toString(message)
-        }
-      ]
-    });
-  }
-  _addCheck(check) {
-    return new _ZodNumber({
-      ...this._def,
-      checks: [...this._def.checks, check]
-    });
-  }
-  int(message) {
-    return this._addCheck({
-      kind: "int",
-      message: errorUtil.toString(message)
-    });
-  }
-  positive(message) {
-    return this._addCheck({
-      kind: "min",
-      value: 0,
-      inclusive: false,
-      message: errorUtil.toString(message)
-    });
-  }
-  negative(message) {
-    return this._addCheck({
-      kind: "max",
-      value: 0,
-      inclusive: false,
-      message: errorUtil.toString(message)
-    });
-  }
-  nonpositive(message) {
-    return this._addCheck({
-      kind: "max",
-      value: 0,
-      inclusive: true,
-      message: errorUtil.toString(message)
-    });
-  }
-  nonnegative(message) {
-    return this._addCheck({
-      kind: "min",
-      value: 0,
-      inclusive: true,
-      message: errorUtil.toString(message)
-    });
-  }
-  multipleOf(value, message) {
-    return this._addCheck({
-      kind: "multipleOf",
-      value,
-      message: errorUtil.toString(message)
-    });
-  }
-  finite(message) {
-    return this._addCheck({
-      kind: "finite",
-      message: errorUtil.toString(message)
-    });
-  }
-  safe(message) {
-    return this._addCheck({
-      kind: "min",
-      inclusive: true,
-      value: Number.MIN_SAFE_INTEGER,
-      message: errorUtil.toString(message)
-    })._addCheck({
-      kind: "max",
-      inclusive: true,
-      value: Number.MAX_SAFE_INTEGER,
-      message: errorUtil.toString(message)
-    });
-  }
-  get minValue() {
-    let min = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "min") {
-        if (min === null || ch.value > min)
-          min = ch.value;
-      }
-    }
-    return min;
-  }
-  get maxValue() {
-    let max = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "max") {
-        if (max === null || ch.value < max)
-          max = ch.value;
-      }
-    }
-    return max;
-  }
-  get isInt() {
-    return !!this._def.checks.find((ch) => ch.kind === "int" || ch.kind === "multipleOf" && util.isInteger(ch.value));
-  }
-  get isFinite() {
-    let max = null;
-    let min = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "finite" || ch.kind === "int" || ch.kind === "multipleOf") {
-        return true;
-      } else if (ch.kind === "min") {
-        if (min === null || ch.value > min)
-          min = ch.value;
-      } else if (ch.kind === "max") {
-        if (max === null || ch.value < max)
-          max = ch.value;
-      }
-    }
-    return Number.isFinite(min) && Number.isFinite(max);
-  }
-};
-ZodNumber.create = (params) => {
-  return new ZodNumber({
-    checks: [],
-    typeName: ZodFirstPartyTypeKind.ZodNumber,
-    coerce: params?.coerce || false,
-    ...processCreateParams(params)
-  });
-};
-var ZodBigInt = class _ZodBigInt extends ZodType {
-  constructor() {
-    super(...arguments);
-    this.min = this.gte;
-    this.max = this.lte;
-  }
-  _parse(input) {
-    if (this._def.coerce) {
-      try {
-        input.data = BigInt(input.data);
-      } catch {
-        return this._getInvalidInput(input);
-      }
-    }
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.bigint) {
-      return this._getInvalidInput(input);
-    }
-    let ctx = void 0;
-    const status = new ParseStatus();
-    for (const check of this._def.checks) {
-      if (check.kind === "min") {
-        const tooSmall = check.inclusive ? input.data < check.value : input.data <= check.value;
-        if (tooSmall) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.too_small,
-            type: "bigint",
-            minimum: check.value,
-            inclusive: check.inclusive,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "max") {
-        const tooBig = check.inclusive ? input.data > check.value : input.data >= check.value;
-        if (tooBig) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.too_big,
-            type: "bigint",
-            maximum: check.value,
-            inclusive: check.inclusive,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "multipleOf") {
-        if (input.data % check.value !== BigInt(0)) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.not_multiple_of,
-            multipleOf: check.value,
-            message: check.message
-          });
-          status.dirty();
-        }
-      } else {
-        util.assertNever(check);
-      }
-    }
-    return { status: status.value, value: input.data };
-  }
-  _getInvalidInput(input) {
-    const ctx = this._getOrReturnCtx(input);
-    addIssueToContext(ctx, {
-      code: ZodIssueCode.invalid_type,
-      expected: ZodParsedType.bigint,
-      received: ctx.parsedType
-    });
-    return INVALID;
-  }
-  gte(value, message) {
-    return this.setLimit("min", value, true, errorUtil.toString(message));
-  }
-  gt(value, message) {
-    return this.setLimit("min", value, false, errorUtil.toString(message));
-  }
-  lte(value, message) {
-    return this.setLimit("max", value, true, errorUtil.toString(message));
-  }
-  lt(value, message) {
-    return this.setLimit("max", value, false, errorUtil.toString(message));
-  }
-  setLimit(kind, value, inclusive, message) {
-    return new _ZodBigInt({
-      ...this._def,
-      checks: [
-        ...this._def.checks,
-        {
-          kind,
-          value,
-          inclusive,
-          message: errorUtil.toString(message)
-        }
-      ]
-    });
-  }
-  _addCheck(check) {
-    return new _ZodBigInt({
-      ...this._def,
-      checks: [...this._def.checks, check]
-    });
-  }
-  positive(message) {
-    return this._addCheck({
-      kind: "min",
-      value: BigInt(0),
-      inclusive: false,
-      message: errorUtil.toString(message)
-    });
-  }
-  negative(message) {
-    return this._addCheck({
-      kind: "max",
-      value: BigInt(0),
-      inclusive: false,
-      message: errorUtil.toString(message)
-    });
-  }
-  nonpositive(message) {
-    return this._addCheck({
-      kind: "max",
-      value: BigInt(0),
-      inclusive: true,
-      message: errorUtil.toString(message)
-    });
-  }
-  nonnegative(message) {
-    return this._addCheck({
-      kind: "min",
-      value: BigInt(0),
-      inclusive: true,
-      message: errorUtil.toString(message)
-    });
-  }
-  multipleOf(value, message) {
-    return this._addCheck({
-      kind: "multipleOf",
-      value,
-      message: errorUtil.toString(message)
-    });
-  }
-  get minValue() {
-    let min = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "min") {
-        if (min === null || ch.value > min)
-          min = ch.value;
-      }
-    }
-    return min;
-  }
-  get maxValue() {
-    let max = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "max") {
-        if (max === null || ch.value < max)
-          max = ch.value;
-      }
-    }
-    return max;
-  }
-};
-ZodBigInt.create = (params) => {
-  return new ZodBigInt({
-    checks: [],
-    typeName: ZodFirstPartyTypeKind.ZodBigInt,
-    coerce: params?.coerce ?? false,
-    ...processCreateParams(params)
-  });
-};
-var ZodBoolean = class extends ZodType {
-  _parse(input) {
-    if (this._def.coerce) {
-      input.data = Boolean(input.data);
-    }
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.boolean) {
-      const ctx = this._getOrReturnCtx(input);
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.boolean,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    return OK(input.data);
-  }
-};
-ZodBoolean.create = (params) => {
-  return new ZodBoolean({
-    typeName: ZodFirstPartyTypeKind.ZodBoolean,
-    coerce: params?.coerce || false,
-    ...processCreateParams(params)
-  });
-};
-var ZodDate = class _ZodDate extends ZodType {
-  _parse(input) {
-    if (this._def.coerce) {
-      input.data = new Date(input.data);
-    }
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.date) {
-      const ctx2 = this._getOrReturnCtx(input);
-      addIssueToContext(ctx2, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.date,
-        received: ctx2.parsedType
-      });
-      return INVALID;
-    }
-    if (Number.isNaN(input.data.getTime())) {
-      const ctx2 = this._getOrReturnCtx(input);
-      addIssueToContext(ctx2, {
-        code: ZodIssueCode.invalid_date
-      });
-      return INVALID;
-    }
-    const status = new ParseStatus();
-    let ctx = void 0;
-    for (const check of this._def.checks) {
-      if (check.kind === "min") {
-        if (input.data.getTime() < check.value) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.too_small,
-            message: check.message,
-            inclusive: true,
-            exact: false,
-            minimum: check.value,
-            type: "date"
-          });
-          status.dirty();
-        }
-      } else if (check.kind === "max") {
-        if (input.data.getTime() > check.value) {
-          ctx = this._getOrReturnCtx(input, ctx);
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.too_big,
-            message: check.message,
-            inclusive: true,
-            exact: false,
-            maximum: check.value,
-            type: "date"
-          });
-          status.dirty();
-        }
-      } else {
-        util.assertNever(check);
-      }
-    }
-    return {
-      status: status.value,
-      value: new Date(input.data.getTime())
-    };
-  }
-  _addCheck(check) {
-    return new _ZodDate({
-      ...this._def,
-      checks: [...this._def.checks, check]
-    });
-  }
-  min(minDate, message) {
-    return this._addCheck({
-      kind: "min",
-      value: minDate.getTime(),
-      message: errorUtil.toString(message)
-    });
-  }
-  max(maxDate, message) {
-    return this._addCheck({
-      kind: "max",
-      value: maxDate.getTime(),
-      message: errorUtil.toString(message)
-    });
-  }
-  get minDate() {
-    let min = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "min") {
-        if (min === null || ch.value > min)
-          min = ch.value;
-      }
-    }
-    return min != null ? new Date(min) : null;
-  }
-  get maxDate() {
-    let max = null;
-    for (const ch of this._def.checks) {
-      if (ch.kind === "max") {
-        if (max === null || ch.value < max)
-          max = ch.value;
-      }
-    }
-    return max != null ? new Date(max) : null;
-  }
-};
-ZodDate.create = (params) => {
-  return new ZodDate({
-    checks: [],
-    coerce: params?.coerce || false,
-    typeName: ZodFirstPartyTypeKind.ZodDate,
-    ...processCreateParams(params)
-  });
-};
-var ZodSymbol = class extends ZodType {
-  _parse(input) {
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.symbol) {
-      const ctx = this._getOrReturnCtx(input);
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.symbol,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    return OK(input.data);
-  }
-};
-ZodSymbol.create = (params) => {
-  return new ZodSymbol({
-    typeName: ZodFirstPartyTypeKind.ZodSymbol,
-    ...processCreateParams(params)
-  });
-};
-var ZodUndefined = class extends ZodType {
-  _parse(input) {
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.undefined) {
-      const ctx = this._getOrReturnCtx(input);
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.undefined,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    return OK(input.data);
-  }
-};
-ZodUndefined.create = (params) => {
-  return new ZodUndefined({
-    typeName: ZodFirstPartyTypeKind.ZodUndefined,
-    ...processCreateParams(params)
-  });
-};
-var ZodNull = class extends ZodType {
-  _parse(input) {
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.null) {
-      const ctx = this._getOrReturnCtx(input);
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.null,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    return OK(input.data);
-  }
-};
-ZodNull.create = (params) => {
-  return new ZodNull({
-    typeName: ZodFirstPartyTypeKind.ZodNull,
-    ...processCreateParams(params)
-  });
-};
-var ZodAny = class extends ZodType {
-  constructor() {
-    super(...arguments);
-    this._any = true;
-  }
-  _parse(input) {
-    return OK(input.data);
-  }
-};
-ZodAny.create = (params) => {
-  return new ZodAny({
-    typeName: ZodFirstPartyTypeKind.ZodAny,
-    ...processCreateParams(params)
-  });
-};
-var ZodUnknown = class extends ZodType {
-  constructor() {
-    super(...arguments);
-    this._unknown = true;
-  }
-  _parse(input) {
-    return OK(input.data);
-  }
-};
-ZodUnknown.create = (params) => {
-  return new ZodUnknown({
-    typeName: ZodFirstPartyTypeKind.ZodUnknown,
-    ...processCreateParams(params)
-  });
-};
-var ZodNever = class extends ZodType {
-  _parse(input) {
-    const ctx = this._getOrReturnCtx(input);
-    addIssueToContext(ctx, {
-      code: ZodIssueCode.invalid_type,
-      expected: ZodParsedType.never,
-      received: ctx.parsedType
-    });
-    return INVALID;
-  }
-};
-ZodNever.create = (params) => {
-  return new ZodNever({
-    typeName: ZodFirstPartyTypeKind.ZodNever,
-    ...processCreateParams(params)
-  });
-};
-var ZodVoid = class extends ZodType {
-  _parse(input) {
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.undefined) {
-      const ctx = this._getOrReturnCtx(input);
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.void,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    return OK(input.data);
-  }
-};
-ZodVoid.create = (params) => {
-  return new ZodVoid({
-    typeName: ZodFirstPartyTypeKind.ZodVoid,
-    ...processCreateParams(params)
-  });
-};
-var ZodArray = class _ZodArray extends ZodType {
-  _parse(input) {
-    const { ctx, status } = this._processInputParams(input);
-    const def = this._def;
-    if (ctx.parsedType !== ZodParsedType.array) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.array,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    if (def.exactLength !== null) {
-      const tooBig = ctx.data.length > def.exactLength.value;
-      const tooSmall = ctx.data.length < def.exactLength.value;
-      if (tooBig || tooSmall) {
-        addIssueToContext(ctx, {
-          code: tooBig ? ZodIssueCode.too_big : ZodIssueCode.too_small,
-          minimum: tooSmall ? def.exactLength.value : void 0,
-          maximum: tooBig ? def.exactLength.value : void 0,
-          type: "array",
-          inclusive: true,
-          exact: true,
-          message: def.exactLength.message
-        });
-        status.dirty();
-      }
-    }
-    if (def.minLength !== null) {
-      if (ctx.data.length < def.minLength.value) {
-        addIssueToContext(ctx, {
-          code: ZodIssueCode.too_small,
-          minimum: def.minLength.value,
-          type: "array",
-          inclusive: true,
-          exact: false,
-          message: def.minLength.message
-        });
-        status.dirty();
-      }
-    }
-    if (def.maxLength !== null) {
-      if (ctx.data.length > def.maxLength.value) {
-        addIssueToContext(ctx, {
-          code: ZodIssueCode.too_big,
-          maximum: def.maxLength.value,
-          type: "array",
-          inclusive: true,
-          exact: false,
-          message: def.maxLength.message
-        });
-        status.dirty();
-      }
-    }
-    if (ctx.common.async) {
-      return Promise.all([...ctx.data].map((item, i) => {
-        return def.type._parseAsync(new ParseInputLazyPath(ctx, item, ctx.path, i));
-      })).then((result2) => {
-        return ParseStatus.mergeArray(status, result2);
-      });
-    }
-    const result = [...ctx.data].map((item, i) => {
-      return def.type._parseSync(new ParseInputLazyPath(ctx, item, ctx.path, i));
-    });
-    return ParseStatus.mergeArray(status, result);
-  }
-  get element() {
-    return this._def.type;
-  }
-  min(minLength, message) {
-    return new _ZodArray({
-      ...this._def,
-      minLength: { value: minLength, message: errorUtil.toString(message) }
-    });
-  }
-  max(maxLength, message) {
-    return new _ZodArray({
-      ...this._def,
-      maxLength: { value: maxLength, message: errorUtil.toString(message) }
-    });
-  }
-  length(len, message) {
-    return new _ZodArray({
-      ...this._def,
-      exactLength: { value: len, message: errorUtil.toString(message) }
-    });
-  }
-  nonempty(message) {
-    return this.min(1, message);
-  }
-};
-ZodArray.create = (schema, params) => {
-  return new ZodArray({
-    type: schema,
-    minLength: null,
-    maxLength: null,
-    exactLength: null,
-    typeName: ZodFirstPartyTypeKind.ZodArray,
-    ...processCreateParams(params)
-  });
-};
-function deepPartialify(schema) {
-  if (schema instanceof ZodObject) {
-    const newShape = {};
-    for (const key in schema.shape) {
-      const fieldSchema = schema.shape[key];
-      newShape[key] = ZodOptional.create(deepPartialify(fieldSchema));
-    }
-    return new ZodObject({
-      ...schema._def,
-      shape: () => newShape
-    });
-  } else if (schema instanceof ZodArray) {
-    return new ZodArray({
-      ...schema._def,
-      type: deepPartialify(schema.element)
-    });
-  } else if (schema instanceof ZodOptional) {
-    return ZodOptional.create(deepPartialify(schema.unwrap()));
-  } else if (schema instanceof ZodNullable) {
-    return ZodNullable.create(deepPartialify(schema.unwrap()));
-  } else if (schema instanceof ZodTuple) {
-    return ZodTuple.create(schema.items.map((item) => deepPartialify(item)));
-  } else {
-    return schema;
-  }
-}
-var ZodObject = class _ZodObject extends ZodType {
-  constructor() {
-    super(...arguments);
-    this._cached = null;
-    this.nonstrict = this.passthrough;
-    this.augment = this.extend;
-  }
-  _getCached() {
-    if (this._cached !== null)
-      return this._cached;
-    const shape = this._def.shape();
-    const keys = util.objectKeys(shape);
-    this._cached = { shape, keys };
-    return this._cached;
-  }
-  _parse(input) {
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.object) {
-      const ctx2 = this._getOrReturnCtx(input);
-      addIssueToContext(ctx2, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.object,
-        received: ctx2.parsedType
-      });
-      return INVALID;
-    }
-    const { status, ctx } = this._processInputParams(input);
-    const { shape, keys: shapeKeys } = this._getCached();
-    const extraKeys = [];
-    if (!(this._def.catchall instanceof ZodNever && this._def.unknownKeys === "strip")) {
-      for (const key in ctx.data) {
-        if (!shapeKeys.includes(key)) {
-          extraKeys.push(key);
-        }
-      }
-    }
-    const pairs = [];
-    for (const key of shapeKeys) {
-      const keyValidator = shape[key];
-      const value = ctx.data[key];
-      pairs.push({
-        key: { status: "valid", value: key },
-        value: keyValidator._parse(new ParseInputLazyPath(ctx, value, ctx.path, key)),
-        alwaysSet: key in ctx.data
-      });
-    }
-    if (this._def.catchall instanceof ZodNever) {
-      const unknownKeys = this._def.unknownKeys;
-      if (unknownKeys === "passthrough") {
-        for (const key of extraKeys) {
-          pairs.push({
-            key: { status: "valid", value: key },
-            value: { status: "valid", value: ctx.data[key] }
-          });
-        }
-      } else if (unknownKeys === "strict") {
-        if (extraKeys.length > 0) {
-          addIssueToContext(ctx, {
-            code: ZodIssueCode.unrecognized_keys,
-            keys: extraKeys
-          });
-          status.dirty();
-        }
-      } else if (unknownKeys === "strip") {
-      } else {
-        throw new Error(`Internal ZodObject error: invalid unknownKeys value.`);
-      }
-    } else {
-      const catchall = this._def.catchall;
-      for (const key of extraKeys) {
-        const value = ctx.data[key];
-        pairs.push({
-          key: { status: "valid", value: key },
-          value: catchall._parse(
-            new ParseInputLazyPath(ctx, value, ctx.path, key)
-            //, ctx.child(key), value, getParsedType(value)
-          ),
-          alwaysSet: key in ctx.data
-        });
-      }
-    }
-    if (ctx.common.async) {
-      return Promise.resolve().then(async () => {
-        const syncPairs = [];
-        for (const pair of pairs) {
-          const key = await pair.key;
-          const value = await pair.value;
-          syncPairs.push({
-            key,
-            value,
-            alwaysSet: pair.alwaysSet
-          });
-        }
-        return syncPairs;
-      }).then((syncPairs) => {
-        return ParseStatus.mergeObjectSync(status, syncPairs);
-      });
-    } else {
-      return ParseStatus.mergeObjectSync(status, pairs);
-    }
-  }
-  get shape() {
-    return this._def.shape();
-  }
-  strict(message) {
-    errorUtil.errToObj;
-    return new _ZodObject({
-      ...this._def,
-      unknownKeys: "strict",
-      ...message !== void 0 ? {
-        errorMap: (issue, ctx) => {
-          const defaultError = this._def.errorMap?.(issue, ctx).message ?? ctx.defaultError;
-          if (issue.code === "unrecognized_keys")
-            return {
-              message: errorUtil.errToObj(message).message ?? defaultError
-            };
-          return {
-            message: defaultError
-          };
-        }
-      } : {}
-    });
-  }
-  strip() {
-    return new _ZodObject({
-      ...this._def,
-      unknownKeys: "strip"
-    });
-  }
-  passthrough() {
-    return new _ZodObject({
-      ...this._def,
-      unknownKeys: "passthrough"
-    });
-  }
-  // const AugmentFactory =
-  //   <Def extends ZodObjectDef>(def: Def) =>
-  //   <Augmentation extends ZodRawShape>(
-  //     augmentation: Augmentation
-  //   ): ZodObject<
-  //     extendShape<ReturnType<Def["shape"]>, Augmentation>,
-  //     Def["unknownKeys"],
-  //     Def["catchall"]
-  //   > => {
-  //     return new ZodObject({
-  //       ...def,
-  //       shape: () => ({
-  //         ...def.shape(),
-  //         ...augmentation,
-  //       }),
-  //     }) as any;
-  //   };
-  extend(augmentation) {
-    return new _ZodObject({
-      ...this._def,
-      shape: () => ({
-        ...this._def.shape(),
-        ...augmentation
-      })
-    });
-  }
-  /**
-   * Prior to zod@1.0.12 there was a bug in the
-   * inferred type of merged objects. Please
-   * upgrade if you are experiencing issues.
-   */
-  merge(merging) {
-    const merged = new _ZodObject({
-      unknownKeys: merging._def.unknownKeys,
-      catchall: merging._def.catchall,
-      shape: () => ({
-        ...this._def.shape(),
-        ...merging._def.shape()
-      }),
-      typeName: ZodFirstPartyTypeKind.ZodObject
-    });
-    return merged;
-  }
-  // merge<
-  //   Incoming extends AnyZodObject,
-  //   Augmentation extends Incoming["shape"],
-  //   NewOutput extends {
-  //     [k in keyof Augmentation | keyof Output]: k extends keyof Augmentation
-  //       ? Augmentation[k]["_output"]
-  //       : k extends keyof Output
-  //       ? Output[k]
-  //       : never;
-  //   },
-  //   NewInput extends {
-  //     [k in keyof Augmentation | keyof Input]: k extends keyof Augmentation
-  //       ? Augmentation[k]["_input"]
-  //       : k extends keyof Input
-  //       ? Input[k]
-  //       : never;
-  //   }
-  // >(
-  //   merging: Incoming
-  // ): ZodObject<
-  //   extendShape<T, ReturnType<Incoming["_def"]["shape"]>>,
-  //   Incoming["_def"]["unknownKeys"],
-  //   Incoming["_def"]["catchall"],
-  //   NewOutput,
-  //   NewInput
-  // > {
-  //   const merged: any = new ZodObject({
-  //     unknownKeys: merging._def.unknownKeys,
-  //     catchall: merging._def.catchall,
-  //     shape: () =>
-  //       objectUtil.mergeShapes(this._def.shape(), merging._def.shape()),
-  //     typeName: ZodFirstPartyTypeKind.ZodObject,
-  //   }) as any;
-  //   return merged;
-  // }
-  setKey(key, schema) {
-    return this.augment({ [key]: schema });
-  }
-  // merge<Incoming extends AnyZodObject>(
-  //   merging: Incoming
-  // ): //ZodObject<T & Incoming["_shape"], UnknownKeys, Catchall> = (merging) => {
-  // ZodObject<
-  //   extendShape<T, ReturnType<Incoming["_def"]["shape"]>>,
-  //   Incoming["_def"]["unknownKeys"],
-  //   Incoming["_def"]["catchall"]
-  // > {
-  //   // const mergedShape = objectUtil.mergeShapes(
-  //   //   this._def.shape(),
-  //   //   merging._def.shape()
-  //   // );
-  //   const merged: any = new ZodObject({
-  //     unknownKeys: merging._def.unknownKeys,
-  //     catchall: merging._def.catchall,
-  //     shape: () =>
-  //       objectUtil.mergeShapes(this._def.shape(), merging._def.shape()),
-  //     typeName: ZodFirstPartyTypeKind.ZodObject,
-  //   }) as any;
-  //   return merged;
-  // }
-  catchall(index) {
-    return new _ZodObject({
-      ...this._def,
-      catchall: index
-    });
-  }
-  pick(mask) {
-    const shape = {};
-    for (const key of util.objectKeys(mask)) {
-      if (mask[key] && this.shape[key]) {
-        shape[key] = this.shape[key];
-      }
-    }
-    return new _ZodObject({
-      ...this._def,
-      shape: () => shape
-    });
-  }
-  omit(mask) {
-    const shape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      if (!mask[key]) {
-        shape[key] = this.shape[key];
-      }
-    }
-    return new _ZodObject({
-      ...this._def,
-      shape: () => shape
-    });
-  }
-  /**
-   * @deprecated
-   */
-  deepPartial() {
-    return deepPartialify(this);
-  }
-  partial(mask) {
-    const newShape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      const fieldSchema = this.shape[key];
-      if (mask && !mask[key]) {
-        newShape[key] = fieldSchema;
-      } else {
-        newShape[key] = fieldSchema.optional();
-      }
-    }
-    return new _ZodObject({
-      ...this._def,
-      shape: () => newShape
-    });
-  }
-  required(mask) {
-    const newShape = {};
-    for (const key of util.objectKeys(this.shape)) {
-      if (mask && !mask[key]) {
-        newShape[key] = this.shape[key];
-      } else {
-        const fieldSchema = this.shape[key];
-        let newField = fieldSchema;
-        while (newField instanceof ZodOptional) {
-          newField = newField._def.innerType;
-        }
-        newShape[key] = newField;
-      }
-    }
-    return new _ZodObject({
-      ...this._def,
-      shape: () => newShape
-    });
-  }
-  keyof() {
-    return createZodEnum(util.objectKeys(this.shape));
-  }
-};
-ZodObject.create = (shape, params) => {
-  return new ZodObject({
-    shape: () => shape,
-    unknownKeys: "strip",
-    catchall: ZodNever.create(),
-    typeName: ZodFirstPartyTypeKind.ZodObject,
-    ...processCreateParams(params)
-  });
-};
-ZodObject.strictCreate = (shape, params) => {
-  return new ZodObject({
-    shape: () => shape,
-    unknownKeys: "strict",
-    catchall: ZodNever.create(),
-    typeName: ZodFirstPartyTypeKind.ZodObject,
-    ...processCreateParams(params)
-  });
-};
-ZodObject.lazycreate = (shape, params) => {
-  return new ZodObject({
-    shape,
-    unknownKeys: "strip",
-    catchall: ZodNever.create(),
-    typeName: ZodFirstPartyTypeKind.ZodObject,
-    ...processCreateParams(params)
-  });
-};
-var ZodUnion = class extends ZodType {
-  _parse(input) {
-    const { ctx } = this._processInputParams(input);
-    const options = this._def.options;
-    function handleResults(results) {
-      for (const result of results) {
-        if (result.result.status === "valid") {
-          return result.result;
-        }
-      }
-      for (const result of results) {
-        if (result.result.status === "dirty") {
-          ctx.common.issues.push(...result.ctx.common.issues);
-          return result.result;
-        }
-      }
-      const unionErrors = results.map((result) => new ZodError(result.ctx.common.issues));
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_union,
-        unionErrors
-      });
-      return INVALID;
-    }
-    if (ctx.common.async) {
-      return Promise.all(options.map(async (option) => {
-        const childCtx = {
-          ...ctx,
-          common: {
-            ...ctx.common,
-            issues: []
-          },
-          parent: null
-        };
-        return {
-          result: await option._parseAsync({
-            data: ctx.data,
-            path: ctx.path,
-            parent: childCtx
-          }),
-          ctx: childCtx
-        };
-      })).then(handleResults);
-    } else {
-      let dirty = void 0;
-      const issues = [];
-      for (const option of options) {
-        const childCtx = {
-          ...ctx,
-          common: {
-            ...ctx.common,
-            issues: []
-          },
-          parent: null
-        };
-        const result = option._parseSync({
-          data: ctx.data,
-          path: ctx.path,
-          parent: childCtx
-        });
-        if (result.status === "valid") {
-          return result;
-        } else if (result.status === "dirty" && !dirty) {
-          dirty = { result, ctx: childCtx };
-        }
-        if (childCtx.common.issues.length) {
-          issues.push(childCtx.common.issues);
-        }
-      }
-      if (dirty) {
-        ctx.common.issues.push(...dirty.ctx.common.issues);
-        return dirty.result;
-      }
-      const unionErrors = issues.map((issues2) => new ZodError(issues2));
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_union,
-        unionErrors
-      });
-      return INVALID;
-    }
-  }
-  get options() {
-    return this._def.options;
-  }
-};
-ZodUnion.create = (types, params) => {
-  return new ZodUnion({
-    options: types,
-    typeName: ZodFirstPartyTypeKind.ZodUnion,
-    ...processCreateParams(params)
-  });
-};
-var getDiscriminator = (type) => {
-  if (type instanceof ZodLazy) {
-    return getDiscriminator(type.schema);
-  } else if (type instanceof ZodEffects) {
-    return getDiscriminator(type.innerType());
-  } else if (type instanceof ZodLiteral) {
-    return [type.value];
-  } else if (type instanceof ZodEnum) {
-    return type.options;
-  } else if (type instanceof ZodNativeEnum) {
-    return util.objectValues(type.enum);
-  } else if (type instanceof ZodDefault) {
-    return getDiscriminator(type._def.innerType);
-  } else if (type instanceof ZodUndefined) {
-    return [void 0];
-  } else if (type instanceof ZodNull) {
-    return [null];
-  } else if (type instanceof ZodOptional) {
-    return [void 0, ...getDiscriminator(type.unwrap())];
-  } else if (type instanceof ZodNullable) {
-    return [null, ...getDiscriminator(type.unwrap())];
-  } else if (type instanceof ZodBranded) {
-    return getDiscriminator(type.unwrap());
-  } else if (type instanceof ZodReadonly) {
-    return getDiscriminator(type.unwrap());
-  } else if (type instanceof ZodCatch) {
-    return getDiscriminator(type._def.innerType);
-  } else {
-    return [];
-  }
-};
-var ZodDiscriminatedUnion = class _ZodDiscriminatedUnion extends ZodType {
-  _parse(input) {
-    const { ctx } = this._processInputParams(input);
-    if (ctx.parsedType !== ZodParsedType.object) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.object,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    const discriminator = this.discriminator;
-    const discriminatorValue = ctx.data[discriminator];
-    const option = this.optionsMap.get(discriminatorValue);
-    if (!option) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_union_discriminator,
-        options: Array.from(this.optionsMap.keys()),
-        path: [discriminator]
-      });
-      return INVALID;
-    }
-    if (ctx.common.async) {
-      return option._parseAsync({
-        data: ctx.data,
-        path: ctx.path,
-        parent: ctx
-      });
-    } else {
-      return option._parseSync({
-        data: ctx.data,
-        path: ctx.path,
-        parent: ctx
-      });
-    }
-  }
-  get discriminator() {
-    return this._def.discriminator;
-  }
-  get options() {
-    return this._def.options;
-  }
-  get optionsMap() {
-    return this._def.optionsMap;
-  }
-  /**
-   * The constructor of the discriminated union schema. Its behaviour is very similar to that of the normal z.union() constructor.
-   * However, it only allows a union of objects, all of which need to share a discriminator property. This property must
-   * have a different value for each object in the union.
-   * @param discriminator the name of the discriminator property
-   * @param types an array of object schemas
-   * @param params
-   */
-  static create(discriminator, options, params) {
-    const optionsMap = /* @__PURE__ */ new Map();
-    for (const type of options) {
-      const discriminatorValues = getDiscriminator(type.shape[discriminator]);
-      if (!discriminatorValues.length) {
-        throw new Error(`A discriminator value for key \`${discriminator}\` could not be extracted from all schema options`);
-      }
-      for (const value of discriminatorValues) {
-        if (optionsMap.has(value)) {
-          throw new Error(`Discriminator property ${String(discriminator)} has duplicate value ${String(value)}`);
-        }
-        optionsMap.set(value, type);
-      }
-    }
-    return new _ZodDiscriminatedUnion({
-      typeName: ZodFirstPartyTypeKind.ZodDiscriminatedUnion,
-      discriminator,
-      options,
-      optionsMap,
-      ...processCreateParams(params)
-    });
-  }
-};
-function mergeValues(a, b) {
-  const aType = getParsedType(a);
-  const bType = getParsedType(b);
-  if (a === b) {
-    return { valid: true, data: a };
-  } else if (aType === ZodParsedType.object && bType === ZodParsedType.object) {
-    const bKeys = util.objectKeys(b);
-    const sharedKeys = util.objectKeys(a).filter((key) => bKeys.indexOf(key) !== -1);
-    const newObj = { ...a, ...b };
-    for (const key of sharedKeys) {
-      const sharedValue = mergeValues(a[key], b[key]);
-      if (!sharedValue.valid) {
-        return { valid: false };
-      }
-      newObj[key] = sharedValue.data;
-    }
-    return { valid: true, data: newObj };
-  } else if (aType === ZodParsedType.array && bType === ZodParsedType.array) {
-    if (a.length !== b.length) {
-      return { valid: false };
-    }
-    const newArray = [];
-    for (let index = 0; index < a.length; index++) {
-      const itemA = a[index];
-      const itemB = b[index];
-      const sharedValue = mergeValues(itemA, itemB);
-      if (!sharedValue.valid) {
-        return { valid: false };
-      }
-      newArray.push(sharedValue.data);
-    }
-    return { valid: true, data: newArray };
-  } else if (aType === ZodParsedType.date && bType === ZodParsedType.date && +a === +b) {
-    return { valid: true, data: a };
-  } else {
-    return { valid: false };
-  }
-}
-var ZodIntersection = class extends ZodType {
-  _parse(input) {
-    const { status, ctx } = this._processInputParams(input);
-    const handleParsed = (parsedLeft, parsedRight) => {
-      if (isAborted(parsedLeft) || isAborted(parsedRight)) {
-        return INVALID;
-      }
-      const merged = mergeValues(parsedLeft.value, parsedRight.value);
-      if (!merged.valid) {
-        addIssueToContext(ctx, {
-          code: ZodIssueCode.invalid_intersection_types
-        });
-        return INVALID;
-      }
-      if (isDirty(parsedLeft) || isDirty(parsedRight)) {
-        status.dirty();
-      }
-      return { status: status.value, value: merged.data };
-    };
-    if (ctx.common.async) {
-      return Promise.all([
-        this._def.left._parseAsync({
-          data: ctx.data,
-          path: ctx.path,
-          parent: ctx
-        }),
-        this._def.right._parseAsync({
-          data: ctx.data,
-          path: ctx.path,
-          parent: ctx
-        })
-      ]).then(([left, right]) => handleParsed(left, right));
-    } else {
-      return handleParsed(this._def.left._parseSync({
-        data: ctx.data,
-        path: ctx.path,
-        parent: ctx
-      }), this._def.right._parseSync({
-        data: ctx.data,
-        path: ctx.path,
-        parent: ctx
-      }));
-    }
-  }
-};
-ZodIntersection.create = (left, right, params) => {
-  return new ZodIntersection({
-    left,
-    right,
-    typeName: ZodFirstPartyTypeKind.ZodIntersection,
-    ...processCreateParams(params)
-  });
-};
-var ZodTuple = class _ZodTuple extends ZodType {
-  _parse(input) {
-    const { status, ctx } = this._processInputParams(input);
-    if (ctx.parsedType !== ZodParsedType.array) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.array,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    if (ctx.data.length < this._def.items.length) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.too_small,
-        minimum: this._def.items.length,
-        inclusive: true,
-        exact: false,
-        type: "array"
-      });
-      return INVALID;
-    }
-    const rest = this._def.rest;
-    if (!rest && ctx.data.length > this._def.items.length) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.too_big,
-        maximum: this._def.items.length,
-        inclusive: true,
-        exact: false,
-        type: "array"
-      });
-      status.dirty();
-    }
-    const items = [...ctx.data].map((item, itemIndex) => {
-      const schema = this._def.items[itemIndex] || this._def.rest;
-      if (!schema)
-        return null;
-      return schema._parse(new ParseInputLazyPath(ctx, item, ctx.path, itemIndex));
-    }).filter((x) => !!x);
-    if (ctx.common.async) {
-      return Promise.all(items).then((results) => {
-        return ParseStatus.mergeArray(status, results);
-      });
-    } else {
-      return ParseStatus.mergeArray(status, items);
-    }
-  }
-  get items() {
-    return this._def.items;
-  }
-  rest(rest) {
-    return new _ZodTuple({
-      ...this._def,
-      rest
-    });
-  }
-};
-ZodTuple.create = (schemas, params) => {
-  if (!Array.isArray(schemas)) {
-    throw new Error("You must pass an array of schemas to z.tuple([ ... ])");
-  }
-  return new ZodTuple({
-    items: schemas,
-    typeName: ZodFirstPartyTypeKind.ZodTuple,
-    rest: null,
-    ...processCreateParams(params)
-  });
-};
-var ZodRecord = class _ZodRecord extends ZodType {
-  get keySchema() {
-    return this._def.keyType;
-  }
-  get valueSchema() {
-    return this._def.valueType;
-  }
-  _parse(input) {
-    const { status, ctx } = this._processInputParams(input);
-    if (ctx.parsedType !== ZodParsedType.object) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.object,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    const pairs = [];
-    const keyType = this._def.keyType;
-    const valueType = this._def.valueType;
-    for (const key in ctx.data) {
-      pairs.push({
-        key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, key)),
-        value: valueType._parse(new ParseInputLazyPath(ctx, ctx.data[key], ctx.path, key)),
-        alwaysSet: key in ctx.data
-      });
-    }
-    if (ctx.common.async) {
-      return ParseStatus.mergeObjectAsync(status, pairs);
-    } else {
-      return ParseStatus.mergeObjectSync(status, pairs);
-    }
-  }
-  get element() {
-    return this._def.valueType;
-  }
-  static create(first, second, third) {
-    if (second instanceof ZodType) {
-      return new _ZodRecord({
-        keyType: first,
-        valueType: second,
-        typeName: ZodFirstPartyTypeKind.ZodRecord,
-        ...processCreateParams(third)
-      });
-    }
-    return new _ZodRecord({
-      keyType: ZodString.create(),
-      valueType: first,
-      typeName: ZodFirstPartyTypeKind.ZodRecord,
-      ...processCreateParams(second)
-    });
-  }
-};
-var ZodMap = class extends ZodType {
-  get keySchema() {
-    return this._def.keyType;
-  }
-  get valueSchema() {
-    return this._def.valueType;
-  }
-  _parse(input) {
-    const { status, ctx } = this._processInputParams(input);
-    if (ctx.parsedType !== ZodParsedType.map) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.map,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    const keyType = this._def.keyType;
-    const valueType = this._def.valueType;
-    const pairs = [...ctx.data.entries()].map(([key, value], index) => {
-      return {
-        key: keyType._parse(new ParseInputLazyPath(ctx, key, ctx.path, [index, "key"])),
-        value: valueType._parse(new ParseInputLazyPath(ctx, value, ctx.path, [index, "value"]))
-      };
-    });
-    if (ctx.common.async) {
-      const finalMap = /* @__PURE__ */ new Map();
-      return Promise.resolve().then(async () => {
-        for (const pair of pairs) {
-          const key = await pair.key;
-          const value = await pair.value;
-          if (key.status === "aborted" || value.status === "aborted") {
-            return INVALID;
-          }
-          if (key.status === "dirty" || value.status === "dirty") {
-            status.dirty();
-          }
-          finalMap.set(key.value, value.value);
-        }
-        return { status: status.value, value: finalMap };
-      });
-    } else {
-      const finalMap = /* @__PURE__ */ new Map();
-      for (const pair of pairs) {
-        const key = pair.key;
-        const value = pair.value;
-        if (key.status === "aborted" || value.status === "aborted") {
-          return INVALID;
-        }
-        if (key.status === "dirty" || value.status === "dirty") {
-          status.dirty();
-        }
-        finalMap.set(key.value, value.value);
-      }
-      return { status: status.value, value: finalMap };
-    }
-  }
-};
-ZodMap.create = (keyType, valueType, params) => {
-  return new ZodMap({
-    valueType,
-    keyType,
-    typeName: ZodFirstPartyTypeKind.ZodMap,
-    ...processCreateParams(params)
-  });
-};
-var ZodSet = class _ZodSet extends ZodType {
-  _parse(input) {
-    const { status, ctx } = this._processInputParams(input);
-    if (ctx.parsedType !== ZodParsedType.set) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.set,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    const def = this._def;
-    if (def.minSize !== null) {
-      if (ctx.data.size < def.minSize.value) {
-        addIssueToContext(ctx, {
-          code: ZodIssueCode.too_small,
-          minimum: def.minSize.value,
-          type: "set",
-          inclusive: true,
-          exact: false,
-          message: def.minSize.message
-        });
-        status.dirty();
-      }
-    }
-    if (def.maxSize !== null) {
-      if (ctx.data.size > def.maxSize.value) {
-        addIssueToContext(ctx, {
-          code: ZodIssueCode.too_big,
-          maximum: def.maxSize.value,
-          type: "set",
-          inclusive: true,
-          exact: false,
-          message: def.maxSize.message
-        });
-        status.dirty();
-      }
-    }
-    const valueType = this._def.valueType;
-    function finalizeSet(elements2) {
-      const parsedSet = /* @__PURE__ */ new Set();
-      for (const element of elements2) {
-        if (element.status === "aborted")
-          return INVALID;
-        if (element.status === "dirty")
-          status.dirty();
-        parsedSet.add(element.value);
-      }
-      return { status: status.value, value: parsedSet };
-    }
-    const elements = [...ctx.data.values()].map((item, i) => valueType._parse(new ParseInputLazyPath(ctx, item, ctx.path, i)));
-    if (ctx.common.async) {
-      return Promise.all(elements).then((elements2) => finalizeSet(elements2));
-    } else {
-      return finalizeSet(elements);
-    }
-  }
-  min(minSize, message) {
-    return new _ZodSet({
-      ...this._def,
-      minSize: { value: minSize, message: errorUtil.toString(message) }
-    });
-  }
-  max(maxSize, message) {
-    return new _ZodSet({
-      ...this._def,
-      maxSize: { value: maxSize, message: errorUtil.toString(message) }
-    });
-  }
-  size(size, message) {
-    return this.min(size, message).max(size, message);
-  }
-  nonempty(message) {
-    return this.min(1, message);
-  }
-};
-ZodSet.create = (valueType, params) => {
-  return new ZodSet({
-    valueType,
-    minSize: null,
-    maxSize: null,
-    typeName: ZodFirstPartyTypeKind.ZodSet,
-    ...processCreateParams(params)
-  });
-};
-var ZodFunction = class _ZodFunction extends ZodType {
-  constructor() {
-    super(...arguments);
-    this.validate = this.implement;
-  }
-  _parse(input) {
-    const { ctx } = this._processInputParams(input);
-    if (ctx.parsedType !== ZodParsedType.function) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.function,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    function makeArgsIssue(args, error) {
-      return makeIssue({
-        data: args,
-        path: ctx.path,
-        errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, getErrorMap(), en_default].filter((x) => !!x),
-        issueData: {
-          code: ZodIssueCode.invalid_arguments,
-          argumentsError: error
-        }
-      });
-    }
-    function makeReturnsIssue(returns, error) {
-      return makeIssue({
-        data: returns,
-        path: ctx.path,
-        errorMaps: [ctx.common.contextualErrorMap, ctx.schemaErrorMap, getErrorMap(), en_default].filter((x) => !!x),
-        issueData: {
-          code: ZodIssueCode.invalid_return_type,
-          returnTypeError: error
-        }
-      });
-    }
-    const params = { errorMap: ctx.common.contextualErrorMap };
-    const fn = ctx.data;
-    if (this._def.returns instanceof ZodPromise) {
-      const me = this;
-      return OK(async function(...args) {
-        const error = new ZodError([]);
-        const parsedArgs = await me._def.args.parseAsync(args, params).catch((e) => {
-          error.addIssue(makeArgsIssue(args, e));
-          throw error;
-        });
-        const result = await Reflect.apply(fn, this, parsedArgs);
-        const parsedReturns = await me._def.returns._def.type.parseAsync(result, params).catch((e) => {
-          error.addIssue(makeReturnsIssue(result, e));
-          throw error;
-        });
-        return parsedReturns;
-      });
-    } else {
-      const me = this;
-      return OK(function(...args) {
-        const parsedArgs = me._def.args.safeParse(args, params);
-        if (!parsedArgs.success) {
-          throw new ZodError([makeArgsIssue(args, parsedArgs.error)]);
-        }
-        const result = Reflect.apply(fn, this, parsedArgs.data);
-        const parsedReturns = me._def.returns.safeParse(result, params);
-        if (!parsedReturns.success) {
-          throw new ZodError([makeReturnsIssue(result, parsedReturns.error)]);
-        }
-        return parsedReturns.data;
-      });
-    }
-  }
-  parameters() {
-    return this._def.args;
-  }
-  returnType() {
-    return this._def.returns;
-  }
-  args(...items) {
-    return new _ZodFunction({
-      ...this._def,
-      args: ZodTuple.create(items).rest(ZodUnknown.create())
-    });
-  }
-  returns(returnType) {
-    return new _ZodFunction({
-      ...this._def,
-      returns: returnType
-    });
-  }
-  implement(func) {
-    const validatedFunc = this.parse(func);
-    return validatedFunc;
-  }
-  strictImplement(func) {
-    const validatedFunc = this.parse(func);
-    return validatedFunc;
-  }
-  static create(args, returns, params) {
-    return new _ZodFunction({
-      args: args ? args : ZodTuple.create([]).rest(ZodUnknown.create()),
-      returns: returns || ZodUnknown.create(),
-      typeName: ZodFirstPartyTypeKind.ZodFunction,
-      ...processCreateParams(params)
-    });
-  }
-};
-var ZodLazy = class extends ZodType {
-  get schema() {
-    return this._def.getter();
-  }
-  _parse(input) {
-    const { ctx } = this._processInputParams(input);
-    const lazySchema = this._def.getter();
-    return lazySchema._parse({ data: ctx.data, path: ctx.path, parent: ctx });
-  }
-};
-ZodLazy.create = (getter, params) => {
-  return new ZodLazy({
-    getter,
-    typeName: ZodFirstPartyTypeKind.ZodLazy,
-    ...processCreateParams(params)
-  });
-};
-var ZodLiteral = class extends ZodType {
-  _parse(input) {
-    if (input.data !== this._def.value) {
-      const ctx = this._getOrReturnCtx(input);
-      addIssueToContext(ctx, {
-        received: ctx.data,
-        code: ZodIssueCode.invalid_literal,
-        expected: this._def.value
-      });
-      return INVALID;
-    }
-    return { status: "valid", value: input.data };
-  }
-  get value() {
-    return this._def.value;
-  }
-};
-ZodLiteral.create = (value, params) => {
-  return new ZodLiteral({
-    value,
-    typeName: ZodFirstPartyTypeKind.ZodLiteral,
-    ...processCreateParams(params)
-  });
-};
-function createZodEnum(values, params) {
-  return new ZodEnum({
-    values,
-    typeName: ZodFirstPartyTypeKind.ZodEnum,
-    ...processCreateParams(params)
-  });
-}
-var ZodEnum = class _ZodEnum extends ZodType {
-  _parse(input) {
-    if (typeof input.data !== "string") {
-      const ctx = this._getOrReturnCtx(input);
-      const expectedValues = this._def.values;
-      addIssueToContext(ctx, {
-        expected: util.joinValues(expectedValues),
-        received: ctx.parsedType,
-        code: ZodIssueCode.invalid_type
-      });
-      return INVALID;
-    }
-    if (!this._cache) {
-      this._cache = new Set(this._def.values);
-    }
-    if (!this._cache.has(input.data)) {
-      const ctx = this._getOrReturnCtx(input);
-      const expectedValues = this._def.values;
-      addIssueToContext(ctx, {
-        received: ctx.data,
-        code: ZodIssueCode.invalid_enum_value,
-        options: expectedValues
-      });
-      return INVALID;
-    }
-    return OK(input.data);
-  }
-  get options() {
-    return this._def.values;
-  }
-  get enum() {
-    const enumValues = {};
-    for (const val of this._def.values) {
-      enumValues[val] = val;
-    }
-    return enumValues;
-  }
-  get Values() {
-    const enumValues = {};
-    for (const val of this._def.values) {
-      enumValues[val] = val;
-    }
-    return enumValues;
-  }
-  get Enum() {
-    const enumValues = {};
-    for (const val of this._def.values) {
-      enumValues[val] = val;
-    }
-    return enumValues;
-  }
-  extract(values, newDef = this._def) {
-    return _ZodEnum.create(values, {
-      ...this._def,
-      ...newDef
-    });
-  }
-  exclude(values, newDef = this._def) {
-    return _ZodEnum.create(this.options.filter((opt) => !values.includes(opt)), {
-      ...this._def,
-      ...newDef
-    });
-  }
-};
-ZodEnum.create = createZodEnum;
-var ZodNativeEnum = class extends ZodType {
-  _parse(input) {
-    const nativeEnumValues = util.getValidEnumValues(this._def.values);
-    const ctx = this._getOrReturnCtx(input);
-    if (ctx.parsedType !== ZodParsedType.string && ctx.parsedType !== ZodParsedType.number) {
-      const expectedValues = util.objectValues(nativeEnumValues);
-      addIssueToContext(ctx, {
-        expected: util.joinValues(expectedValues),
-        received: ctx.parsedType,
-        code: ZodIssueCode.invalid_type
-      });
-      return INVALID;
-    }
-    if (!this._cache) {
-      this._cache = new Set(util.getValidEnumValues(this._def.values));
-    }
-    if (!this._cache.has(input.data)) {
-      const expectedValues = util.objectValues(nativeEnumValues);
-      addIssueToContext(ctx, {
-        received: ctx.data,
-        code: ZodIssueCode.invalid_enum_value,
-        options: expectedValues
-      });
-      return INVALID;
-    }
-    return OK(input.data);
-  }
-  get enum() {
-    return this._def.values;
-  }
-};
-ZodNativeEnum.create = (values, params) => {
-  return new ZodNativeEnum({
-    values,
-    typeName: ZodFirstPartyTypeKind.ZodNativeEnum,
-    ...processCreateParams(params)
-  });
-};
-var ZodPromise = class extends ZodType {
-  unwrap() {
-    return this._def.type;
-  }
-  _parse(input) {
-    const { ctx } = this._processInputParams(input);
-    if (ctx.parsedType !== ZodParsedType.promise && ctx.common.async === false) {
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.promise,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    const promisified = ctx.parsedType === ZodParsedType.promise ? ctx.data : Promise.resolve(ctx.data);
-    return OK(promisified.then((data) => {
-      return this._def.type.parseAsync(data, {
-        path: ctx.path,
-        errorMap: ctx.common.contextualErrorMap
-      });
-    }));
-  }
-};
-ZodPromise.create = (schema, params) => {
-  return new ZodPromise({
-    type: schema,
-    typeName: ZodFirstPartyTypeKind.ZodPromise,
-    ...processCreateParams(params)
-  });
-};
-var ZodEffects = class extends ZodType {
-  innerType() {
-    return this._def.schema;
-  }
-  sourceType() {
-    return this._def.schema._def.typeName === ZodFirstPartyTypeKind.ZodEffects ? this._def.schema.sourceType() : this._def.schema;
-  }
-  _parse(input) {
-    const { status, ctx } = this._processInputParams(input);
-    const effect = this._def.effect || null;
-    const checkCtx = {
-      addIssue: (arg) => {
-        addIssueToContext(ctx, arg);
-        if (arg.fatal) {
-          status.abort();
-        } else {
-          status.dirty();
-        }
-      },
-      get path() {
-        return ctx.path;
-      }
-    };
-    checkCtx.addIssue = checkCtx.addIssue.bind(checkCtx);
-    if (effect.type === "preprocess") {
-      const processed = effect.transform(ctx.data, checkCtx);
-      if (ctx.common.async) {
-        return Promise.resolve(processed).then(async (processed2) => {
-          if (status.value === "aborted")
-            return INVALID;
-          const result = await this._def.schema._parseAsync({
-            data: processed2,
-            path: ctx.path,
-            parent: ctx
-          });
-          if (result.status === "aborted")
-            return INVALID;
-          if (result.status === "dirty")
-            return DIRTY(result.value);
-          if (status.value === "dirty")
-            return DIRTY(result.value);
-          return result;
-        });
-      } else {
-        if (status.value === "aborted")
-          return INVALID;
-        const result = this._def.schema._parseSync({
-          data: processed,
-          path: ctx.path,
-          parent: ctx
-        });
-        if (result.status === "aborted")
-          return INVALID;
-        if (result.status === "dirty")
-          return DIRTY(result.value);
-        if (status.value === "dirty")
-          return DIRTY(result.value);
-        return result;
-      }
-    }
-    if (effect.type === "refinement") {
-      const executeRefinement = (acc) => {
-        const result = effect.refinement(acc, checkCtx);
-        if (ctx.common.async) {
-          return Promise.resolve(result);
-        }
-        if (result instanceof Promise) {
-          throw new Error("Async refinement encountered during synchronous parse operation. Use .parseAsync instead.");
-        }
-        return acc;
-      };
-      if (ctx.common.async === false) {
-        const inner = this._def.schema._parseSync({
-          data: ctx.data,
-          path: ctx.path,
-          parent: ctx
-        });
-        if (inner.status === "aborted")
-          return INVALID;
-        if (inner.status === "dirty")
-          status.dirty();
-        executeRefinement(inner.value);
-        return { status: status.value, value: inner.value };
-      } else {
-        return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((inner) => {
-          if (inner.status === "aborted")
-            return INVALID;
-          if (inner.status === "dirty")
-            status.dirty();
-          return executeRefinement(inner.value).then(() => {
-            return { status: status.value, value: inner.value };
-          });
-        });
-      }
-    }
-    if (effect.type === "transform") {
-      if (ctx.common.async === false) {
-        const base = this._def.schema._parseSync({
-          data: ctx.data,
-          path: ctx.path,
-          parent: ctx
-        });
-        if (!isValid(base))
-          return INVALID;
-        const result = effect.transform(base.value, checkCtx);
-        if (result instanceof Promise) {
-          throw new Error(`Asynchronous transform encountered during synchronous parse operation. Use .parseAsync instead.`);
-        }
-        return { status: status.value, value: result };
-      } else {
-        return this._def.schema._parseAsync({ data: ctx.data, path: ctx.path, parent: ctx }).then((base) => {
-          if (!isValid(base))
-            return INVALID;
-          return Promise.resolve(effect.transform(base.value, checkCtx)).then((result) => ({
-            status: status.value,
-            value: result
-          }));
-        });
-      }
-    }
-    util.assertNever(effect);
-  }
-};
-ZodEffects.create = (schema, effect, params) => {
-  return new ZodEffects({
-    schema,
-    typeName: ZodFirstPartyTypeKind.ZodEffects,
-    effect,
-    ...processCreateParams(params)
-  });
-};
-ZodEffects.createWithPreprocess = (preprocess, schema, params) => {
-  return new ZodEffects({
-    schema,
-    effect: { type: "preprocess", transform: preprocess },
-    typeName: ZodFirstPartyTypeKind.ZodEffects,
-    ...processCreateParams(params)
-  });
-};
-var ZodOptional = class extends ZodType {
-  _parse(input) {
-    const parsedType = this._getType(input);
-    if (parsedType === ZodParsedType.undefined) {
-      return OK(void 0);
-    }
-    return this._def.innerType._parse(input);
-  }
-  unwrap() {
-    return this._def.innerType;
-  }
-};
-ZodOptional.create = (type, params) => {
-  return new ZodOptional({
-    innerType: type,
-    typeName: ZodFirstPartyTypeKind.ZodOptional,
-    ...processCreateParams(params)
-  });
-};
-var ZodNullable = class extends ZodType {
-  _parse(input) {
-    const parsedType = this._getType(input);
-    if (parsedType === ZodParsedType.null) {
-      return OK(null);
-    }
-    return this._def.innerType._parse(input);
-  }
-  unwrap() {
-    return this._def.innerType;
-  }
-};
-ZodNullable.create = (type, params) => {
-  return new ZodNullable({
-    innerType: type,
-    typeName: ZodFirstPartyTypeKind.ZodNullable,
-    ...processCreateParams(params)
-  });
-};
-var ZodDefault = class extends ZodType {
-  _parse(input) {
-    const { ctx } = this._processInputParams(input);
-    let data = ctx.data;
-    if (ctx.parsedType === ZodParsedType.undefined) {
-      data = this._def.defaultValue();
-    }
-    return this._def.innerType._parse({
-      data,
-      path: ctx.path,
-      parent: ctx
-    });
-  }
-  removeDefault() {
-    return this._def.innerType;
-  }
-};
-ZodDefault.create = (type, params) => {
-  return new ZodDefault({
-    innerType: type,
-    typeName: ZodFirstPartyTypeKind.ZodDefault,
-    defaultValue: typeof params.default === "function" ? params.default : () => params.default,
-    ...processCreateParams(params)
-  });
-};
-var ZodCatch = class extends ZodType {
-  _parse(input) {
-    const { ctx } = this._processInputParams(input);
-    const newCtx = {
-      ...ctx,
-      common: {
-        ...ctx.common,
-        issues: []
-      }
-    };
-    const result = this._def.innerType._parse({
-      data: newCtx.data,
-      path: newCtx.path,
-      parent: {
-        ...newCtx
-      }
-    });
-    if (isAsync(result)) {
-      return result.then((result2) => {
-        return {
-          status: "valid",
-          value: result2.status === "valid" ? result2.value : this._def.catchValue({
-            get error() {
-              return new ZodError(newCtx.common.issues);
-            },
-            input: newCtx.data
-          })
-        };
-      });
-    } else {
-      return {
-        status: "valid",
-        value: result.status === "valid" ? result.value : this._def.catchValue({
-          get error() {
-            return new ZodError(newCtx.common.issues);
-          },
-          input: newCtx.data
-        })
-      };
-    }
-  }
-  removeCatch() {
-    return this._def.innerType;
-  }
-};
-ZodCatch.create = (type, params) => {
-  return new ZodCatch({
-    innerType: type,
-    typeName: ZodFirstPartyTypeKind.ZodCatch,
-    catchValue: typeof params.catch === "function" ? params.catch : () => params.catch,
-    ...processCreateParams(params)
-  });
-};
-var ZodNaN = class extends ZodType {
-  _parse(input) {
-    const parsedType = this._getType(input);
-    if (parsedType !== ZodParsedType.nan) {
-      const ctx = this._getOrReturnCtx(input);
-      addIssueToContext(ctx, {
-        code: ZodIssueCode.invalid_type,
-        expected: ZodParsedType.nan,
-        received: ctx.parsedType
-      });
-      return INVALID;
-    }
-    return { status: "valid", value: input.data };
-  }
-};
-ZodNaN.create = (params) => {
-  return new ZodNaN({
-    typeName: ZodFirstPartyTypeKind.ZodNaN,
-    ...processCreateParams(params)
-  });
-};
-var BRAND = /* @__PURE__ */ Symbol("zod_brand");
-var ZodBranded = class extends ZodType {
-  _parse(input) {
-    const { ctx } = this._processInputParams(input);
-    const data = ctx.data;
-    return this._def.type._parse({
-      data,
-      path: ctx.path,
-      parent: ctx
-    });
-  }
-  unwrap() {
-    return this._def.type;
-  }
-};
-var ZodPipeline = class _ZodPipeline extends ZodType {
-  _parse(input) {
-    const { status, ctx } = this._processInputParams(input);
-    if (ctx.common.async) {
-      const handleAsync = async () => {
-        const inResult = await this._def.in._parseAsync({
-          data: ctx.data,
-          path: ctx.path,
-          parent: ctx
-        });
-        if (inResult.status === "aborted")
-          return INVALID;
-        if (inResult.status === "dirty") {
-          status.dirty();
-          return DIRTY(inResult.value);
-        } else {
-          return this._def.out._parseAsync({
-            data: inResult.value,
-            path: ctx.path,
-            parent: ctx
-          });
-        }
-      };
-      return handleAsync();
-    } else {
-      const inResult = this._def.in._parseSync({
-        data: ctx.data,
-        path: ctx.path,
-        parent: ctx
-      });
-      if (inResult.status === "aborted")
-        return INVALID;
-      if (inResult.status === "dirty") {
-        status.dirty();
-        return {
-          status: "dirty",
-          value: inResult.value
-        };
-      } else {
-        return this._def.out._parseSync({
-          data: inResult.value,
-          path: ctx.path,
-          parent: ctx
-        });
-      }
-    }
-  }
-  static create(a, b) {
-    return new _ZodPipeline({
-      in: a,
-      out: b,
-      typeName: ZodFirstPartyTypeKind.ZodPipeline
-    });
-  }
-};
-var ZodReadonly = class extends ZodType {
-  _parse(input) {
-    const result = this._def.innerType._parse(input);
-    const freeze = (data) => {
-      if (isValid(data)) {
-        data.value = Object.freeze(data.value);
-      }
-      return data;
-    };
-    return isAsync(result) ? result.then((data) => freeze(data)) : freeze(result);
-  }
-  unwrap() {
-    return this._def.innerType;
-  }
-};
-ZodReadonly.create = (type, params) => {
-  return new ZodReadonly({
-    innerType: type,
-    typeName: ZodFirstPartyTypeKind.ZodReadonly,
-    ...processCreateParams(params)
-  });
-};
-function cleanParams(params, data) {
-  const p = typeof params === "function" ? params(data) : typeof params === "string" ? { message: params } : params;
-  const p2 = typeof p === "string" ? { message: p } : p;
-  return p2;
-}
-function custom(check, _params = {}, fatal) {
-  if (check)
-    return ZodAny.create().superRefine((data, ctx) => {
-      const r = check(data);
-      if (r instanceof Promise) {
-        return r.then((r2) => {
-          if (!r2) {
-            const params = cleanParams(_params, data);
-            const _fatal = params.fatal ?? fatal ?? true;
-            ctx.addIssue({ code: "custom", ...params, fatal: _fatal });
-          }
-        });
-      }
-      if (!r) {
-        const params = cleanParams(_params, data);
-        const _fatal = params.fatal ?? fatal ?? true;
-        ctx.addIssue({ code: "custom", ...params, fatal: _fatal });
-      }
-      return;
-    });
-  return ZodAny.create();
-}
-var late = {
-  object: ZodObject.lazycreate
-};
-var ZodFirstPartyTypeKind;
-(function(ZodFirstPartyTypeKind2) {
-  ZodFirstPartyTypeKind2["ZodString"] = "ZodString";
-  ZodFirstPartyTypeKind2["ZodNumber"] = "ZodNumber";
-  ZodFirstPartyTypeKind2["ZodNaN"] = "ZodNaN";
-  ZodFirstPartyTypeKind2["ZodBigInt"] = "ZodBigInt";
-  ZodFirstPartyTypeKind2["ZodBoolean"] = "ZodBoolean";
-  ZodFirstPartyTypeKind2["ZodDate"] = "ZodDate";
-  ZodFirstPartyTypeKind2["ZodSymbol"] = "ZodSymbol";
-  ZodFirstPartyTypeKind2["ZodUndefined"] = "ZodUndefined";
-  ZodFirstPartyTypeKind2["ZodNull"] = "ZodNull";
-  ZodFirstPartyTypeKind2["ZodAny"] = "ZodAny";
-  ZodFirstPartyTypeKind2["ZodUnknown"] = "ZodUnknown";
-  ZodFirstPartyTypeKind2["ZodNever"] = "ZodNever";
-  ZodFirstPartyTypeKind2["ZodVoid"] = "ZodVoid";
-  ZodFirstPartyTypeKind2["ZodArray"] = "ZodArray";
-  ZodFirstPartyTypeKind2["ZodObject"] = "ZodObject";
-  ZodFirstPartyTypeKind2["ZodUnion"] = "ZodUnion";
-  ZodFirstPartyTypeKind2["ZodDiscriminatedUnion"] = "ZodDiscriminatedUnion";
-  ZodFirstPartyTypeKind2["ZodIntersection"] = "ZodIntersection";
-  ZodFirstPartyTypeKind2["ZodTuple"] = "ZodTuple";
-  ZodFirstPartyTypeKind2["ZodRecord"] = "ZodRecord";
-  ZodFirstPartyTypeKind2["ZodMap"] = "ZodMap";
-  ZodFirstPartyTypeKind2["ZodSet"] = "ZodSet";
-  ZodFirstPartyTypeKind2["ZodFunction"] = "ZodFunction";
-  ZodFirstPartyTypeKind2["ZodLazy"] = "ZodLazy";
-  ZodFirstPartyTypeKind2["ZodLiteral"] = "ZodLiteral";
-  ZodFirstPartyTypeKind2["ZodEnum"] = "ZodEnum";
-  ZodFirstPartyTypeKind2["ZodEffects"] = "ZodEffects";
-  ZodFirstPartyTypeKind2["ZodNativeEnum"] = "ZodNativeEnum";
-  ZodFirstPartyTypeKind2["ZodOptional"] = "ZodOptional";
-  ZodFirstPartyTypeKind2["ZodNullable"] = "ZodNullable";
-  ZodFirstPartyTypeKind2["ZodDefault"] = "ZodDefault";
-  ZodFirstPartyTypeKind2["ZodCatch"] = "ZodCatch";
-  ZodFirstPartyTypeKind2["ZodPromise"] = "ZodPromise";
-  ZodFirstPartyTypeKind2["ZodBranded"] = "ZodBranded";
-  ZodFirstPartyTypeKind2["ZodPipeline"] = "ZodPipeline";
-  ZodFirstPartyTypeKind2["ZodReadonly"] = "ZodReadonly";
-})(ZodFirstPartyTypeKind || (ZodFirstPartyTypeKind = {}));
-var instanceOfType = (cls, params = {
-  message: `Input not instance of ${cls.name}`
-}) => custom((data) => data instanceof cls, params);
-var stringType = ZodString.create;
-var numberType = ZodNumber.create;
-var nanType = ZodNaN.create;
-var bigIntType = ZodBigInt.create;
-var booleanType = ZodBoolean.create;
-var dateType = ZodDate.create;
-var symbolType = ZodSymbol.create;
-var undefinedType = ZodUndefined.create;
-var nullType = ZodNull.create;
-var anyType = ZodAny.create;
-var unknownType = ZodUnknown.create;
-var neverType = ZodNever.create;
-var voidType = ZodVoid.create;
-var arrayType = ZodArray.create;
-var objectType = ZodObject.create;
-var strictObjectType = ZodObject.strictCreate;
-var unionType = ZodUnion.create;
-var discriminatedUnionType = ZodDiscriminatedUnion.create;
-var intersectionType = ZodIntersection.create;
-var tupleType = ZodTuple.create;
-var recordType = ZodRecord.create;
-var mapType = ZodMap.create;
-var setType = ZodSet.create;
-var functionType = ZodFunction.create;
-var lazyType = ZodLazy.create;
-var literalType = ZodLiteral.create;
-var enumType = ZodEnum.create;
-var nativeEnumType = ZodNativeEnum.create;
-var promiseType = ZodPromise.create;
-var effectsType = ZodEffects.create;
-var optionalType = ZodOptional.create;
-var nullableType = ZodNullable.create;
-var preprocessType = ZodEffects.createWithPreprocess;
-var pipelineType = ZodPipeline.create;
-var ostring = () => stringType().optional();
-var onumber = () => numberType().optional();
-var oboolean = () => booleanType().optional();
-var coerce = {
-  string: ((arg) => ZodString.create({ ...arg, coerce: true })),
-  number: ((arg) => ZodNumber.create({ ...arg, coerce: true })),
-  boolean: ((arg) => ZodBoolean.create({
-    ...arg,
-    coerce: true
-  })),
-  bigint: ((arg) => ZodBigInt.create({ ...arg, coerce: true })),
-  date: ((arg) => ZodDate.create({ ...arg, coerce: true }))
-};
-var NEVER = INVALID;
+var import_zod15 = require("./zod.cjs");
 
 // Module: judge-context.js
 var import_node_async_hooks = require("node:async_hooks");
@@ -4197,6 +167,8 @@ var judgeCompletionContent = (completion, context) => {
 };
 
 // Module: services/llm/prompts/freshSearchTimestampExtractor.ts
+var __validation = __toESM(require("./zod.cjs"));
+var import_zod = require("./zod.cjs");
 var freshSearchExtractorSeed = (values) => {
   let hash2 = 2166136261;
   for (const char of values.join("|")) {
@@ -4247,20 +219,20 @@ var PROVENANCE_STATUSES = [
   "wrong_information_type"
 ];
 var nullableString = { type: ["string", "null"] };
-var modelExtractionSchema = external_exports.object({
-  evidenceId: external_exports.string().min(1),
-  entityRelevant: external_exports.boolean(),
-  informationTypeRelevant: external_exports.boolean(),
-  evidencePassage: external_exports.string().min(1).nullable(),
-  timestampText: external_exports.string().min(1).nullable(),
-  timestampType: external_exports.enum(TIMESTAMP_TYPES).nullable(),
-  timezoneBasis: external_exports.enum(TIMEZONE_BASES).nullable(),
-  timezoneKnown: external_exports.boolean(),
-  earliestUtc: external_exports.string().min(1).nullable(),
-  latestUtc: external_exports.string().min(1).nullable(),
-  provenanceStatus: external_exports.enum(PROVENANCE_STATUSES)
+var modelExtractionSchema = import_zod.z.object({
+  evidenceId: import_zod.z.string().min(1),
+  entityRelevant: import_zod.z.boolean(),
+  informationTypeRelevant: import_zod.z.boolean(),
+  evidencePassage: import_zod.z.string().min(1).nullable(),
+  timestampText: import_zod.z.string().min(1).nullable(),
+  timestampType: import_zod.z.enum(TIMESTAMP_TYPES).nullable(),
+  timezoneBasis: import_zod.z.enum(TIMEZONE_BASES).nullable(),
+  timezoneKnown: import_zod.z.boolean(),
+  earliestUtc: import_zod.z.string().min(1).nullable(),
+  latestUtc: import_zod.z.string().min(1).nullable(),
+  provenanceStatus: import_zod.z.enum(PROVENANCE_STATUSES)
 }).strict();
-var modelResponseSchema = external_exports.object({ results: external_exports.array(modelExtractionSchema) }).strict();
+var modelResponseSchema = import_zod.z.object({ results: import_zod.z.array(modelExtractionSchema) }).strict();
 var nullableEnum = (values) => ({
   type: ["string", "null"],
   enum: [...values, null]
@@ -4708,6 +680,14 @@ function clampFreshSearchLabelerTimeoutMs(value) {
   return Math.min(6e5, Math.max(6e4, timeoutMs));
 }
 
+// Module: services/fresh-search/confirmedClockValidation.ts
+var __validation3 = __toESM(require("./zod.cjs"));
+var import_zod4 = require("./zod.cjs");
+
+// Module: services/fresh-search/clockValidationContract.ts
+var __validation2 = __toESM(require("./zod.cjs"));
+var import_zod2 = require("./zod.cjs");
+
 // Module: core/workflow/identity.ts
 var import_node_crypto = require("node:crypto");
 var canonicalJson = (value) => {
@@ -4727,23 +707,23 @@ var workflowFingerprint = (value, length = 64) => {
 };
 
 // Module: services/fresh-search/clockValidationContract.ts
-var freshSearchClockRuntimeSchema = external_exports.object({
-  node: external_exports.string().regex(/^v\d+\.\d+\.\d+$/u),
-  icu: external_exports.string().min(1),
-  timeZoneData: external_exports.string().min(1)
+var freshSearchClockRuntimeSchema = import_zod2.z.object({
+  node: import_zod2.z.string().regex(/^v\d+\.\d+\.\d+$/u),
+  icu: import_zod2.z.string().min(1),
+  timeZoneData: import_zod2.z.string().min(1)
 }).strict();
-var freshSearchClockValidationSchema = external_exports.object({
-  version: external_exports.literal(FRESH_SEARCH_SOURCE_SPAN_CLOCK_VERSION),
+var freshSearchClockValidationSchema = import_zod2.z.object({
+  version: import_zod2.z.literal(FRESH_SEARCH_SOURCE_SPAN_CLOCK_VERSION),
   runtime: freshSearchClockRuntimeSchema,
-  literalRepairPolicy: external_exports.literal(FRESH_SEARCH_LITERAL_REPAIR_VERSION).optional()
+  literalRepairPolicy: import_zod2.z.literal(FRESH_SEARCH_LITERAL_REPAIR_VERSION).optional()
 }).strict();
-var freshSearchClockRuntime = () => freshSearchClockRuntimeSchema.parse({
+var freshSearchClockRuntime = () => __validation2.parse(freshSearchClockRuntimeSchema, {
   node: process.version,
   icu: process.versions.icu,
   timeZoneData: process.versions.tz
 });
 var assertFreshSearchClockRuntime = (expected) => {
-  if (workflowFingerprint(freshSearchClockRuntime()) !== workflowFingerprint(freshSearchClockRuntimeSchema.parse(expected))) {
+  if (workflowFingerprint(freshSearchClockRuntime()) !== workflowFingerprint(__validation2.parse(freshSearchClockRuntimeSchema, expected))) {
     throw new Error(
       "FreshSearch validation runtime differs from its frozen Node/ICU/timezone-data profile"
     );
@@ -4754,33 +734,34 @@ var validateClockValidationBinding = (value) => {
   if (value.panel === "freshness" && "recordVersion" in value && value.evidence.some(({ clockDecision }) => clockDecision === "unjudged_invalid_output") && !value.clockValidation)
     throw new Error("Unjudged candidate output requires its versioned validation contract");
   if (value.panel !== "freshness" || !value.clockValidation) return;
-  freshSearchClockValidationSchema.parse(value.clockValidation);
+  __validation2.parse(freshSearchClockValidationSchema, value.clockValidation);
   if (value.category !== "weather" || value.clockProofVersion !== "freshsearch-ef-clock-proof-v1" || "contractVersion" in value && value.timestampExtractorVersion !== "confirmed-clock" || "recordVersion" in value && value.judgment && workflowFingerprint(value.judgment.clockValidation ?? null) !== workflowFingerprint(value.clockValidation)) {
     throw new Error("Source-span validation requires the confirmed-clock Weather profile");
   }
 };
 
 // Module: services/fresh-search/confirmedClockSchema.ts
-var observedAtSchema = external_exports.object({
-  date: external_exports.string(),
-  time: external_exports.string(),
-  zone: external_exports.string().nullable(),
-  locationTimezone: external_exports.string().nullable().optional()
+var import_zod3 = require("./zod.cjs");
+var observedAtSchema = import_zod3.z.object({
+  date: import_zod3.z.string(),
+  time: import_zod3.z.string(),
+  zone: import_zod3.z.string().nullable(),
+  locationTimezone: import_zod3.z.string().nullable().optional()
 }).strict().nullable();
-var relativeClockSchema = external_exports.object({
-  amount: external_exports.number().int().nonnegative().safe(),
-  unit: external_exports.enum(["second", "minute", "hour", "day"])
+var relativeClockSchema = import_zod3.z.object({
+  amount: import_zod3.z.number().int().nonnegative().safe(),
+  unit: import_zod3.z.enum(["second", "minute", "hour", "day"])
 }).strict().nullable();
-var confirmedClockSchema = external_exports.object({
-  status: external_exports.enum(["supported", "unknown", "not_answering"]),
+var confirmedClockSchema = import_zod3.z.object({
+  status: import_zod3.z.enum(["supported", "unknown", "not_answering"]),
   observedAt: observedAtSchema,
   relativeClock: relativeClockSchema,
-  timestampQuote: external_exports.string().nullable(),
-  evidenceQuote: external_exports.string().nullable(),
-  reason: external_exports.string().trim().min(1)
+  timestampQuote: import_zod3.z.string().nullable(),
+  evidenceQuote: import_zod3.z.string().nullable(),
+  reason: import_zod3.z.string().trim().min(1)
 }).strict();
 var confirmedWeatherClockSchema = confirmedClockSchema.extend({
-  recordLocator: external_exports.string().trim().min(1).max(160).nullable()
+  recordLocator: import_zod3.z.string().trim().min(1).max(160).nullable()
 });
 
 // node_modules/htmlparser2/node_modules/entities/dist/esm/decode-codepoint.js
@@ -9447,7 +5428,7 @@ var validateFreshSearchClockReading = (content, input, proofVersion = input.cont
   const literalProof = usesFreshSearchClockProofRevisionFour(proofVersion);
   const recordProof = usesFreshSearchWeatherRecordProof(proofVersion);
   const schema = recordProof && input.contract.category === "weather" ? confirmedWeatherClockSchema : confirmedClockSchema;
-  const answer = schema.parse(JSON.parse(content));
+  const answer = __validation3.parse(schema, JSON.parse(content));
   const [hasAbsolute, hasRelative] = [answer.observedAt !== null, answer.relativeClock !== null];
   if (answer.status !== "supported") {
     if (hasAbsolute || hasRelative) throw new Error("Unresolved clock must not supply a timestamp");
@@ -9595,7 +5576,7 @@ var validateFreshSearchClockReading = (content, input, proofVersion = input.cont
 };
 var validateFreshSearchClockResponse = (content, input) => {
   const schema = usesFreshSearchWeatherRecordProof(input.contract.clockProofVersion) && input.contract.category === "weather" ? confirmedWeatherClockSchema : confirmedClockSchema;
-  const response = external_exports.object({ reading: schema }).strict().parse(JSON.parse(content));
+  const response = __validation3.parse(import_zod4.z.object({ reading: schema }).strict(), JSON.parse(content));
   const reading = validateFreshSearchClockReading(JSON.stringify(response.reading), input);
   return input.contract.clockProofVersion ? retainClockProof(reading, input) : reading;
 };
@@ -9603,6 +5584,9 @@ var validateFreshSearchClockResponse = (content, input) => {
 // Module: services/fresh-search/constants.js
 var FRESH_SEARCH_JUDGE_DIAGNOSTIC_CHARS = 64e3;
 var FRESH_SEARCH_CAPTURE_CANDIDATE_LIMIT = 30;
+
+// Module: services/fresh-search/confirmedClockRequest.ts
+var import_zod5 = require("./zod.cjs");
 
 // Module: services/llm/prompts/freshSearchLiteralRepair.ts
 var FRESH_SEARCH_LITERAL_REPAIR_PROMPT_VERSION = "freshsearch-ef-literal-repair-v1";
@@ -9619,7 +5603,7 @@ var FRESH_SEARCH_LITERAL_REPAIR_INSTRUCTION = [
 ].join("\n");
 
 // Module: services/fresh-search/confirmedClockRequest.ts
-var classifyFreshSearchClockOutputError = (error) => error instanceof SyntaxError || error instanceof external_exports.ZodError ? "schema" : error instanceof Error && /^(?:Clock\/value quotation is not verbatim retained evidence|Local clock is not verbatim timestamp evidence|Unprinted timezone must be a location IANA zone, not an invented offset)$/u.test(
+var classifyFreshSearchClockOutputError = (error) => error instanceof SyntaxError || error instanceof import_zod5.z.ZodError ? "schema" : error instanceof Error && /^(?:Clock\/value quotation is not verbatim retained evidence|Local clock is not verbatim timestamp evidence|Unprinted timezone must be a location IANA zone, not an invented offset)$/u.test(
   error.message
 ) ? "literal" : void 0;
 var freshSearchClockRequest = (input, phase, model, failedAttempt) => {
@@ -9816,6 +5800,7 @@ var SEARCH_RESPONSE_LIMITS = {
 };
 
 // Module: services/search/responseRetention.ts
+var import_portable_input_limits = require("./input-limits.cjs");
 var import_node_async_hooks2 = require("node:async_hooks");
 var import_node_crypto2 = require("node:crypto");
 var import_node_util = require("node:util");
@@ -9852,6 +5837,7 @@ var retainSearchResponse = (rawBody, provider, request, receivedAt = (/* @__PURE
   };
   captures.getStore()?.push(capture);
   const data = JSON.parse(rawBody);
+  (0, import_portable_input_limits.assertValidationInput)(data);
   capture.responseHash = workflowFingerprint(data);
   return { data, capture };
 };
@@ -10041,25 +6027,31 @@ var validateFreshSearchPolicy = (policy) => {
   return policy;
 };
 
+// Module: services/fresh-search/sportsShadowContract.ts
+var __validation5 = __toESM(require("./zod.cjs"));
+var import_zod7 = require("./zod.cjs");
+
 // Module: services/publisher-freshness/contractValidation.js
-var timestampSchema = external_exports.string().datetime({ offset: true }).refine(
+var __validation4 = __toESM(require("./zod.cjs"));
+var import_zod6 = require("./zod.cjs");
+var timestampSchema = __validation4.v1Timestamp({ offset: true }).refine(
   (value) => Number.isFinite(Date.parse(value)) && !value.endsWith("-00:00"),
   "Invalid timestamp"
 );
 
 // Module: services/fresh-search/sportsShadowContract.ts
-var digest = external_exports.string().regex(/^[a-f0-9]{64}$/u);
-var sportsShadowBindingSchema = external_exports.object({
-  version: external_exports.literal("fresh-search-authored-sports-shadow-v1"),
+var digest = import_zod7.z.string().regex(/^[a-f0-9]{64}$/u);
+var sportsShadowBindingSchema = import_zod7.z.object({
+  version: import_zod7.z.literal("fresh-search-authored-sports-shadow-v1"),
   planHash: digest,
   bankHash: digest,
   questionHash: digest,
   asOf: timestampSchema,
-  rankingProhibited: external_exports.literal(true)
+  rankingProhibited: import_zod7.z.literal(true)
 }).strict();
 var assertSportsShadowContract = (value) => {
   if (!value.sportsShadow) return;
-  const binding = sportsShadowBindingSchema.safeParse(value.sportsShadow);
+  const binding = __validation5.safeParse(sportsShadowBindingSchema, value.sportsShadow);
   if (!binding.success) {
     throw new FreshSearchValidationError("Invalid Sports shadow binding");
   }
@@ -10204,46 +6196,48 @@ var invalidEvidenceIdentityLineage = (selection) => {
 };
 
 // Module: services/fresh-search/returnedEvidenceContract.ts
-var returnedEvidenceVersionSchema = external_exports.enum([
+var __validation6 = __toESM(require("./zod.cjs"));
+var import_zod8 = require("./zod.cjs");
+var returnedEvidenceVersionSchema = import_zod8.z.enum([
   FRESH_SEARCH_RETURNED_EVIDENCE_VERSION,
   FRESH_SEARCH_FULL_RESPONSE_VERSION
 ]);
-var legacyReturnedEvidenceVersionSchema = external_exports.literal(
+var legacyReturnedEvidenceVersionSchema = import_zod8.z.literal(
   FRESH_SEARCH_RETURNED_EVIDENCE_VERSION
 );
-var returnedJudgeProfileSchema = external_exports.object({
-  version: external_exports.enum(FRESH_SEARCH_RETURNED_PROFILE_VERSIONS),
-  maxTokens: external_exports.union([
-    external_exports.literal(FRESH_SEARCH_RETURNED_WEATHER_PROFILE.maxTokens),
-    external_exports.literal(FRESH_SEARCH_CONFIRMED_CLOCK_MAX_TOKENS)
+var returnedJudgeProfileSchema = import_zod8.z.object({
+  version: import_zod8.z.enum(FRESH_SEARCH_RETURNED_PROFILE_VERSIONS),
+  maxTokens: import_zod8.z.union([
+    import_zod8.z.literal(FRESH_SEARCH_RETURNED_WEATHER_PROFILE.maxTokens),
+    import_zod8.z.literal(FRESH_SEARCH_CONFIRMED_CLOCK_MAX_TOKENS)
   ])
 }).strict();
-var hash = external_exports.string().regex(/^[a-f0-9]{64}$/u);
-var returnedEvidenceSetSchema = external_exports.object({
+var hash = import_zod8.z.string().regex(/^[a-f0-9]{64}$/u);
+var returnedEvidenceSetSchema = import_zod8.z.object({
   version: returnedEvidenceVersionSchema,
-  callId: external_exports.string().min(1),
-  callIndex: external_exports.literal(1),
-  requestTime: external_exports.string().datetime({ offset: true }),
-  requestTimePolicy: external_exports.literal("original-first-retrieval-start"),
-  retrievalProtocolVersion: external_exports.string().min(1),
+  callId: import_zod8.z.string().min(1),
+  callIndex: import_zod8.z.literal(1),
+  requestTime: __validation6.v1Timestamp({ offset: true }),
+  requestTimePolicy: import_zod8.z.literal("original-first-retrieval-start"),
+  retrievalProtocolVersion: import_zod8.z.string().min(1),
   queryHash: hash,
-  evidenceBudget: external_exports.number().int().min(1).max(10),
-  maxLength: external_exports.number().int().min(500).max(2e4),
-  returnedCount: external_exports.number().int().nonnegative(),
-  responseCapture: external_exports.object({
-    version: external_exports.literal(SEARCH_RESPONSE_RETENTION_VERSION),
+  evidenceBudget: import_zod8.z.number().int().min(1).max(10),
+  maxLength: import_zod8.z.number().int().min(500).max(2e4),
+  returnedCount: import_zod8.z.number().int().nonnegative(),
+  responseCapture: import_zod8.z.object({
+    version: import_zod8.z.literal(SEARCH_RESPONSE_RETENTION_VERSION),
     responseHash: hash,
     rawBodySha256: hash,
-    receivedCount: external_exports.number().int().min(0).max(SEARCH_RESPONSE_LIMITS.results),
-    retainedCount: external_exports.number().int().min(0).max(SEARCH_RESPONSE_LIMITS.results),
-    policy: external_exports.enum(["all-received", "text-only"]),
-    excludedRanks: external_exports.array(external_exports.number().int().min(1).max(SEARCH_RESPONSE_LIMITS.results)).max(SEARCH_RESPONSE_LIMITS.results)
+    receivedCount: import_zod8.z.number().int().min(0).max(SEARCH_RESPONSE_LIMITS.results),
+    retainedCount: import_zod8.z.number().int().min(0).max(SEARCH_RESPONSE_LIMITS.results),
+    policy: import_zod8.z.enum(["all-received", "text-only"]),
+    excludedRanks: import_zod8.z.array(import_zod8.z.number().int().min(1).max(SEARCH_RESPONSE_LIMITS.results)).max(SEARCH_RESPONSE_LIMITS.results)
   }).strict().optional(),
-  items: external_exports.array(
-    external_exports.object({
-      evidenceId: external_exports.string().min(1),
-      sourceId: external_exports.string().min(1),
-      rank: external_exports.number().int().min(1).max(SEARCH_RESPONSE_LIMITS.results),
+  items: import_zod8.z.array(
+    import_zod8.z.object({
+      evidenceId: import_zod8.z.string().min(1),
+      sourceId: import_zod8.z.string().min(1),
+      rank: import_zod8.z.number().int().min(1).max(SEARCH_RESPONSE_LIMITS.results),
       sourceSnapshotHash: hash,
       capturedResultHash: hash
     }).strict()
@@ -10254,10 +6248,10 @@ var validateReturnedEvidenceBinding = (value) => {
   if (value.panel !== "freshness") return;
   const profile = "contractVersion" in value ? value.returnedEvidenceProfile : value.judgment?.executionProfile;
   if (profile) {
-    returnedJudgeProfileSchema.parse(profile);
+    __validation6.parse(returnedJudgeProfileSchema, profile);
     if (!returnedEvidenceProfileApplies(profile.version, value.category) || value.clockProofVersion !== "freshsearch-ef-clock-proof-v1" || "contractVersion" in value && value.timestampExtractorVersion !== "confirmed-clock" || profile.maxTokens !== (value.category === "weather" ? FRESH_SEARCH_RETURNED_WEATHER_PROFILE.maxTokens : FRESH_SEARCH_CONFIRMED_CLOCK_MAX_TOKENS) || workflowFingerprint(value.clockValidation ?? null) !== workflowFingerprint(
       value.category === "weather" ? clockValidationForReturnedEvidenceProfile(profile.version) : null
-    ) || isFullResponseProfileVersion(profile.version) && ("contractVersion" in value ? value.returnedEvidenceSetVersion : value.returnedEvidenceSet?.version) !== FRESH_SEARCH_FULL_RESPONSE_VERSION || ("contractVersion" in value ? !returnedEvidenceVersionSchema.safeParse(value.returnedEvidenceSetVersion).success : !returnedEvidenceVersionSchema.safeParse(value.returnedEvidenceSet?.version).success)) {
+    ) || isFullResponseProfileVersion(profile.version) && ("contractVersion" in value ? value.returnedEvidenceSetVersion : value.returnedEvidenceSet?.version) !== FRESH_SEARCH_FULL_RESPONSE_VERSION || ("contractVersion" in value ? !__validation6.safeParse(returnedEvidenceVersionSchema, value.returnedEvidenceSetVersion).success : !__validation6.safeParse(returnedEvidenceVersionSchema, value.returnedEvidenceSet?.version).success)) {
       throw new FreshSearchValidationError(
         "Returned-evidence execution profile differs from its fixed scoring contract"
       );
@@ -10265,7 +6259,7 @@ var validateReturnedEvidenceBinding = (value) => {
   }
   if ("contractVersion" in value) {
     if (!value.returnedEvidenceSetVersion) return;
-    if (!returnedEvidenceVersionSchema.safeParse(value.returnedEvidenceSetVersion).success || value.returnedEvidenceSetVersion === FRESH_SEARCH_FULL_RESPONSE_VERSION && value.timestampExtractorVersion !== "confirmed-clock" || value.answerBearingEvidenceSetVersion || value.evidenceMatcherVersion || value.answerProtocolVersion || !value.queryText?.trim() || !["legacy-extractor-v1", "confirmed-clock"].includes(value.timestampExtractorVersion ?? "") || !Number.isInteger(value.retrievalBudget) || (value.retrievalBudget ?? 0) < 1 || (value.retrievalBudget ?? 0) > 10) {
+    if (!__validation6.safeParse(returnedEvidenceVersionSchema, value.returnedEvidenceSetVersion).success || value.returnedEvidenceSetVersion === FRESH_SEARCH_FULL_RESPONSE_VERSION && value.timestampExtractorVersion !== "confirmed-clock" || value.answerBearingEvidenceSetVersion || value.evidenceMatcherVersion || value.answerProtocolVersion || !value.queryText?.trim() || !["legacy-extractor-v1", "confirmed-clock"].includes(value.timestampExtractorVersion ?? "") || !Number.isInteger(value.retrievalBudget) || (value.retrievalBudget ?? 0) < 1 || (value.retrievalBudget ?? 0) > 10) {
       throw new FreshSearchValidationError(
         "Returned evidence requires an explicit query, budget and citation-independent clock contract"
       );
@@ -10278,7 +6272,8 @@ var validateReturnedEvidenceBinding = (value) => {
     }
     return;
   }
-  const { selectionHash, ...selection } = returnedEvidenceSetSchema.parse(
+  const { selectionHash, ...selection } = __validation6.parse(
+    returnedEvidenceSetSchema,
     value.returnedEvidenceSet
   );
   const fullResponse = selection.version === FRESH_SEARCH_FULL_RESPONSE_VERSION;
@@ -10972,6 +6967,10 @@ var scoreFreshnessRun = (record, policy) => {
   };
 };
 
+// Module: services/fresh-search/freshSearchInput.ts
+var __validation10 = __toESM(require("./zod.cjs"));
+var import_zod14 = require("./zod.cjs");
+
 // Module: types/freshSearchCategories.ts
 var FRESH_SEARCH_CANONICAL_CATEGORIES = ["weather", "finance", "news"];
 var FRESH_SEARCH_EXPERIMENTAL_CATEGORIES = [
@@ -11079,6 +7078,10 @@ var internationalFinanceCollectionWait = (venueId, time) => {
   };
 };
 
+// Module: services/fresh-search-rss-intake/contract.ts
+var __validation7 = __toESM(require("./zod.cjs"));
+var import_zod9 = require("./zod.cjs");
+
 // Module: services/fresh-search-rss-intake/constants.ts
 var RSS_INTAKE_VERSION = "fresh-search-rss-intake-v1";
 var RSS_INTAKE_LIMITS = {
@@ -11095,28 +7098,28 @@ var RSS_INTAKE_LIMITS = {
 };
 
 // Module: services/fresh-search-rss-intake/contract.ts
-var id = external_exports.string().trim().min(1).max(256);
-var topic = external_exports.enum(["sports", "general"]);
-var rssIntakePolicySchema = external_exports.object({
-  version: external_exports.literal(RSS_INTAKE_VERSION),
+var id = import_zod9.z.string().trim().min(1).max(256);
+var topic = import_zod9.z.enum(["sports", "general"]);
+var rssIntakePolicySchema = import_zod9.z.object({
+  version: import_zod9.z.literal(RSS_INTAKE_VERSION),
   releaseId: id,
   topic,
-  maxPublicationAgeMinutes: external_exports.number().finite().positive(),
-  maxPublicationUncertaintyMinutes: external_exports.number().finite().nonnegative(),
-  quotas: external_exports.object({
-    head: external_exports.number().int().min(1).max(RSS_INTAKE_LIMITS.questionsPerTier),
-    torso: external_exports.number().int().min(1).max(RSS_INTAKE_LIMITS.questionsPerTier),
-    tail: external_exports.number().int().min(1).max(RSS_INTAKE_LIMITS.questionsPerTier)
+  maxPublicationAgeMinutes: import_zod9.z.number().finite().positive(),
+  maxPublicationUncertaintyMinutes: import_zod9.z.number().finite().nonnegative(),
+  quotas: import_zod9.z.object({
+    head: import_zod9.z.number().int().min(1).max(RSS_INTAKE_LIMITS.questionsPerTier),
+    torso: import_zod9.z.number().int().min(1).max(RSS_INTAKE_LIMITS.questionsPerTier),
+    tail: import_zod9.z.number().int().min(1).max(RSS_INTAKE_LIMITS.questionsPerTier)
   }).strict(),
-  scopes: external_exports.array(
-    external_exports.object({
+  scopes: import_zod9.z.array(
+    import_zod9.z.object({
       id,
       topic,
-      tier: external_exports.enum(["head", "torso", "tail"]),
+      tier: import_zod9.z.enum(["head", "torso", "tail"]),
       entityId: id,
       entityName: id,
-      entityAliases: external_exports.array(id).min(1).max(RSS_INTAKE_LIMITS.aliases),
-      sourceQueryIds: external_exports.array(id).min(1).max(RSS_INTAKE_LIMITS.sources)
+      entityAliases: import_zod9.z.array(id).min(1).max(RSS_INTAKE_LIMITS.aliases),
+      sourceQueryIds: import_zod9.z.array(id).min(1).max(RSS_INTAKE_LIMITS.sources)
     }).strict()
   ).min(1).max(RSS_INTAKE_LIMITS.scopes)
 }).strict().superRefine((policy, context) => {
@@ -11129,63 +7132,65 @@ var rssIntakePolicySchema = external_exports.object({
     });
   }
 });
-var rssSourceUseReviewSchema = external_exports.object({
+var rssSourceUseReviewSchema = import_zod9.z.object({
   sourceQueryId: id,
-  contractFingerprint: external_exports.string().regex(/^[a-f0-9]{64}$/u),
-  termsUrl: external_exports.string().url().startsWith("https://"),
-  reviewedAt: external_exports.string().datetime({ offset: true }),
-  receiptSha256: external_exports.string().regex(/^[a-f0-9]{64}$/u),
-  permitsEvaluationAndRetention: external_exports.literal(true),
-  permitsQuestionGeneration: external_exports.literal(true),
-  requiresSubscription: external_exports.literal(false)
+  contractFingerprint: import_zod9.z.string().regex(/^[a-f0-9]{64}$/u),
+  termsUrl: import_zod9.z.string().url().startsWith("https://"),
+  reviewedAt: __validation7.v1Timestamp({ offset: true }),
+  receiptSha256: import_zod9.z.string().regex(/^[a-f0-9]{64}$/u),
+  permitsEvaluationAndRetention: import_zod9.z.literal(true),
+  permitsQuestionGeneration: import_zod9.z.literal(true),
+  requiresSubscription: import_zod9.z.literal(false)
 }).strict();
-var rssQuestionProposalSchema = external_exports.object({
-  question: external_exports.string().trim().min(15).max(RSS_INTAKE_LIMITS.questionChars).endsWith("?"),
-  referenceQuote: external_exports.string().trim().min(20).max(RSS_INTAKE_LIMITS.quoteChars),
-  answer: external_exports.string().trim().min(3).max(200)
+var rssQuestionProposalSchema = import_zod9.z.object({
+  question: import_zod9.z.string().trim().min(15).max(RSS_INTAKE_LIMITS.questionChars).endsWith("?"),
+  referenceQuote: import_zod9.z.string().trim().min(20).max(RSS_INTAKE_LIMITS.quoteChars),
+  answer: import_zod9.z.string().trim().min(3).max(200)
 }).strict();
-var rssQuestionBindingSchema = external_exports.object({
-  version: external_exports.literal("fresh-search-rss-question-v1"),
-  cohortHash: external_exports.string().regex(/^[a-f0-9]{64}$/u),
-  candidateHash: external_exports.string().regex(/^[a-f0-9]{64}$/u),
-  referenceHash: external_exports.string().regex(/^[a-f0-9]{64}$/u),
+var rssQuestionBindingSchema = import_zod9.z.object({
+  version: import_zod9.z.literal("fresh-search-rss-question-v1"),
+  cohortHash: import_zod9.z.string().regex(/^[a-f0-9]{64}$/u),
+  candidateHash: import_zod9.z.string().regex(/^[a-f0-9]{64}$/u),
+  referenceHash: import_zod9.z.string().regex(/^[a-f0-9]{64}$/u),
   scopeId: id,
   sourceQueryId: id,
   topic,
-  generatedAsOf: external_exports.string().datetime({ offset: true }),
+  generatedAsOf: __validation7.v1Timestamp({ offset: true }),
   promptVersion: id,
   generatorModel: id
 }).strict();
 
 // Module: services/fresh-search/freshSearchEvidenceIdentitySchemas.ts
-var evidenceMatcherVersionSchema = external_exports.literal(EVIDENCE_IDENTITY_VERSION);
-var answerBearingVersionSchema = external_exports.enum([
+var __validation8 = __toESM(require("./zod.cjs"));
+var import_zod10 = require("./zod.cjs");
+var evidenceMatcherVersionSchema = import_zod10.z.literal(EVIDENCE_IDENTITY_VERSION);
+var answerBearingVersionSchema = import_zod10.z.enum([
   "fresh-search-answer-bearing-evidence-set-v1",
   "freshsearch-answer-bearing-selection-v1"
 ]);
-var answerBearingEvidenceSetSchema = external_exports.object({
+var answerBearingEvidenceSetSchema = import_zod10.z.object({
   version: answerBearingVersionSchema,
   evidenceMatcherVersion: evidenceMatcherVersionSchema.optional(),
-  requestTimePolicy: external_exports.literal("earliest-bound-retrieval-start"),
-  evidenceBudget: external_exports.number().int().positive(),
-  selectionHash: external_exports.string().regex(/^[a-f0-9]{64}$/u),
-  items: external_exports.array(
-    external_exports.object({
-      evidenceId: external_exports.string().min(1),
-      canonicalIdentity: external_exports.string().min(1),
-      sourceSnapshotHash: external_exports.string().regex(/^[a-f0-9]{64}$/u),
-      origins: external_exports.array(
-        external_exports.object({
-          callId: external_exports.string().min(1),
-          callIndex: external_exports.number().int().positive(),
-          retrievalStartedAt: external_exports.string().datetime({ offset: true }),
-          sourceId: external_exports.string().min(1),
-          sourceSnapshotHash: external_exports.string().regex(/^[a-f0-9]{64}$/u),
-          bindings: external_exports.array(external_exports.enum(["citation_id", "canonical_url"])).min(1),
-          identityMatches: external_exports.array(
-            external_exports.object({
+  requestTimePolicy: import_zod10.z.literal("earliest-bound-retrieval-start"),
+  evidenceBudget: import_zod10.z.number().int().positive(),
+  selectionHash: import_zod10.z.string().regex(/^[a-f0-9]{64}$/u),
+  items: import_zod10.z.array(
+    import_zod10.z.object({
+      evidenceId: import_zod10.z.string().min(1),
+      canonicalIdentity: import_zod10.z.string().min(1),
+      sourceSnapshotHash: import_zod10.z.string().regex(/^[a-f0-9]{64}$/u),
+      origins: import_zod10.z.array(
+        import_zod10.z.object({
+          callId: import_zod10.z.string().min(1),
+          callIndex: import_zod10.z.number().int().positive(),
+          retrievalStartedAt: __validation8.v1Timestamp({ offset: true }),
+          sourceId: import_zod10.z.string().min(1),
+          sourceSnapshotHash: import_zod10.z.string().regex(/^[a-f0-9]{64}$/u),
+          bindings: import_zod10.z.array(import_zod10.z.enum(["citation_id", "canonical_url"])).min(1),
+          identityMatches: import_zod10.z.array(
+            import_zod10.z.object({
               version: evidenceMatcherVersionSchema,
-              method: external_exports.enum([
+              method: import_zod10.z.enum([
                 "exact-source-id",
                 "exact-url",
                 "canonical-url-equivalent",
@@ -11194,8 +7199,8 @@ var answerBearingEvidenceSetSchema = external_exports.object({
                 "analytics-query-equivalent",
                 "msn-instrument-query-equivalent"
               ]),
-              reference: external_exports.string().min(1),
-              capturedUrl: external_exports.string().min(1).optional()
+              reference: import_zod10.z.string().min(1),
+              capturedUrl: import_zod10.z.string().min(1).optional()
             }).strict()
           ).min(1).optional()
         }).strict()
@@ -11204,54 +7209,60 @@ var answerBearingEvidenceSetSchema = external_exports.object({
   ).min(1)
 }).strict();
 
+// Module: services/fresh-search/freshSearchInputSchemas.ts
+var import_zod13 = require("./zod.cjs");
+
 // Module: services/fresh-search/freshSearchPolicyInput.ts
-var decayProfileSchema = external_exports.object({
-  fullCreditMinutes: external_exports.number().nonnegative(),
-  halfLifeMinutes: external_exports.number().positive()
+var import_zod11 = require("./zod.cjs");
+var decayProfileSchema = import_zod11.z.object({
+  fullCreditMinutes: import_zod11.z.number().nonnegative(),
+  halfLifeMinutes: import_zod11.z.number().positive()
 });
-var freshSearchPolicySchema = external_exports.object({
-  policyId: external_exports.string().min(1),
-  policyVersion: external_exports.string().min(1),
-  retrievalBudget: external_exports.number().int().positive(),
-  newsEvidenceCount: external_exports.number().int().positive(),
-  selectionMode: external_exports.literal("freshest_supported"),
-  profiles: external_exports.object({
+var freshSearchPolicySchema = import_zod11.z.object({
+  policyId: import_zod11.z.string().min(1),
+  policyVersion: import_zod11.z.string().min(1),
+  retrievalBudget: import_zod11.z.number().int().positive(),
+  newsEvidenceCount: import_zod11.z.number().int().positive(),
+  selectionMode: import_zod11.z.literal("freshest_supported"),
+  profiles: import_zod11.z.object({
     weather: decayProfileSchema,
     finance: decayProfileSchema,
     news: decayProfileSchema
   }),
-  panelWeights: external_exports.object({
-    freshness: external_exports.number().nonnegative(),
-    correctness: external_exports.number().nonnegative()
+  panelWeights: import_zod11.z.object({
+    freshness: import_zod11.z.number().nonnegative(),
+    correctness: import_zod11.z.number().nonnegative()
   }),
-  correctnessWeights: external_exports.object({
-    singleHop: external_exports.number().nonnegative(),
-    twoHop: external_exports.number().nonnegative()
+  correctnessWeights: import_zod11.z.object({
+    singleHop: import_zod11.z.number().nonnegative(),
+    twoHop: import_zod11.z.number().nonnegative()
   }),
-  expectedCounts: external_exports.object({
-    freshnessPerCell: external_exports.number().int().positive(),
-    freshnessCells: external_exports.array(
-      external_exports.object({
-        category: external_exports.enum(["weather", "finance", "news", "traffic", "sports"]),
-        tier: external_exports.enum(["head", "torso", "tail"]),
-        count: external_exports.number().int().nonnegative()
+  expectedCounts: import_zod11.z.object({
+    freshnessPerCell: import_zod11.z.number().int().positive(),
+    freshnessCells: import_zod11.z.array(
+      import_zod11.z.object({
+        category: import_zod11.z.enum(["weather", "finance", "news", "traffic", "sports"]),
+        tier: import_zod11.z.enum(["head", "torso", "tail"]),
+        count: import_zod11.z.number().int().nonnegative()
       }).strict()
     ).min(3).max(15).optional(),
-    correctnessSingleHop: external_exports.number().int().positive(),
-    correctnessTwoHop: external_exports.number().int().positive()
+    correctnessSingleHop: import_zod11.z.number().int().positive(),
+    correctnessTwoHop: import_zod11.z.number().int().positive()
   })
 });
 
 // Module: services/fresh-search/freshSearchTimestampV6Input.ts
-var zonedTimestampSchema = external_exports.string().datetime({ offset: true });
-var freshSearchTimestampV6ExtractionSchema = external_exports.object({
-  version: external_exports.literal("freshsearch-timestamp-parts-v1"),
-  adapterVersion: external_exports.enum([
+var __validation9 = __toESM(require("./zod.cjs"));
+var import_zod12 = require("./zod.cjs");
+var zonedTimestampSchema = __validation9.v1Timestamp({ offset: true });
+var freshSearchTimestampV6ExtractionSchema = import_zod12.z.object({
+  version: import_zod12.z.literal("freshsearch-timestamp-parts-v1"),
+  adapterVersion: import_zod12.z.enum([
     FRESH_SEARCH_TIMESTAMP_PARTS_ADAPTER_REVISION_TWO_VERSION,
     FRESH_SEARCH_TIMESTAMP_PARTS_ADAPTER_REVISION_THREE_VERSION,
     FRESH_SEARCH_TIMESTAMP_PARTS_ADAPTER_VERSION
   ]),
-  assemblerVersion: external_exports.enum([
+  assemblerVersion: import_zod12.z.enum([
     FRESH_SEARCH_TIMESTAMP_PARTS_ASSEMBLER_REVISION_TWO_VERSION,
     FRESH_SEARCH_TIMESTAMP_PARTS_ASSEMBLER_REVISION_THREE_VERSION,
     FRESH_SEARCH_TIMESTAMP_PARTS_ASSEMBLER_REVISION_FOUR_VERSION,
@@ -11264,12 +7275,12 @@ var freshSearchTimestampV6ExtractionSchema = external_exports.object({
     FRESH_SEARCH_TIMESTAMP_PARTS_ASSEMBLER_NUMERIC_ORDER_VERSION,
     FRESH_SEARCH_TIMESTAMP_PARTS_ASSEMBLER_VERSION
   ]),
-  zoneTableVersion: external_exports.enum([
+  zoneTableVersion: import_zod12.z.enum([
     FRESH_SEARCH_TIMESTAMP_PARTS_ZONE_TABLE_V1_VERSION,
     FRESH_SEARCH_TIMESTAMP_PARTS_ZONE_TABLE_REVISION_TWO_VERSION,
     FRESH_SEARCH_TIMESTAMP_PARTS_ZONE_TABLE_VERSION
   ]),
-  validationVersion: external_exports.enum([
+  validationVersion: import_zod12.z.enum([
     "freshsearch-timestamp-validation-legacy-revision-two-v1",
     "freshsearch-timestamp-validation-legacy-revision-three-v1",
     "freshsearch-timestamp-validation-legacy-revision-four-v1",
@@ -11283,76 +7294,76 @@ var freshSearchTimestampV6ExtractionSchema = external_exports.object({
     "freshsearch-timestamp-validation-legacy-revision-twelve-v1",
     FRESH_SEARCH_TIMESTAMP_PARTS_VALIDATION_VERSION
   ]).optional(),
-  provenance: external_exports.enum(["model_parts", "structured_field"]),
-  reasonCode: external_exports.string().min(1),
-  targetText: external_exports.string().min(1).optional(),
-  candidates: external_exports.array(
-    external_exports.object({
-      role: external_exports.enum(FRESH_SEARCH_TIMESTAMP_CANDIDATE_ROLES),
-      bindingText: external_exports.string().min(1),
-      dateText: external_exports.string().min(1).optional(),
-      timeText: external_exports.string().min(1).optional(),
-      zoneText: external_exports.string().min(1).optional(),
-      yearText: external_exports.string().min(1).optional(),
-      relativeText: external_exports.string().min(1).optional(),
-      dayFirst: external_exports.boolean(),
-      dateFromCrawl: external_exports.boolean(),
-      zoneAssumedTaskLocation: external_exports.boolean(),
-      closeDate: external_exports.string().min(1).optional()
+  provenance: import_zod12.z.enum(["model_parts", "structured_field"]),
+  reasonCode: import_zod12.z.string().min(1),
+  targetText: import_zod12.z.string().min(1).optional(),
+  candidates: import_zod12.z.array(
+    import_zod12.z.object({
+      role: import_zod12.z.enum(FRESH_SEARCH_TIMESTAMP_CANDIDATE_ROLES),
+      bindingText: import_zod12.z.string().min(1),
+      dateText: import_zod12.z.string().min(1).optional(),
+      timeText: import_zod12.z.string().min(1).optional(),
+      zoneText: import_zod12.z.string().min(1).optional(),
+      yearText: import_zod12.z.string().min(1).optional(),
+      relativeText: import_zod12.z.string().min(1).optional(),
+      dayFirst: import_zod12.z.boolean(),
+      dateFromCrawl: import_zod12.z.boolean(),
+      zoneAssumedTaskLocation: import_zod12.z.boolean(),
+      closeDate: import_zod12.z.string().min(1).optional()
     })
   ),
-  itemBinding: external_exports.object({
-    scope: external_exports.enum(["item_block", "single_item_page"]),
-    text: external_exports.string().min(1),
-    key: external_exports.string().min(1)
+  itemBinding: import_zod12.z.object({
+    scope: import_zod12.z.enum(["item_block", "single_item_page"]),
+    text: import_zod12.z.string().min(1),
+    key: import_zod12.z.string().min(1)
   }).optional(),
-  candidateFailures: external_exports.array(
-    external_exports.object({
-      candidateIndex: external_exports.number().int().min(0).max(5),
-      reasonCode: external_exports.string().min(1).max(80),
-      normalizedRole: external_exports.enum(FRESH_SEARCH_TIMESTAMP_CANDIDATE_ROLES),
-      expectedRole: external_exports.enum(FRESH_SEARCH_TIMESTAMP_CANDIDATE_ROLES),
-      inferences: external_exports.array(external_exports.string().min(1).max(80)).max(8)
+  candidateFailures: import_zod12.z.array(
+    import_zod12.z.object({
+      candidateIndex: import_zod12.z.number().int().min(0).max(5),
+      reasonCode: import_zod12.z.string().min(1).max(80),
+      normalizedRole: import_zod12.z.enum(FRESH_SEARCH_TIMESTAMP_CANDIDATE_ROLES),
+      expectedRole: import_zod12.z.enum(FRESH_SEARCH_TIMESTAMP_CANDIDATE_ROLES),
+      inferences: import_zod12.z.array(import_zod12.z.string().min(1).max(80)).max(8)
     })
   ).max(6).optional(),
-  selectedCandidate: external_exports.object({
-    role: external_exports.enum(FRESH_SEARCH_TIMESTAMP_CANDIDATE_ROLES),
-    bindingText: external_exports.string().min(1),
-    dateText: external_exports.string().min(1).optional(),
-    timeText: external_exports.string().min(1).optional(),
-    zoneText: external_exports.string().min(1).optional(),
-    yearText: external_exports.string().min(1).optional(),
-    relativeText: external_exports.string().min(1).optional(),
-    dayFirst: external_exports.boolean(),
-    dateFromCrawl: external_exports.boolean(),
-    zoneAssumedTaskLocation: external_exports.boolean(),
-    closeDate: external_exports.string().min(1).optional()
+  selectedCandidate: import_zod12.z.object({
+    role: import_zod12.z.enum(FRESH_SEARCH_TIMESTAMP_CANDIDATE_ROLES),
+    bindingText: import_zod12.z.string().min(1),
+    dateText: import_zod12.z.string().min(1).optional(),
+    timeText: import_zod12.z.string().min(1).optional(),
+    zoneText: import_zod12.z.string().min(1).optional(),
+    yearText: import_zod12.z.string().min(1).optional(),
+    relativeText: import_zod12.z.string().min(1).optional(),
+    dayFirst: import_zod12.z.boolean(),
+    dateFromCrawl: import_zod12.z.boolean(),
+    zoneAssumedTaskLocation: import_zod12.z.boolean(),
+    closeDate: import_zod12.z.string().min(1).optional()
   }).optional(),
-  inferences: external_exports.array(external_exports.string()),
-  publicationClock: external_exports.object({
-    kind: external_exports.literal("jsonld-datePublished"),
-    sourceUrl: external_exports.string().url().max(2048),
-    raw: external_exports.string().min(1).max(80)
+  inferences: import_zod12.z.array(import_zod12.z.string()),
+  publicationClock: import_zod12.z.object({
+    kind: import_zod12.z.literal("jsonld-datePublished"),
+    sourceUrl: import_zod12.z.string().url().max(2048),
+    raw: import_zod12.z.string().min(1).max(80)
   }).optional(),
-  observationClock: external_exports.object({
-    kind: external_exports.literal("nws-conditions-at-utc"),
-    sourceUrl: external_exports.string().url().max(2048),
-    station: external_exports.string().regex(/^[A-Z]{4}$/u),
-    raw: external_exports.string().min(1).max(80)
+  observationClock: import_zod12.z.object({
+    kind: import_zod12.z.literal("nws-conditions-at-utc"),
+    sourceUrl: import_zod12.z.string().url().max(2048),
+    station: import_zod12.z.string().regex(/^[A-Z]{4}$/u),
+    raw: import_zod12.z.string().min(1).max(80)
   }).optional(),
-  policy: external_exports.object({
-    assumeTaskZoneWhenUnprinted: external_exports.boolean(),
-    inferYearFromCrawl: external_exports.boolean(),
-    inferDateFromCrawlForTimeOnly: external_exports.boolean(),
-    relativeTimesAnchoredToCrawl: external_exports.boolean(),
-    financeCloseDateInterval: external_exports.boolean(),
-    sportsCompletedDateInterval: external_exports.boolean().optional()
+  policy: import_zod12.z.object({
+    assumeTaskZoneWhenUnprinted: import_zod12.z.boolean(),
+    inferYearFromCrawl: import_zod12.z.boolean(),
+    inferDateFromCrawlForTimeOnly: import_zod12.z.boolean(),
+    relativeTimesAnchoredToCrawl: import_zod12.z.boolean(),
+    financeCloseDateInterval: import_zod12.z.boolean(),
+    sportsCompletedDateInterval: import_zod12.z.boolean().optional()
   }),
-  anchor: external_exports.object({
+  anchor: import_zod12.z.object({
     value: zonedTimestampSchema,
-    source: external_exports.enum(["crawled_at", "request_time_fallback"])
+    source: import_zod12.z.enum(["crawled_at", "request_time_fallback"])
   }).optional(),
-  timezoneBasis: external_exports.enum([
+  timezoneBasis: import_zod12.z.enum([
     "explicit_utc",
     "explicit_numeric_offset",
     "explicit_named_zone",
@@ -11360,65 +7371,65 @@ var freshSearchTimestampV6ExtractionSchema = external_exports.object({
     "unknown",
     "not_applicable"
   ]).optional(),
-  taskLocationTimezone: external_exports.object({
-    timezone: external_exports.string().max(80).refine(isFreshSearchTaskLocationTimezone),
-    source: external_exports.enum(["task_contract", "judge_query_location"])
+  taskLocationTimezone: import_zod12.z.object({
+    timezone: import_zod12.z.string().max(80).refine(isFreshSearchTaskLocationTimezone),
+    source: import_zod12.z.enum(["task_contract", "judge_query_location"])
   }).optional()
 });
 
 // Module: services/fresh-search/freshSearchInputSchemas.ts
-var freshSearchLiveFinanceSchema = external_exports.object({
-  version: external_exports.literal("fresh-search-international-live-v1"),
-  venueId: external_exports.enum(["XLON", "XHKG", "XNSE", "XASX", "XNZE"]),
-  timeZone: external_exports.string().min(1),
-  calendarVerification: external_exports.literal("weekday_rule_only"),
-  queryTransformationVersion: external_exports.literal("fresh-search-international-live-query-v1"),
-  requestedFieldQuery: external_exports.string().min(1)
+var freshSearchLiveFinanceSchema = import_zod13.z.object({
+  version: import_zod13.z.literal("fresh-search-international-live-v1"),
+  venueId: import_zod13.z.enum(["XLON", "XHKG", "XNSE", "XASX", "XNZE"]),
+  timeZone: import_zod13.z.string().min(1),
+  calendarVerification: import_zod13.z.literal("weekday_rule_only"),
+  queryTransformationVersion: import_zod13.z.literal("fresh-search-international-live-query-v1"),
+  requestedFieldQuery: import_zod13.z.string().min(1)
 });
-var freshSearchClockFailureCategorySchema = external_exports.enum(FRESH_SEARCH_CLOCK_FAILURE_CATEGORIES);
-var freshSearchResponseTimingSchema = external_exports.object({
-  requestId: external_exports.string().min(1).optional(),
-  version: external_exports.literal("fresh-search-logical-response-v1"),
-  scope: external_exports.enum(["retrieval-and-answer", "retrieval"]),
-  durationMs: external_exports.number().finite().nonnegative(),
-  providerCallMs: external_exports.number().finite().nonnegative().optional(),
-  status: external_exports.string().min(1)
+var freshSearchClockFailureCategorySchema = import_zod13.z.enum(FRESH_SEARCH_CLOCK_FAILURE_CATEGORIES);
+var freshSearchResponseTimingSchema = import_zod13.z.object({
+  requestId: import_zod13.z.string().min(1).optional(),
+  version: import_zod13.z.literal("fresh-search-logical-response-v1"),
+  scope: import_zod13.z.enum(["retrieval-and-answer", "retrieval"]),
+  durationMs: import_zod13.z.number().finite().nonnegative(),
+  providerCallMs: import_zod13.z.number().finite().nonnegative().optional(),
+  status: import_zod13.z.string().min(1)
 }).strict();
 
 // Module: services/fresh-search/freshSearchInput.ts
-var categorySchema = external_exports.enum(FRESH_SEARCH_CATEGORIES);
-var tierSchema = external_exports.enum(["head", "torso", "tail"]);
-var eligibilitySchema = external_exports.enum(["eligible", "not_scored"]);
-var zonedTimestampSchema2 = external_exports.string().datetime({ offset: true });
-var exclusionSchema = external_exports.enum(["outside_run_window", "halted", "reference_unavailable", "timing_race", "other"]).optional();
-var baseRecordSchema = external_exports.object({
+var categorySchema = import_zod14.z.enum(FRESH_SEARCH_CATEGORIES);
+var tierSchema = import_zod14.z.enum(["head", "torso", "tail"]);
+var eligibilitySchema = import_zod14.z.enum(["eligible", "not_scored"]);
+var zonedTimestampSchema2 = __validation10.v1Timestamp({ offset: true });
+var exclusionSchema = import_zod14.z.enum(["outside_run_window", "halted", "reference_unavailable", "timing_race", "other"]).optional();
+var baseRecordSchema = import_zod14.z.object({
   responseTiming: freshSearchResponseTimingSchema.optional(),
-  recordVersion: external_exports.literal("fresh-search-run-v1"),
-  queryId: external_exports.string().min(1),
-  releaseId: external_exports.string().min(1),
-  providerId: external_exports.string().min(1),
-  runId: external_exports.string().min(1),
+  recordVersion: import_zod14.z.literal("fresh-search-run-v1"),
+  queryId: import_zod14.z.string().min(1),
+  releaseId: import_zod14.z.string().min(1),
+  providerId: import_zod14.z.string().min(1),
+  runId: import_zod14.z.string().min(1),
   requestTime: zonedTimestampSchema2,
   eligibilityStatus: eligibilitySchema,
   exclusionReason: exclusionSchema
 });
-var timestampSchema2 = external_exports.object({
+var timestampSchema2 = import_zod14.z.object({
   earliestUtc: zonedTimestampSchema2,
   latestUtc: zonedTimestampSchema2.optional(),
-  timezoneKnown: external_exports.boolean(),
-  type: external_exports.enum(["observation", "specified_quote", "publication"]),
-  precision: external_exports.literal("calendar_day").optional(),
-  validTime: external_exports.literal("completed_event_date").optional()
+  timezoneKnown: import_zod14.z.boolean(),
+  type: import_zod14.z.enum(["observation", "specified_quote", "publication"]),
+  precision: import_zod14.z.literal("calendar_day").optional(),
+  validTime: import_zod14.z.literal("completed_event_date").optional()
 });
-var evidenceSchema = external_exports.object({
-  evidenceId: external_exports.string().min(1),
-  rank: external_exports.number().int().positive(),
-  relevant: external_exports.boolean(),
-  canonicalUrl: external_exports.string().min(1).optional(),
-  contentId: external_exports.string().min(1).optional(),
+var evidenceSchema = import_zod14.z.object({
+  evidenceId: import_zod14.z.string().min(1),
+  rank: import_zod14.z.number().int().positive(),
+  relevant: import_zod14.z.boolean(),
+  canonicalUrl: import_zod14.z.string().min(1).optional(),
+  contentId: import_zod14.z.string().min(1).optional(),
   timestamp: timestampSchema2.optional(),
   timestampExtraction: freshSearchTimestampV6ExtractionSchema.optional(),
-  clockDecision: external_exports.enum([
+  clockDecision: import_zod14.z.enum([
     "confirmed",
     "unresolved",
     "unjudged_invalid_output",
@@ -11427,7 +7438,7 @@ var evidenceSchema = external_exports.object({
     "outside_retrieval_budget"
   ]).optional(),
   clockFailureCategory: freshSearchClockFailureCategorySchema.optional(),
-  provenanceStatus: external_exports.enum([
+  provenanceStatus: import_zod14.z.enum([
     "supported",
     "unsupported",
     "missing",
@@ -11435,11 +7446,11 @@ var evidenceSchema = external_exports.object({
     "wrong_information_type"
   ])
 });
-var answerBearingEvidenceSetExclusionSchema = external_exports.object({
-  version: external_exports.literal("fresh-search-answer-bearing-evidence-set-exclusion-v1"),
+var answerBearingEvidenceSetExclusionSchema = import_zod14.z.object({
+  version: import_zod14.z.literal("fresh-search-answer-bearing-evidence-set-exclusion-v1"),
   selectorVersion: answerBearingVersionSchema,
   evidenceMatcherVersion: evidenceMatcherVersionSchema.optional(),
-  reason: external_exports.enum([
+  reason: import_zod14.z.enum([
     "budget_exceeded",
     "no_bound_references",
     "non_equivalent_snapshots",
@@ -11447,44 +7458,44 @@ var answerBearingEvidenceSetExclusionSchema = external_exports.object({
   ])
 }).strict();
 var freshnessRecordSchema = baseRecordSchema.extend({
-  panel: external_exports.literal("freshness"),
+  panel: import_zod14.z.literal("freshness"),
   clockValidation: freshSearchClockValidationSchema.optional(),
   returnedEvidenceSet: returnedEvidenceSetSchema.optional(),
-  clockProofVersion: external_exports.enum(FRESH_SEARCH_CLOCK_PROOF_VERSIONS).optional(),
-  answerProtocolVersion: external_exports.literal("fresh-search-participant-answer-v1").optional(),
-  financeCollectionWindowPolicyVersion: external_exports.literal("freshsearch-finance-market-hours-v1").optional(),
-  financeWindowOverride: external_exports.literal("ignore-window").optional(),
-  experimental: external_exports.boolean().optional(),
+  clockProofVersion: import_zod14.z.enum(FRESH_SEARCH_CLOCK_PROOF_VERSIONS).optional(),
+  answerProtocolVersion: import_zod14.z.literal("fresh-search-participant-answer-v1").optional(),
+  financeCollectionWindowPolicyVersion: import_zod14.z.literal("freshsearch-finance-market-hours-v1").optional(),
+  financeWindowOverride: import_zod14.z.literal("ignore-window").optional(),
+  experimental: import_zod14.z.boolean().optional(),
   sportsShadow: sportsShadowBindingSchema.optional(),
-  newsTopic: external_exports.enum(["general", "sports", "business", "culture"]).optional(),
+  newsTopic: import_zod14.z.enum(["general", "sports", "business", "culture"]).optional(),
   rssIntake: rssQuestionBindingSchema.optional(),
   internationalFinance: freshSearchLiveFinanceSchema.optional(),
   answerBearingEvidenceSet: answerBearingEvidenceSetSchema.optional(),
   answerBearingEvidenceSetExclusion: answerBearingEvidenceSetExclusionSchema.optional(),
   category: categorySchema,
   tier: tierSchema,
-  evidence: external_exports.array(evidenceSchema),
-  judgment: external_exports.object({
-    kind: external_exports.literal("agent_evidence_labeler"),
+  evidence: import_zod14.z.array(evidenceSchema),
+  judgment: import_zod14.z.object({
+    kind: import_zod14.z.literal("agent_evidence_labeler"),
     executionProfile: returnedJudgeProfileSchema.optional(),
     clockValidation: freshSearchClockValidationSchema.optional(),
     evidenceSelectionVersion: returnedEvidenceVersionSchema.optional(),
-    promptVersion: external_exports.string().min(1),
-    timestampValidationVersion: external_exports.string().min(1).optional(),
-    clockProofVersion: external_exports.enum(FRESH_SEARCH_CLOCK_PROOF_VERSIONS).optional(),
-    model: external_exports.string().min(1),
-    correctiveRetryUsed: external_exports.boolean().optional(),
-    retrievalProtocolVersion: external_exports.string().min(1).optional(),
-    reducedEvidenceFallbackUsed: external_exports.boolean().optional(),
-    clockSelection: external_exports.object({ version: external_exports.string().min(1), policyBound: external_exports.boolean() }).optional()
+    promptVersion: import_zod14.z.string().min(1),
+    timestampValidationVersion: import_zod14.z.string().min(1).optional(),
+    clockProofVersion: import_zod14.z.enum(FRESH_SEARCH_CLOCK_PROOF_VERSIONS).optional(),
+    model: import_zod14.z.string().min(1),
+    correctiveRetryUsed: import_zod14.z.boolean().optional(),
+    retrievalProtocolVersion: import_zod14.z.string().min(1).optional(),
+    reducedEvidenceFallbackUsed: import_zod14.z.boolean().optional(),
+    clockSelection: import_zod14.z.object({ version: import_zod14.z.string().min(1), policyBound: import_zod14.z.boolean() }).optional()
   }).optional()
 });
 var correctnessRecordSchema = baseRecordSchema.extend({
-  clockValidation: external_exports.never().optional(),
-  returnedEvidenceSet: external_exports.never().optional(),
-  answerProtocolVersion: external_exports.never().optional(),
-  panel: external_exports.literal("correctness"),
-  topic: external_exports.enum([
+  clockValidation: import_zod14.z.never().optional(),
+  returnedEvidenceSet: import_zod14.z.never().optional(),
+  answerProtocolVersion: import_zod14.z.never().optional(),
+  panel: import_zod14.z.literal("correctness"),
+  topic: import_zod14.z.enum([
     "business_finance",
     "technology",
     "public_affairs",
@@ -11492,78 +7503,78 @@ var correctnessRecordSchema = baseRecordSchema.extend({
     "sports",
     "culture"
   ]),
-  hopCount: external_exports.union([external_exports.literal(1), external_exports.literal(2)]),
-  falsePremise: external_exports.boolean(),
-  goldVersion: external_exports.string().min(1),
-  judgment: external_exports.object({
-    kind: external_exports.literal("benchmark_answer_judge"),
-    promptVersion: external_exports.string().min(1),
-    model: external_exports.string().min(1),
-    scoringVersion: external_exports.string().min(1)
+  hopCount: import_zod14.z.union([import_zod14.z.literal(1), import_zod14.z.literal(2)]),
+  falsePremise: import_zod14.z.boolean(),
+  goldVersion: import_zod14.z.string().min(1),
+  judgment: import_zod14.z.object({
+    kind: import_zod14.z.literal("benchmark_answer_judge"),
+    promptVersion: import_zod14.z.string().min(1),
+    model: import_zod14.z.string().min(1),
+    scoringVersion: import_zod14.z.string().min(1)
   }).optional(),
-  relaxedPassed: external_exports.boolean(),
-  strictPassed: external_exports.boolean(),
-  failedClaimIds: external_exports.array(external_exports.string())
+  relaxedPassed: import_zod14.z.boolean(),
+  strictPassed: import_zod14.z.boolean(),
+  failedClaimIds: import_zod14.z.array(import_zod14.z.string())
 });
-var scoreRequestSchema = external_exports.object({
+var scoreRequestSchema = import_zod14.z.object({
   policy: freshSearchPolicySchema.optional(),
-  records: external_exports.array(external_exports.discriminatedUnion("panel", [freshnessRecordSchema, correctnessRecordSchema]))
+  records: import_zod14.z.array(import_zod14.z.discriminatedUnion("panel", [freshnessRecordSchema, correctnessRecordSchema]))
 });
-var freshnessTaskSchema = external_exports.object({
+var freshnessTaskSchema = import_zod14.z.object({
   returnedEvidenceProfile: returnedJudgeProfileSchema.optional(),
-  contractVersion: external_exports.literal("fresh-search-task-v1"),
-  queryId: external_exports.string().min(1),
-  releaseId: external_exports.string().min(1),
-  panel: external_exports.literal("freshness"),
+  contractVersion: import_zod14.z.literal("fresh-search-task-v1"),
+  queryId: import_zod14.z.string().min(1),
+  releaseId: import_zod14.z.string().min(1),
+  panel: import_zod14.z.literal("freshness"),
   clockValidation: freshSearchClockValidationSchema.optional(),
   returnedEvidenceSetVersion: returnedEvidenceVersionSchema.optional(),
-  clockProofVersion: external_exports.enum(FRESH_SEARCH_CLOCK_PROOF_VERSIONS).optional(),
-  financeWindowOverride: external_exports.literal("ignore-window").optional(),
-  answerProtocolVersion: external_exports.literal("fresh-search-participant-answer-v1").optional(),
+  clockProofVersion: import_zod14.z.enum(FRESH_SEARCH_CLOCK_PROOF_VERSIONS).optional(),
+  financeWindowOverride: import_zod14.z.literal("ignore-window").optional(),
+  answerProtocolVersion: import_zod14.z.literal("fresh-search-participant-answer-v1").optional(),
   answerBearingEvidenceSetVersion: answerBearingVersionSchema.optional(),
   evidenceMatcherVersion: evidenceMatcherVersionSchema.optional(),
-  experimental: external_exports.boolean().optional(),
+  experimental: import_zod14.z.boolean().optional(),
   sportsShadow: sportsShadowBindingSchema.optional(),
   rssIntake: rssQuestionBindingSchema.optional(),
   internationalFinance: freshSearchLiveFinanceSchema.optional(),
   category: categorySchema,
   tier: tierSchema,
-  timestampType: external_exports.enum(["observation", "specified_quote", "publication"]),
-  timestampExtractorVersion: external_exports.enum(["synthetic-extractor-v1", "legacy-extractor-v1", "confirmed-clock"]).optional(),
-  timestampValidationVersion: external_exports.literal("fresh-search-observation-clock-v1").optional(),
-  relativeTimestampAnchor: external_exports.literal("request_time").optional(),
-  retrievalBudget: external_exports.number().int().positive().optional(),
-  queryText: external_exports.string().min(1).optional(),
-  canonicalEntity: external_exports.object({
-    id: external_exports.string().min(1),
-    name: external_exports.string().min(1)
+  timestampType: import_zod14.z.enum(["observation", "specified_quote", "publication"]),
+  timestampExtractorVersion: import_zod14.z.enum(["synthetic-extractor-v1", "legacy-extractor-v1", "confirmed-clock"]).optional(),
+  timestampValidationVersion: import_zod14.z.literal("fresh-search-observation-clock-v1").optional(),
+  relativeTimestampAnchor: import_zod14.z.literal("request_time").optional(),
+  retrievalBudget: import_zod14.z.number().int().positive().optional(),
+  queryText: import_zod14.z.string().min(1).optional(),
+  canonicalEntity: import_zod14.z.object({
+    id: import_zod14.z.string().min(1),
+    name: import_zod14.z.string().min(1)
   }).optional(),
-  informationType: external_exports.enum(FRESH_SEARCH_INFORMATION_TYPES).optional(),
-  timezone: external_exports.string().min(1).optional(),
-  sportsIdentity: external_exports.object({
-    sport: external_exports.string().min(1),
-    competitionId: external_exports.string().min(1).optional(),
-    entityAliases: external_exports.array(external_exports.string().min(1)).min(1)
+  informationType: import_zod14.z.enum(FRESH_SEARCH_INFORMATION_TYPES).optional(),
+  timezone: import_zod14.z.string().min(1).optional(),
+  sportsIdentity: import_zod14.z.object({
+    sport: import_zod14.z.string().min(1),
+    competitionId: import_zod14.z.string().min(1).optional(),
+    entityAliases: import_zod14.z.array(import_zod14.z.string().min(1)).min(1)
   }).strict().optional(),
-  quote: external_exports.object({
-    exchange: external_exports.string().min(1),
-    currency: external_exports.string().min(1),
-    quoteType: external_exports.string().min(1),
-    session: external_exports.enum(["regular", "latest_published"])
+  quote: import_zod14.z.object({
+    exchange: import_zod14.z.string().min(1),
+    currency: import_zod14.z.string().min(1),
+    quoteType: import_zod14.z.string().min(1),
+    session: import_zod14.z.enum(["regular", "latest_published"])
   }).optional(),
-  newsTopic: external_exports.enum(["general", "sports", "business", "culture"]).optional(),
-  geographicRelevanceRule: external_exports.string().min(1).optional()
+  newsTopic: import_zod14.z.enum(["general", "sports", "business", "culture"]).optional(),
+  geographicRelevanceRule: import_zod14.z.string().min(1).optional()
 });
-var correctnessTaskSchema = external_exports.object({
-  returnedEvidenceProfile: external_exports.never().optional(),
-  clockValidation: external_exports.never().optional(),
-  returnedEvidenceSetVersion: external_exports.never().optional(),
-  answerProtocolVersion: external_exports.never().optional(),
-  contractVersion: external_exports.literal("fresh-search-task-v1"),
-  queryId: external_exports.string().min(1),
-  releaseId: external_exports.string().min(1),
-  panel: external_exports.literal("correctness"),
-  topic: external_exports.enum([
+var correctnessTaskSchema = import_zod14.z.object({
+  returnedEvidenceProfile: import_zod14.z.never().optional(),
+  clockValidation: import_zod14.z.never().optional(),
+  returnedEvidenceSetVersion: import_zod14.z.never().optional(),
+  answerProtocolVersion: import_zod14.z.never().optional(),
+  contractVersion: import_zod14.z.literal("fresh-search-task-v1"),
+  queryId: import_zod14.z.string().min(1),
+  releaseId: import_zod14.z.string().min(1),
+  panel: import_zod14.z.literal("correctness"),
+  topic: import_zod14.z.enum([
     "business_finance",
     "technology",
     "public_affairs",
@@ -11571,12 +7582,12 @@ var correctnessTaskSchema = external_exports.object({
     "sports",
     "culture"
   ]),
-  hopCount: external_exports.union([external_exports.literal(1), external_exports.literal(2)]),
-  falsePremise: external_exports.boolean(),
-  goldVersion: external_exports.string().min(1)
+  hopCount: import_zod14.z.union([import_zod14.z.literal(1), import_zod14.z.literal(2)]),
+  falsePremise: import_zod14.z.boolean(),
+  goldVersion: import_zod14.z.string().min(1)
 });
 var parseFreshSearchScoreRequest = (value) => {
-  const parsed = scoreRequestSchema.safeParse(value);
+  const parsed = __validation10.safeParse(scoreRequestSchema, value);
   if (!parsed.success) {
     throw new FreshSearchValidationError(parsed.error.issues[0]?.message ?? "Invalid request");
   }
@@ -11585,7 +7596,7 @@ var parseFreshSearchScoreRequest = (value) => {
   return parsed.data;
 };
 var parseFreshSearchRunRecord = (value) => {
-  const parsed = external_exports.discriminatedUnion("panel", [freshnessRecordSchema, correctnessRecordSchema]).safeParse(value);
+  const parsed = __validation10.safeParse(import_zod14.z.discriminatedUnion("panel", [freshnessRecordSchema, correctnessRecordSchema]), value);
   if (!parsed.success) {
     throw new FreshSearchValidationError(parsed.error.issues[0]?.message ?? "Invalid run record");
   }
@@ -11593,7 +7604,7 @@ var parseFreshSearchRunRecord = (value) => {
   return parsed.data;
 };
 var parseFreshSearchTaskContract = (value) => {
-  const parsed = external_exports.discriminatedUnion("panel", [freshnessTaskSchema, correctnessTaskSchema]).safeParse(value);
+  const parsed = __validation10.safeParse(import_zod14.z.discriminatedUnion("panel", [freshnessTaskSchema, correctnessTaskSchema]), value);
   if (!parsed.success) {
     throw new FreshSearchValidationError(
       parsed.error.issues[0]?.message ?? "Invalid FreshSearch task contract"

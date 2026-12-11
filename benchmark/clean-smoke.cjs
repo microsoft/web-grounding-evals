@@ -64,7 +64,7 @@ function runCleanSmoke() {
     });
     if (install.error) throw install.error;
     if (install.status !== 0) throw new Error(`Clean install failed: ${install.stderr}`);
-    const testCommand = ['--test', '--test-concurrency=1', '--test-reporter=tap', 'runner.test.mjs', 'providers/providers.test.mjs', 'report.test.mjs', 'trace.test.mjs', 'ef.test.mjs', 'ef-clock.test.mjs', 'evaluate.test.mjs', 'fcd-parity.test.mjs'];
+    const testCommand = ['--test', '--test-concurrency=1', '--test-reporter=tap', 'input-limits.test.cjs', 'runner.test.mjs', 'providers/providers.test.mjs', 'report.test.mjs', 'trace.test.mjs', 'ef.test.mjs', 'ef-clock.test.mjs', 'evaluate.test.mjs', 'fcd-parity.test.mjs'];
     const testOutput = run(testCommand, 600000);
     const passed = testOutput.match(/^# pass (\d+)$/m);
     if (!passed) throw new Error('Clean smoke test runner did not report its passing test count');

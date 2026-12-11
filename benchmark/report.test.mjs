@@ -12,6 +12,7 @@ import { collectRuns, main, parseReport, safeUrl, summarizeRetrieval } from './r
 import { renderViewer } from './report-ui.mjs';
 import { scoreCapture, summarize } from './run.mjs';
 import { main as demo } from './report-demo.mjs';
+import { createScorerIdentity } from './scorer-identity.cjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = async filename => JSON.parse(await fs.readFile(path.join(root, filename), 'utf8'));
@@ -280,6 +281,33 @@ test('policy, source manifest, panel, and capture kind never share compatibility
   const data = await collectRuns(folders);
   assert.equal(data.groups.length, 5);
   assert.ok(data.runs.every(run => run.status === 'complete'));
+});
+
+test('validator-only and input-limit-only changes separate otherwise identical scorer groups', async t => {
+  const directory = await workspace(t);
+  const original = await fixture('ef');
+  const identities = [
+    createScorerIdentity('a'.repeat(64), 'b'.repeat(64), 'c'.repeat(64)),
+    createScorerIdentity('a'.repeat(64), 'd'.repeat(64), 'c'.repeat(64)),
+    createScorerIdentity('a'.repeat(64), 'b'.repeat(64), 'e'.repeat(64)),
+    createScorerIdentity('a'.repeat(64), 'b'.repeat(64), 'c'.repeat(64)),
+    { outputSha256: 'a'.repeat(64) },
+    { outputSha256: 'a'.repeat(64) },
+  ];
+  const folders = [];
+  for (const [index, source] of identities.entries()) {
+    const report = { ...structuredClone(original), source, inputHash: String(index).repeat(64) };
+    folders.push(await runFolder(directory, `identity-${index}`, { 'results.json': report }));
+  }
+  const data = await collectRuns(folders);
+  assert.ok(data.runs.every(run => run.status === 'complete'));
+  assert.equal(data.groups.length, 5);
+  assert.equal(data.runs[0].groupId, data.runs[3].groupId);
+  assert.notEqual(data.runs[0].groupId, data.runs[1].groupId);
+  assert.notEqual(data.runs[0].groupId, data.runs[2].groupId);
+  assert.notEqual(data.runs[4].groupId, data.runs[5].groupId);
+  const tampered = { ...structuredClone(original), source: { ...identities[0], zodOutputSha256: 'f'.repeat(64) } };
+  assert.throws(() => parseReport(tampered), /Scorer identity fingerprint mismatch/);
 });
 
 test('missing scorer provenance is diagnosed and isolated', async t => {

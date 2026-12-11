@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "builder": "tools/build-legacy-zod-migration.cjs",
+  "builderSha256": "fc65630afe8e6b0e7332035d33fda7a071bfb5cb4ca323c4f3b0346fd429550c",
+  "transformSha256": "71154d915182634c9e8fdb8e764c7131964b81d623a6eb6b4a59a974f78c575d",
+  "parser": "acorn-8.15.0",
+  "input": "tools/fixtures/legacy-scorer.cjs",
+  "inputSha256": "fba6fbc18c13e32e63245f07b958943e2e463ee37c5ecdcc19b7e7f0a810c570",
+  "inputBundledPackages": [
+    {
+      "name": "dom-serializer",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "domelementtype",
+      "version": "2.3.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "domhandler",
+      "version": "5.0.3",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "domutils",
+      "version": "3.2.2",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "entities",
+      "version": "4.5.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "htmlparser2",
+      "version": "10.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "entities",
+      "version": "7.0.1",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "parse5",
+      "version": "7.3.0",
+      "license": "MIT"
+    },
+    {
+      "name": "entities",
+      "version": "6.0.1",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "robots-parser",
+      "version": "3.0.1",
+      "license": "MIT"
+    },
+    {
+      "name": "zod",
+      "version": "3.25.76",
+      "license": "MIT"
+    }
+  ],
+  "outputSha256": "230e204a83e441f159894ef911735c00b69d91a3adbf698d0e0ddc8f69fe40f7",
+  "guardedCalls": 20,
+  "timestampSchemaCalls": 13,
+  "validationDependency": {
+    "version": "4.6.6",
+    "integrity": "sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==",
+    "outputSha256": "34b5fb1b6052d637fefdb3526712228381627f6a376cec854dd6188cd6e4542c"
+  }
+}

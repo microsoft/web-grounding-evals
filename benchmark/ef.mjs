@@ -4,6 +4,7 @@
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import freshsearch from './freshsearch.cjs';
+import { readJsonResponse } from './input-limits.cjs';
 import { captureSearch, ensure, hash, httpsEndpoint, retainDiagnostics, retainResults } from './trace.mjs';
 
 const correctiveHandlingVersion = 'freshsearch-original-corrective-v1';
@@ -319,7 +320,7 @@ async function judgeAttempt(input, config, { reserve, save, trace, signal, fetch
       body: JSON.stringify(request),
     });
     ensure(response.ok, `Judge returned HTTP ${response.status}`);
-    const payload = await response.json();
+    const payload = await readJsonResponse(response);
     requestSignal.throwIfAborted();
     ensure(payload && typeof payload === 'object' && !Array.isArray(payload), 'Judge returned invalid completion');
     for (const [field, retained] of [['model', 'responseModel'], ['id', 'responseId'],

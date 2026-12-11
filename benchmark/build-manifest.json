@@ -1,5 +1,5 @@
 {
-  "outputSha256": "fba6fbc18c13e32e63245f07b958943e2e463ee37c5ecdcc19b7e7f0a810c570",
+  "outputSha256": "230e204a83e441f159894ef911735c00b69d91a3adbf698d0e0ddc8f69fe40f7",
   "bundledPackages": [
     {
       "name": "dom-serializer",
@@ -53,8 +53,12 @@
     },
     {
       "name": "zod",
-      "version": "3.25.76",
+      "version": "4.6.6",
       "license": "MIT"
     }
-  ]
+  ],
+  "inputLimitsSha256": "13748a673e500a3c2f1512a9c82eb938ebeb0f5912cc9338da83a88f0ed83bc1",
+  "zodOutputSha256": "34b5fb1b6052d637fefdb3526712228381627f6a376cec854dd6188cd6e4542c",
+  "dependencyBuild": "zod-build-manifest.json",
+  "applicationMigration": "legacy-zod-migration-manifest.json"
 }

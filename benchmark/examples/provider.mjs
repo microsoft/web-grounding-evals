@@ -1,6 +1,8 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
+import { readJsonResponse } from '../input-limits.cjs';
+
 // Adapt this module to an authorized provider. Keys belong in environment variables.
 export const providerId = 'your-provider';
 export const physicalRetries = 0;
@@ -19,7 +21,7 @@ export async function search({ query, signal, maxResults, maxLength }) {
     body: JSON.stringify({ query, maxResults, maxLength }),
   });
   if (!response.ok) throw new Error(`Provider returned HTTP ${response.status}`);
-  const body = await response.json();
+  const body = await readJsonResponse(response);
   if (!Array.isArray(body.results)) throw new Error('Provider response must contain results[] with url/content');
   return body.results.slice(0, maxResults).map(result => {
     if (!result || typeof result.url !== 'string' ||

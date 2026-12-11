@@ -14,9 +14,19 @@ import * as parallel from './parallel.mjs';
 import * as custom from '../examples/provider.mjs';
 import { retainResults } from '../trace.mjs';
 import { ProviderRequestError, request } from './shared.mjs';
+import normalization from './normalization.cjs';
 
 const query = '  site:example.org Exact "article" title  ';
 const url = 'https://example.org/article?edition=1#section';
+test('publication timestamps survive multiline excerpts on undated URLs', () => {
+  for (const separator of [' ', '\n', '\r\n']) {
+    const normalized = normalization.mapWebIQClassicResponse({
+      webResults: [{ url, content: `Published: 2026-04-04T12:30:00Z${separator}Article body` }],
+    });
+    assert.equal(normalized[0].datePublished, '2026-04-04T12:30:00.000Z');
+    assert.equal(normalized[0].datePublishedSource, 'published');
+  }
+});
 test('custom example bounds and normalizes results before runner validation', async t => {
   const calls = setup(t, { key: 'FRESHSEARCH_PROVIDER_KEY', endpointEnv: 'FRESHSEARCH_PROVIDER_ENDPOINT',
     endpoint: 'https://provider.example.com/search' }, { results: [
@@ -55,6 +65,19 @@ const providers = [
       max_chars_total: maxResults * maxLength, advanced_settings: { max_results: maxResults } }) },
 ];
 
+test('FCD adapters reject oversized streamed bodies before truncation, without retries', async t => {
+  for (const provider of providers) {
+    await t.test(provider.adapter.providerId, async child => {
+      const payload = { [provider.field]: [provider.page(url, 'x'.repeat(1048576))] };
+      const calls = setup(child, provider, () => new Response(JSON.stringify(payload),
+        { headers: { 'content-length': '1' } }));
+      await assert.rejects(provider.adapter.search({ query }), error =>
+        error.name === 'InputLimitError' && !(error instanceof ProviderRequestError));
+      assert.equal(calls.length, 1);
+    });
+  }
+});
+
 test('full-response adapters retain every received group and long evidence without changing legacy search', async t => {
   for (const provider of providers) {
     await t.test(provider.adapter.providerId, async child => {
@@ -76,6 +99,47 @@ test('full-response adapters retain every received group and long evidence witho
         Array.from({ length: 11 }, (_, index) => index + 1));
       assert.equal(calls.length, 1);
     });
+  }
+});
+
+test('full-response adapters reject structural overflows in ignored fields before fingerprinting', async t => {
+  const nested = depth => Array.from({ length: depth - 1 }).reduce(value => [value], null);
+  const invalid = [
+    ['collection', Array(10001).fill(0), /collection has too many entries/u],
+    ['depth', nested(65), /nesting is too deep/u],
+    ['object', Object.fromEntries(Array.from({ length: 10001 }, (_, index) => [index, 0])),
+      /object has too many entries/u],
+    ['values', Array.from({ length: 10 }, () => Array(10000).fill(0)), /too many values/u],
+  ];
+  for (const provider of providers) {
+    for (const [label, ignored, message] of invalid) {
+      await t.test(`${provider.adapter.providerId}: ${label}`, async child => {
+        const payload = { [provider.field]: [], ignored };
+        const calls = setup(child, provider, payload);
+        let responses;
+        await assert.rejects(portable.captureSearchResponses(
+          () => provider.adapter.searchFullResponse({ query }),
+          captured => { responses = captured; },
+        ), error => error.name === 'InputLimitError' && message.test(error.message) &&
+          !(error instanceof ProviderRequestError));
+        assert.equal(calls.length, 1);
+        assert.equal(responses.length, 1);
+        assert.equal(responses[0].rawBody, JSON.stringify(payload));
+        assert.equal(responses[0].responseHash, '');
+      });
+    }
+  }
+});
+
+test('retained responses accept structural boundaries without changing exact raw bodies or fingerprints', () => {
+  const nested = Array.from({ length: 63 }).reduce(value => [value], null);
+  for (const ignored of [Array(10000).fill(0), nested]) {
+    const rawBody = ` \n${JSON.stringify({ results: [], ignored })}\n`;
+    const { data, capture } = portable.retainSearchResponse(rawBody, 'parallel',
+      { query, maxResults: 10, maxLength: 7000 });
+    assert.deepEqual(data, JSON.parse(rawBody));
+    assert.equal(capture.rawBody, rawBody);
+    assert.equal(capture.responseHash, portable.workflowFingerprint(data));
   }
 });
 
@@ -254,12 +318,10 @@ for (const provider of providers) {
   test(`${adapter.providerId}: timeout covers response body and timer is cleared on success`, async t => {
     t.mock.timers.enable({ apis: ['setTimeout'] });
     let hang = true;
-    const calls = setup(t, provider, ({ signal }) => hang ? {
-      ok: true,
-      json: () => new Promise((resolve, reject) => {
-        signal.addEventListener('abort', () => reject(signal.reason), { once: true });
-      }),
-    } : Response.json(payload([])));
+    const calls = setup(t, provider, ({ signal }) => hang ?
+      new Response(new ReadableStream({ start(controller) {
+        signal.addEventListener('abort', () => controller.error(signal.reason), { once: true });
+      } })) : Response.json(payload([])));
     const pending = adapter.search({ query });
     const rejected = assert.rejects(pending, error => error instanceof ProviderRequestError &&
       error.reason === 'provider-transport-failed' && error.cause?.name === 'TimeoutError');
@@ -323,8 +385,9 @@ test('response-body transport failures are classified without reclassifying vali
   await assert.rejects(call({ readResponse: response =>
     portable.readRetainedSearchResponse(response, 'body-test', { query, maxResults: 1, maxLength: 1 }) }),
   transportFailure);
-  respond = () => ({ ok: true, json: () => Promise.reject(Object.assign(new Error('undici'), {
-    code: 'UND_ERR_SOCKET' })) });
+  respond = () => new Response(new ReadableStream({ start(controller) {
+    controller.error(Object.assign(new Error('undici'), { code: 'UND_ERR_SOCKET' }));
+  } }));
   await assert.rejects(call(), transportFailure);
   respond = () => new Response('{malformed');
   await assert.rejects(call(), error => error instanceof SyntaxError);
@@ -333,9 +396,9 @@ test('response-body transport failures are classified without reclassifying vali
   await assert.rejects(call({ readResponse: async () => { throw invalid; } }), error => error === invalid);
   await assert.rejects(call({ readResponse: async () => { throw new TypeError('bad shape'); } }),
     error => error.message === 'bad shape' && !(error instanceof ProviderRequestError));
-  respond = ({ signal }) => ({ ok: true, json: () => new Promise((resolve, reject) => {
-    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
-  }) });
+  respond = ({ signal }) => new Response(new ReadableStream({ start(controller) {
+    signal.addEventListener('abort', () => controller.error(signal.reason), { once: true });
+  } }));
   const caller = new AbortController();
   const cancelled = new Error('caller cancelled body');
   const pending = call({ signal: caller.signal });

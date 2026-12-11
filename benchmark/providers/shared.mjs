@@ -1,6 +1,8 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 
+import { readJsonResponse } from '../input-limits.cjs';
+
 /**
  * @typedef {{version:'freshsearch-provider-diagnostics-v1', providerId:string,
  * endpoint:string, method:'POST', physicalRetries:0, redirect:'error',
@@ -148,7 +150,7 @@ export async function request({ providerId, endpoint, endpointEnv, keyEnv, authH
       `http-${response.status}`);
     let data;
     try {
-      data = readResponse ? await readResponse(response) : await response.json();
+      data = readResponse ? await readResponse(response) : await readJsonResponse(response);
     } catch (error) {
       if (signal?.aborted) throw error;
       if (controller.signal.aborted || isNetworkError(error)) {

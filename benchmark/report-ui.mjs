@@ -110,7 +110,8 @@ export function renderViewer(collection) {
   const runs = collection.runs.filter(run => run.status === 'complete');
   const kinds = [...new Set(runs.map(run => run.report.kind))];
   const synthetic = kinds.length === 1 && kinds[0] === 'synthetic-fixture';
-  const scorers = [...new Set(runs.map(run => run.report.provenance.outputSha256).filter(Boolean))];
+  const scorers = [...new Set(runs.map(run =>
+    run.report.provenance.identitySha256 ?? run.report.provenance.outputSha256).filter(Boolean))];
   const excluded = collection.runs.length - runs.length;
   const observations = runs.flatMap(run => run.report.summary.map(summary => ({ ...summary, panel: run.report.panel })));
   const measured = observations.some(row => typeof row.searchSeconds === 'number' && row.searchSeconds > 0);

@@ -5,7 +5,17 @@
   "private": true,
   "description": "Tools for running and scoring the FreshSearch benchmark",
   "scripts": {
-    "test": "node --test tools/apply-license-headers.test.cjs tools/dependency-licenses.test.cjs && node tools/apply-license-headers.cjs --check && node tools/dependency-licenses.cjs --check && npm --prefix benchmark test"
+    "build:zod": "node tools/build-zod.cjs --write && node tools/build-legacy-zod-migration.cjs --write",
+    "check:zod": "node tools/build-zod.cjs --check && node tools/build-legacy-zod-migration.cjs --check",
+    "privacy:check": "node tools/check-commit-metadata.cjs --identity",
+    "privacy:install-hooks": "node tools/check-commit-metadata.cjs --install-hooks",
+    "test": "npm run check:zod && node --test tools/apply-license-headers.test.cjs tools/dependency-licenses.test.cjs tools/build-legacy-zod-migration.test.cjs tools/check-commit-metadata.test.cjs && node tools/apply-license-headers.cjs --check && node tools/dependency-licenses.cjs --check && npm --prefix benchmark test"
+  },
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "acorn-walk": "8.3.4",
+    "esbuild": "0.28.2",
+    "zod": "4.6.6"
   },
   "engines": {
     "node": "^22.0.0 || ^24.0.0 || ^26.0.0"

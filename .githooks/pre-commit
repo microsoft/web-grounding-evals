@@ -1,0 +1,6 @@
+#!/bin/sh
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT license.
+
+set -eu
+node tools/check-commit-metadata.cjs --identity

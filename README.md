@@ -6,21 +6,22 @@
 
 - [1. Overview](#1-overview)
 - [2. Dataset composition](#2-dataset-composition)
-- [3. Quick start](#3-quick-start)
-- [4. Step-by-step setup and evaluation](#4-step-by-step-setup-and-evaluation)
-  - [4.1. Install and check your tools](#41-install-and-check-your-tools)
-  - [4.2. Get the repository](#42-get-the-repository)
-  - [4.3. Install dependencies and run the offline tests](#43-install-dependencies-and-run-the-offline-tests)
-  - [4.4. Run, replay and view the offline examples](#44-run-replay-and-view-the-offline-examples)
-  - [4.5. Confirm authorization and data handling](#45-confirm-authorization-and-data-handling)
-  - [4.6. Configure your search providers](#46-configure-your-search-providers)
-  - [4.7. Configure the EF judge](#47-configure-the-ef-judge)
-  - [4.8. Run a small authorized live pilot](#48-run-a-small-authorized-live-pilot)
-  - [4.9. Run the full authorized evaluation](#49-run-the-full-authorized-evaluation)
-  - [4.10. Check completion and view results](#410-check-completion-and-view-results)
-- [5. Understand the scores](#5-understand-the-scores)
-- [6. Repository guide](#6-repository-guide)
-- [7. Contributing and license](#7-contributing-and-license)
+- [3. Weekly Benchmark Results](#3-weekly-benchmark-results)
+- [4. Quick start](#4-quick-start)
+- [5. Step-by-step setup and evaluation](#5-step-by-step-setup-and-evaluation)
+  - [5.1. Install and check your tools](#51-install-and-check-your-tools)
+  - [5.2. Get the repository](#52-get-the-repository)
+  - [5.3. Install dependencies and run the offline tests](#53-install-dependencies-and-run-the-offline-tests)
+  - [5.4. Run, replay and view the offline examples](#54-run-replay-and-view-the-offline-examples)
+  - [5.5. Confirm authorization and data handling](#55-confirm-authorization-and-data-handling)
+  - [5.6. Configure your search providers](#56-configure-your-search-providers)
+  - [5.7. Configure the EF judge](#57-configure-the-ef-judge)
+  - [5.8. Run a small authorized live pilot](#58-run-a-small-authorized-live-pilot)
+  - [5.9. Run the full authorized evaluation](#59-run-the-full-authorized-evaluation)
+  - [5.10. Check completion and view results](#510-check-completion-and-view-results)
+- [6. Understand the scores](#6-understand-the-scores)
+- [7. Repository guide](#7-repository-guide)
+- [8. Contributing and license](#8-contributing-and-license)
 
 ## 1. Overview
 
@@ -51,10 +52,58 @@ Head, torso and tail are broad tiers of common, intermediate and less common
 entities; see [population and interpretation](benchmark/METHODOLOGY.md#population-and-interpretation)
 for limits.
 
-## 3. Quick start
+## 3. Weekly Benchmark Results
+
+Reporting Monday: **December 7, 2026**, for the week of November 30 - December 6, 2026. Equal-weight average (25% per run) of **December 1, 2026 at 12:00 PM PST** and **December 2, December 3 and December 4, 2026 at 10:30 AM PST** (America/Los_Angeles).
+
+Selected providers: **WebIQ Auto, Parallel, WebIQ default, Exa Auto and Perplexity**.
+
+![Weekly Benchmark Results: combined, Fresh Content Discovery and Evidence Freshness scores versus latency, with provider rankings](docs/images/benchmark-results-weekly.png)
+
+### Four-run metadata and interpretation
+
+The chart uses the four retained scheduled runs listed above and only the five
+selected configurations. Each run contributes 25% of each displayed mean, without
+pooling case rows or rounding intermediate scores. Removing configurations did not
+change the remaining observations. These are historical hosted evaluations, not
+new evaluations executed by this checkout.
+
+Evidence Freshness covers Finance and Weather and uses the available eligible
+judgments in each category/tier cell. Discovery preserves each run's original
+eligibility and source holds: held episodes are outside the eligible denominator,
+not failure zeroes. Valid benchmark failures are not dropped. Historical source
+eligibility is not a claim that the current public feed catalog is identical.
+
+The cells below show **Discovery captured/eligible targets; Freshness valid/120
+assigned judgments**, in the same provider order as the chart.
+
+| Configuration | Dec 1 | Dec 2 | Dec 3 | Dec 4 |
+| --- | --- | --- | --- | --- |
+| WebIQ Auto | 840/840; 120/120 | 897/900; 120/120 | 880/880; 120/120 | 860/860; 119/120 |
+| Parallel | 840/840; 120/120 | 898/900; 119/120 | 880/880; 120/120 | 859/860; 118/120 |
+| WebIQ default | 840/840; 118/120 | 899/900; 119/120 | 880/880; 120/120 | 860/860; 119/120 |
+| Exa Auto | 840/840; 116/120 | 898/900; 119/120 | 880/880; 117/120 | 859/860; 116/120 |
+| Perplexity | 840/840; 118/120 | 899/900; 120/120 | 880/880; 115/120 | 860/860; 117/120 |
+
+Scoring retains the original policy cohort across all four runs: Discovery uses
+earned/possible age-weighted points, Freshness uses category/tier cell scores,
+and the combined score weights Discovery 80% and Freshness 20%. Missing scores
+and durations are not imputed. Latency uses available measured physical calls;
+complete-timing qualification governs the displayed frontier.
+
+**Scorer identity and reproducibility limit:** all four runs use retained judgments
+from the historical hosted evaluator, with reports reconstructed under a pinned
+reporting contract. That evaluator is **not** the portable scorer shipped here.
+Its complete deployment/validator/input-limit artifact identity is not available
+in this public release; the current bundle hash must not be assigned to these
+historical runs. The chart is descriptive, not independently byte-replayable from
+this checkout. No raw captures, operational identifiers or storage references are
+published.
+
+## 4. Quick start
 
 Install [Node.js](https://nodejs.org/en/download) **22, 24 or 26** and npm.
-Git is optional. Use this quick start **or** sections 4.1–4.4; you do not need
+Git is optional. Use this quick start **or** sections 5.1–5.4; you do not need
 to clone and install twice.
 
 Clone with Git:
@@ -80,16 +129,16 @@ examples are synthetic, not measured provider performance. Expect EF **62.5**
 and FCD **51/93** points. Outputs are written to `local-runs/ef/` and
 `local-runs/fcd/`.
 
-Continue at **section 4.4** to replay and view the examples, or at
-**section 4.5** before any live evaluation.
+Continue at **section 5.4** to replay and view the examples, or at
+**section 5.5** before any live evaluation.
 
-## 4. Step-by-step setup and evaluation
+## 5. Step-by-step setup and evaluation
 
 Start with the offline walkthrough. Continue to live evaluation only after
 confirming authorization, obtaining provider access and configuring a
 compatible judge.
 
-### 4.1. Install and check your tools
+### 5.1. Install and check your tools
 
 Install [Node.js](https://nodejs.org/en/download) 22, 24 or 26. npm is
 included; [Git](https://git-scm.com/downloads) is optional. Supported patch and
@@ -106,7 +155,7 @@ Weather runs record Node, ICU and timezone-data versions in their bindings;
 replaying evidence requires its recorded runtime. Do not pool results with
 different timezone semantics without a compatibility review or rebaseline.
 
-### 4.2. Get the repository
+### 5.2. Get the repository
 
 Skip this step if you completed the quick start. Clone with Git, or download
 the ZIP from GitHub and extract it:
@@ -122,7 +171,7 @@ Azure deployment or database is needed.
 When sharing results, record the scorer `source.outputSha256` and policy
 version from `results.json`; Git users can also record `git rev-parse HEAD`.
 
-### 4.3. Install dependencies and run the offline tests
+### 5.3. Install dependencies and run the offline tests
 
 Skip this step if you completed the quick start.
 
@@ -131,7 +180,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-### 4.4. Run, replay and view the offline examples
+### 5.4. Run, replay and view the offline examples
 
 Each command reads a synthetic capture, scores it and writes `results.json`,
 `cases.csv`, `issues.csv` and `capture.json`. Output directories must be new:
@@ -155,10 +204,10 @@ Generate and open an offline HTML report:
 node report.mjs --run local-runs/ef-first --run local-runs/fcd-first --out local-runs/offline-results.html
 ```
 
-Only synthetic fixtures are replayable. Live outputs are metadata-only (section 4.5).
+Only synthetic fixtures are replayable. Live outputs are metadata-only (section 5.5).
 See the [runner guide](benchmark/README.md) for all commands and options.
 
-### 4.5. Confirm authorization and data handling
+### 5.5. Confirm authorization and data handling
 
 Before any live collection, verify that your provider, publisher and judge
 agreements authorize the intended collection, transmission to the judge,
@@ -181,7 +230,7 @@ judge service or other infrastructure retains nothing. External providers,
 custom adapters, network intermediaries, operating-system swap and logs may
 have their own behavior; confirm their terms and controls separately.
 
-### 4.6. Configure your search providers
+### 5.6. Configure your search providers
 
 Obtain credentials from each provider's account or API-access administrator.
 The included adapters are offline contract-tested, not live-validated.
@@ -217,7 +266,7 @@ per line. Commands below load it with `node --env-file=.env`; variables
 already set in your terminal take precedence. If your credentials are already
 in the terminal environment, omit `--env-file=.env`. **Never commit `.env`.**
 
-### 4.7. Configure the EF judge
+### 5.7. Configure the EF judge
 
 EF needs an authorized judge with **strict JSON Schema** structured output.
 FCD does not use an LLM judge.
@@ -234,7 +283,7 @@ configurable. A reply that exhausts its output limit fails as
 
 **A successful "return JSON" probe does not establish scoring compatibility.**
 Confirm at least one _scored_ Weather task and one _scored_ Finance task in an
-authorized pilot (section 4.8) before a full run; the categories use different
+authorized pilot (section 5.8) before a full run; the categories use different
 budgets and evidence shapes.
 
 #### Other judges
@@ -286,7 +335,7 @@ Remove-Variable key
 For the OpenAI-compatible template, substitute `FRESHSEARCH_JUDGE_API_KEY`.
 Continue in the same terminal.
 
-### 4.8. Run a small authorized live pilot
+### 5.8. Run a small authorized live pilot
 
 List the feed IDs, publisher names and feed URLs offline:
 
@@ -324,12 +373,12 @@ node --env-file=.env evaluate.mjs --live --confirm-authorized-use \
 
 The launcher prints progress to the terminal and writes
 `local-runs/live-pilot/results.html`. Check completion and coverage using
-section 4.10. **A held FCD feed does not establish adapter compatibility; a
+section 5.10. **A held FCD feed does not establish adapter compatibility; a
 held or unscored EF task does not establish judge compatibility.** Review any
 failure category and reconcile usage before retrying into a new output
 directory.
 
-### 4.9. Run the full authorized evaluation
+### 5.9. Run the full authorized evaluation
 
 The full cohort contains **120 EF tasks and 96 FCD feeds**. Removing feeds or
 tasks produces an exploratory subset.
@@ -437,7 +486,7 @@ failures and continues; the run then ends with status `partial`, exit code 2
 and coverage beside every score. See
 [failures, partial runs and progress](benchmark/README.md#failures-partial-runs-and-progress).
 
-### 4.10. Check completion and view results
+### 5.10. Check completion and view results
 
 Print the final summary:
 
@@ -462,7 +511,7 @@ Live outputs are metadata-only and cannot be replayed. Endpoint hosts may
 appear in configuration fingerprints and inputs; review and scrub identifiers
 before sharing any output.
 
-## 5. Understand the scores
+## 6. Understand the scores
 
 ### Evidence Freshness
 
@@ -500,7 +549,7 @@ denominator.
 See [Methodology](benchmark/METHODOLOGY.md) for exact scoring, exclusion and
 combined-score rules.
 
-## 6. Repository guide
+## 7. Repository guide
 
 | Location                                                             | Purpose                                          |
 | -------------------------------------------------------------------- | ------------------------------------------------ |
@@ -514,7 +563,7 @@ combined-score rules.
 | [`benchmark/METHODOLOGY.md`](benchmark/METHODOLOGY.md)               | Scoring, denominators and comparability          |
 | [`docs/`](docs/)                                                     | Third-party dependency license information       |
 
-## 7. Contributing and license
+## 8. Contributing and license
 
 See [contribution guidance](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md),
 [support](SUPPORT.md) and [security reporting](SECURITY.md).
