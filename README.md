@@ -54,51 +54,13 @@ for limits.
 
 ## 3. Weekly Benchmark Results
 
-Reporting Monday: **December 7, 2026**, for the week of November 30 - December 6, 2026. Equal-weight average (25% per run) of **December 1, 2026 at 12:00 PM PST** and **December 2, December 3 and December 4, 2026 at 10:30 AM PST** (America/Los_Angeles).
+Reporting week: **December 7–11, 2026**. Scores
+are the weekly Combined averages from the FreshSearch weekly leaderboard for the
+five configurations shown.
 
-Selected providers: **WebIQ Auto, Parallel, WebIQ default, Exa Auto and Perplexity**.
+![Weekly Benchmark Results: Combined score ranking for December 7–11, 2026, with prior-week comparison](docs/images/benchmark-results-weekly.png)
 
-![Weekly Benchmark Results: combined, Fresh Content Discovery and Evidence Freshness scores versus latency, with provider rankings](docs/images/benchmark-results-weekly.png)
-
-### Four-run metadata and interpretation
-
-The chart uses the four retained scheduled runs listed above and only the five
-selected configurations. Each run contributes 25% of each displayed mean, without
-pooling case rows or rounding intermediate scores. Removing configurations did not
-change the remaining observations. These are historical hosted evaluations, not
-new evaluations executed by this checkout.
-
-Evidence Freshness covers Finance and Weather and uses the available eligible
-judgments in each category/tier cell. Discovery preserves each run's original
-eligibility and source holds: held episodes are outside the eligible denominator,
-not failure zeroes. Valid benchmark failures are not dropped. Historical source
-eligibility is not a claim that the current public feed catalog is identical.
-
-The cells below show **Discovery captured/eligible targets; Freshness valid/120
-assigned judgments**, in the same provider order as the chart.
-
-| Configuration | Dec 1 | Dec 2 | Dec 3 | Dec 4 |
-| --- | --- | --- | --- | --- |
-| WebIQ Auto | 840/840; 120/120 | 897/900; 120/120 | 880/880; 120/120 | 860/860; 119/120 |
-| Parallel | 840/840; 120/120 | 898/900; 119/120 | 880/880; 120/120 | 859/860; 118/120 |
-| WebIQ default | 840/840; 118/120 | 899/900; 119/120 | 880/880; 120/120 | 860/860; 119/120 |
-| Exa Auto | 840/840; 116/120 | 898/900; 119/120 | 880/880; 117/120 | 859/860; 116/120 |
-| Perplexity | 840/840; 118/120 | 899/900; 120/120 | 880/880; 115/120 | 860/860; 117/120 |
-
-Scoring retains the original policy cohort across all four runs: Discovery uses
-earned/possible age-weighted points, Freshness uses category/tier cell scores,
-and the combined score weights Discovery 80% and Freshness 20%. Missing scores
-and durations are not imputed. Latency uses available measured physical calls;
-complete-timing qualification governs the displayed frontier.
-
-**Scorer identity and reproducibility limit:** all four runs use retained judgments
-from the historical hosted evaluator, with reports reconstructed under a pinned
-reporting contract. That evaluator is **not** the portable scorer shipped here.
-Its complete deployment/validator/input-limit artifact identity is not available
-in this public release; the current bundle hash must not be assigned to these
-historical runs. The chart is descriptive, not independently byte-replayable from
-this checkout. No raw captures, operational identifiers or storage references are
-published.
+![Two weeks of Combined scores for the same five providers, November 30–December 4 and December 7–11](docs/images/benchmark-results-weekly-timeseries.png)
 
 ## 4. Quick start
 
