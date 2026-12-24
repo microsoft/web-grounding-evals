@@ -38,7 +38,13 @@ test('FCD retains a zero reliability score when all eligible outcomes are unavai
   assert.equal(summary.earnedPoints, 0);
   assert.equal(summary.possiblePoints, 70);
   assert.equal(summary.score, 0);
-  assert.equal(parseReport(report).summary[0].score, 0);
+  const parsed = parseReport(report).summary[0];
+  assert.equal(parsed.score, 0);
+  assert.deepEqual(parsed.retrieval.ageBands.filter(band => band.possiblePoints)
+    .map(({ scored, hits, earnedPoints, possiblePoints }) => [scored, hits, earnedPoints, possiblePoints]), [
+    [0, 0, 0, 30],
+    [0, 0, 0, 40],
+  ]);
 });
 
 test('FCD excludes a future target and rejects fabricated reference-age weights', () => {
