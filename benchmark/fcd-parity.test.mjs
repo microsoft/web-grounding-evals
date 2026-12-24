@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { fcdReliabilityFixture } from './fixtures/fcd-reliability.mjs';
 import { scoreCapture, summarize } from './run.mjs';
 import { parseReport } from './report.mjs';
+import { renderViewer } from './report-ui.mjs';
 
 function reportFor(input) {
   const scored = scoreCapture(input, 'fcd');
@@ -45,6 +46,18 @@ test('FCD retains a zero reliability score when all eligible outcomes are unavai
     [0, 0, 0, 30],
     [0, 0, 0, 40],
   ]);
+});
+
+test('the viewer shows all contributing age bands even when only other bands have captures', () => {
+  const input = fcdReliabilityFixture({ allUnavailable: true });
+  input.episodes[0].targets[0] = fcdReliabilityFixture().episodes[0].targets[0];
+  const report = parseReport(reportFor(input));
+  const html = renderViewer({ version: 'freshsearch-viewer-v1',
+    runs: [{ id: 'run-1', groupId: 'group-1', status: 'complete', report }] });
+  assert.match(html, /15\/70 age-weighted points/);
+  assert.match(html, /Under 30m: 1\/1 found, 15\/30 pt/);
+  assert.match(html, /1–6h: no scored targets, 0\/40 pt/);
+  assert.doesNotMatch(html, /24h\+: no scored targets/);
 });
 
 test('FCD excludes a future target and rejects fabricated reference-age weights', () => {
