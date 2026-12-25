@@ -74,8 +74,10 @@ function retrievalCell(summary, panel) {
   const retrieval = summary.retrieval;
   const hitRate = summary.scored ? `${(100 * retrieval.hits / summary.scored).toFixed(1)}% hit rate` :
     'hit rate unavailable';
-  const bands = retrieval.ageBands.filter(band => band.scored).map(band =>
-    `<span>${escapeText(band.label)}: ${band.hits}/${band.scored} found, ${band.earnedPoints}/${band.possiblePoints} pt</span>`).join('');
+  const bands = retrieval.ageBands.filter(band => band.possiblePoints > 0).map(band => {
+    const outcomes = band.scored ? `${band.hits}/${band.scored} found` : 'no scored targets';
+    return `<span>${escapeText(band.label)}: ${outcomes}, ${band.earnedPoints}/${band.possiblePoints} pt</span>`;
+  }).join('');
   const missed = retrieval.missedTargets.map(target =>
     `<span>${escapeText(target.id)} (${target.ageMinutes === null ? 'age unavailable' :
       `${target.ageMinutes.toFixed(1)} min`}; ${target.points} pt)</span>`).join('; ');
@@ -150,7 +152,7 @@ ${scoreCell(summary, run.report.panel, 'fcd')}${scoreCell(summary, run.report.pa
     'How to read: higher panel scores are better; coverage shows how many assignments were scored. Independent runs are not rankings. Group IDs identify compatible configurations, not matched targets.',
     observations.some(row => row.panel === 'fcd') ?
       evaluation ? 'FCD score is the share of age-weighted eligible points, not the hit rate; unavailable eligible targets contribute zero. Coverage is captured/assigned targets. Single-feed pilots are setup checks, not provider comparisons. Missed IDs match cases.csv; article URLs, text and credentials are not embedded.' :
-        'FCD score is the share of age-weighted available points, not the hit rate. Coverage is scored/assigned targets; held and unknown targets are not misses. Single-feed pilots are setup checks, not provider comparisons. Missed IDs match cases.csv; article URLs, text and credentials are not embedded.' : '',
+        'FCD score is earned divided by possible age-weighted points, not the hit rate. Reliability scoring includes eligible targets with unavailable results in possible points. Coverage is scored/assigned targets; held and unknown targets are not misses. Single-feed pilots are setup checks, not provider comparisons. Missed IDs match cases.csv; article URLs, text and credentials are not embedded.' : '',
     excluded ? `${excluded} input(s) excluded; see CLI diagnostics.` : '',
   ].filter(Boolean).join(' ');
   const incomplete = evaluation && evaluation.status !== 'complete';
